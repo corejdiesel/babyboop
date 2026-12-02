@@ -93,6 +93,7 @@ Goal of the MVP: prove that parents will send at least 3 issues in a row, and th
 - **Grandparent gifting**: a grandparent can buy the family a year of premium or the printed book. Grandparents are often the most willing payers.
 - **Reader questions → prompts**: readers can submit a question (_"What's her favourite song?"_) that shows up as a prompt for the parent next month. This makes readers contributors, which helps retention (Alison's concern).
 - Printed yearbook / "first year" book.
+- **Printed "Post edition"**: each monthly issue printed and mailed to a grandparent (~£4.99/month, bought on the web, ideal as a grandparent gift). From the go‑to‑market plan.
 
 ### 5.3 Later
 
@@ -161,6 +162,7 @@ This is the brand. It needs to be true, not just marketing.
 2. **Child inbox / time capsule** add‑on, £1–2/month. Sticky (years‑long), low cost to run.
 3. **Printed books** (first year, each year). High margin, natural annual moment, giftable.
 4. **Gifting** by grandparents (premium years, books).
+5. **Printed "Post edition"** mailed monthly to grandparents (~£4.99/month, web purchase).
 
 **The CAC problem (Joe's challenge).** Paid Meta ads need to be covered by early revenue. Levers, in order of what we control:
 - **Built‑in virality:** every issue reaches ~5–15 readers, and many friends‑of‑parents are expecting or have young kids. A "Made with Baby Boop, start your own" footer and a reader‑to‑parent referral reward could make a large share of sign‑ups free. This is the single biggest lever on blended CAC.
