@@ -1,0 +1,331 @@
+# Baby Boop: go-to-market and monetisation plan (v0.1)
+
+_Working name. Drafted 2 December 2026 from Joe and Alison's notes. Companion to the [product plan](PLAN.md). Every number is either sourced (see [Sources](#sources)) or marked **(est.)** as our own estimate to be replaced with real data from the Phase 0 test._
+
+---
+
+## 0. The short version
+
+1. **The market is small and shrinking, so we win on share, not size.** About **650,000** babies were born in the UK in 2025, and births are falling. 1% of that is about 6,500 new families a year; 5% is about 32,500.
+2. **Start in pregnancy, not at birth.** The best moment to sign a mum up is the second or third trimester, when she has time and is already thinking about telling people. The "birth announcement" issue then becomes our biggest viral moment, because it reaches every grandparent, aunt and friend at once.
+3. **Meta will be the main paid channel, but it can't target "pregnant women" directly.** Meta has removed many sensitive targeting options, and pregnancy targeting is a live privacy and ethics issue in the UK (women targeted with baby ads after miscarriage, the ICO siding against Meta). We use broad targeting with creative that only resonates with expectant and new mums, plus partnerships and our own referral loop.
+4. **Paid ads alone won't pay back on a freemium app.** In our base case, £1 of Meta spend earns back about **£0.76 of gross profit over three years**. It only works if three things are true together: at least ~10% of active families pay for something, each paid family brings in at least one more through the newsletter footer and referrals, and the cost of a family who actually sends their first issue stays around £10–15. The plan is built to **measure those three numbers cheaply before scaling spend**.
+5. **Grandparents are the payers we're underrating.** They're the most willing to spend, and they're on the receiving end of every issue. Gifted premium, the printed first-year book, and a **printed monthly "Post edition" mailed to Grandma** are the strongest revenue lines, and none of them touch advertising or data.
+6. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
+
+**Recommended budget:** about **£5k** for a 4–6 week validation test, then about **£25–40k** for the first six months after launch, and only move to the **£65k–£200k a year** scenarios once the three numbers above hit their targets (section 7).
+
+---
+
+## 1. The market
+
+| | 2025 live births | Source |
+|---|---|---|
+| England and Wales | 585,396 (down 1.6% on 2024's 594,677) | ONS |
+| Scotland | 45,067 (lowest since records began in 1855) | NRS |
+| Northern Ireland | 19,062 | NISRA |
+| **UK total** | **≈ 649,500** | sum of the above |
+
+- **Mothers' average age is about 31** (standardised mean age 31.1 in England and Wales, 31.4 in Scotland). Our "young new mum" target is really **26–36**, centred on 31.
+- **At any moment there are roughly 480,000 pregnancies in progress in the UK** (est.: births × 9/12, ignoring losses). That's the pre-birth audience.
+- **First-time mums matter most** because they're setting up habits and their families are most excited. ONS publishes the split by birth order in its birth registration tables, but not as a headline; our working assumption is that **around 40% of births are first babies** (est., to verify from ONS table 4).
+- **The market is shrinking.** UK fertility is around 1.49 children per woman and baby durable goods have been declining for five years (Wolfenden / Retail Times). That's another reason to plan from day one for growing with the child (family updates for older kids), as the product plan already does.
+
+### Share targets
+
+| Share of UK births per year | New active families per year |
+|---|---|
+| 0.5% (year 1 realistic) | ~3,250 |
+| 1% | ~6,500 |
+| 3% | ~19,500 |
+| 5% | ~32,500 |
+
+"Active family" here means a family that has invited readers and sent at least one issue. Downloads that never send don't count.
+
+---
+
+## 2. The journey: catching mums before the baby arrives
+
+The product plan already suggests letting parents start in the third trimester with "bump updates". This plan makes pregnancy the **front door**.
+
+| Stage | What she's thinking | What we offer | How we reach her |
+|---|---|---|---|
+| **Early pregnancy (to ~12 weeks)** | Secret; nervous; not telling people yet | Nothing pushy. Don't advertise to this stage. Losses are most common here. | Organic content only |
+| **Second trimester (13–27 weeks)** | Announcing; scan photos; "everyone keeps asking how I am" | **Bump issues**: a monthly bump update to the family, with prompts like "What are you craving?" and the scan photo | Meta/Instagram/TikTok creative about announcing and bump updates; antenatal class partners; pregnancy creators |
+| **Third trimester (28–40 weeks)** | Nesting; baby shower; worried about the chaos ahead | **Set up your circle now**: invite the grandparents while you have time; **pre-write the birth announcement**; add Baby Boop to the baby shower gift list | Baby shower and gift-list partners; NCT and antenatal classes; "hospital bag checklist" content |
+| **Birth (0–2 weeks)** | Exhausted; phone full of photos; 6 WhatsApp groups asking for pictures | **One-tap birth announcement** to everyone, already set up. This is the moment the product proves itself. | Already signed up. Every reader sees the "Made with Baby Boop" footer |
+| **Newborn (0–3 months)** | Tired, isolated, flooded with photos | Share-sheet capture; first monthly issue sent for her; reactions flowing back | Reader footer referrals; postpartum creator content |
+| **Postpartum (3–12 months)** | Settling; returning to work; milestones | Monthly issues; milestones; **first-year book** offer at 10–11 months | Retargeting our own sign-ups only; grandparent gifting at Christmas and first birthday |
+| **Toddler (1–4 years)** | Less novelty; more chaos | Sibling support; family updates; yearbooks | Retention, not acquisition |
+
+**Why pregnancy first:**
+- She has more time and attention than she will for the next year.
+- A mum who has set up her circle before birth has already done the hardest part (invites and verification), so she's far more likely to send.
+- The birth announcement issue lands with **every** reader at the most emotional moment, which makes it our best advert. Readers include friends who are pregnant or trying.
+- It gives us a "free trial" period (pregnancy) before the baby's arrival makes premium features (more photos, video, books) feel essential.
+
+**Baby loss must be designed for, not ignored.** If a parent signs up in pregnancy and then goes quiet, we never send automated "how's baby?" nudges. We offer a gentle, private way to pause or close the account, and we immediately stop all pregnancy-related marketing to her and to the readers we hold for her. We should write this flow with a baby-loss charity (e.g. Tommy's or the Miscarriage Association) and say publicly that we did. It's the right thing to do, and the BBC has reported real women taking Meta to task for exactly this failure.
+
+---
+
+## 3. Channels
+
+### 3.1 Meta (Instagram and Facebook): the main paid channel
+
+**What we can and can't do:**
+- **No targeting by pregnancy or health status.** Meta removed thousands of "sensitive" detailed-targeting options in 2022 and removed more in January 2025 (health and other sensitive topics). Since early 2025, Meta has also treated health and wellness as a restricted category in which advertisers can't send lower-funnel conversion events. **Before spending, we must check in Ads Manager whether any "parents" or "expecting" options still exist for UK audiences, and whether our app would be classed as health and wellness.** We should assume not, and plan for broad targeting.
+- **Broad targeting + creative that self-selects.** Women 24–40, UK, iPhone-weighted, with Advantage+ audience. The creative does the targeting: a bump photo with "How we're telling Grandma about every scan", or a phone with 6 WhatsApp groups asking "any pics?". Only expectant and new mums stop scrolling, so Meta's algorithm learns who they are.
+- **Retarget only our own visitors**, never anyone based on pregnancy signals we hold. Never upload a list of "pregnant users" as a custom audience. If someone pauses after a loss, they must be removed from every audience.
+- **Follow the ASA/CAP "Handle with care" advice (September 2026)** on advertising to new and expectant parents: no exploiting insecurities, no implying a product reassures about baby health, no unsupported claims. Our "privacy" claims need to be literally true, too (see product plan section 6).
+- **The UK right to object.** The BBC story describes a woman whose case led Meta to agree to stop using her data for direct marketing after the ICO disagreed with Meta's position. It's a reminder that pregnancy-based targeting in the UK is a legal and reputational risk, not only an ethical one.
+
+**Benchmarks (UK, 2026):**
+
+| Metric | Figure | Source / note |
+|---|---|---|
+| CPM (cost per 1,000 impressions) | **£13.61** | MHI Growth Engine, GBP-billed accounts, 12 months to Oct 2026 (small sample: 12 brands) |
+| CPC (link click) | **£0.83** | Same |
+| CPA (first purchase, e-commerce) | £42.68 | Same; e-commerce, not apps, so only a ceiling |
+| Cost per app install, GB | Very volatile month to month in Superads' dataset (from ~100 down to ~7 over Nov 2025–Oct 2026, currency unstated) | Treat as unreliable; our own test will replace it |
+| Install → paid (freemium apps) | 2.1% median by day 35 | RevenueCat 2026 (hard paywalls: 10.7%) |
+| Trial → paid (Photo & Video) | 22.2% median, the lowest category | RevenueCat 2026 |
+
+**Our funnel estimate (est., to replace with Phase 0 data):**
+
+| Step | Cautious | Base | Strong |
+|---|---|---|---|
+| CPM | £14 | £11 | £8 |
+| Click-through rate | 0.9% | 1.2% | 1.6% |
+| Click → install (or waitlist sign-up) | 25% | 35% | 45% |
+| **Cost per install** | **~£6.20** | **~£2.60** | **~£1.10** |
+| Install → active family (circle invited, first issue sent) | 25% | 35% | 45% |
+| Funnel maths: cost per active family | ~£25 | ~£7.50 | ~£2.50 |
+| **Planning figure: paid CAC per active family** | **£25** | **£15** | **£10** |
+
+The planning figures are deliberately higher than the funnel maths in the base and strong cases. Real funnels lose people at steps not modelled here (the App Store page, sign-up, verifying readers by SMS), and iOS privacy rules mean Meta under-reports installs, so early numbers usually look better than reality. Phase 0 will tell us which column we're in.
+
+### 3.2 Our own viral loop: the cheapest channel we'll ever have
+
+Every issue goes to 5–15 readers. Some are expecting or have young children, and almost all of them know someone who is.
+
+- **"Made with Baby Boop" footer** on every email and web view, with "Start one for your little one" linking to a landing page that shows the actual issue design.
+- **Birth announcement**: the biggest single moment. Make it beautiful and shareable (with the parent's permission) and add a footer CTA aimed at friends who are pregnant.
+- **Reader → parent referral**: a reader who is pregnant or a parent gets premium free for their first three months when they start their own.
+- **Grandparent gifting**: "Give Baby Boop Premium" and "Order the first-year book" links aimed at readers.
+- **Viral coefficient target:** each paid family brings in **at least 0.5 more** active families over its lifetime (est.). This is the single biggest lever on blended CAC.
+
+### 3.3 Creators (Instagram and TikTok)
+
+- **Micro-creators (5k–50k followers)** who are currently pregnant or have newborns. Pay per post, or with affiliate payouts per active family. Their audiences are almost entirely our target.
+- **Seed 30–50 creators with lifetime premium** before launch and ask for honest content when they send their birth announcement.
+- All paid content must be labelled as an ad (#ad) under ASA rules.
+- Budget: **£500–£1,500 per month** to start (est.), judged on cost per active family, like any other channel.
+
+### 3.4 Partnerships (where expectant mums already gather)
+
+| Partner type | Examples | What we offer them | What we never offer |
+|---|---|---|---|
+| **Antenatal classes** | NCT (supported over 250,000 people last year), independent hypnobirthing and antenatal teachers | Free premium for class members; a "class group" newsletter for the NCT group's own updates; affiliate fee | Our users' data |
+| **Baby shower and gift lists** | Baby gift-list services and retailers | "Add a year of Baby Boop Premium" as a gift-list item | Our users' data |
+| **Maternity and newborn photographers** | Local photographers | Their photos look great in issues; co-branded "first issue" | Our users' data |
+| **Baby and maternity brands** | Brands that already partner with NCT (e.g. Mamas & Papas) | Bundled premium codes at checkout or in-store | Placement inside issues, or our users' data |
+| **Employers** | Parental leave benefits teams | Premium as part of a parental leave welcome pack (B2B, paid per seat) | Any visibility of employee content |
+
+**The lesson from Bounty:** Bounty was the UK's best-known pregnancy-pack and hospital-photo brand, and it was fined £400,000 in 2019 for unlawfully sharing data on 14 million people. Its model was data. Ours must visibly be the opposite: **partners can send people to us, but we never send people (or data) to partners.**
+
+### 3.5 Organic and search
+
+- **Instagram and TikTok accounts** posting the design itself: example issues, prompts by baby age ("23 questions to answer in your baby's 6-month update"), birth announcement ideas.
+- **Search and AI answers**: pages for "how to share baby photos privately", "baby update for grandparents", "birth announcement ideas UK", "Letterloop alternative for babies".
+- **PR**: a UK-first privacy story ("the baby app that refuses to train AI on your children") plus a founder story (Joe and Alison building it as parents-to-be or parents, if true).
+
+### 3.6 Channels to avoid early
+
+- **Google Ads**: high intent but low search volume for "baby newsletter", and expensive generic baby keywords. Revisit after launch.
+- **Pregnancy apps' ad networks**: fine to buy placements, but only if they don't share user data with us and we don't share with them.
+- **Data-led sampling packs** (the old Bounty model): off-brand.
+
+---
+
+## 4. Monetising a free app
+
+The app is free to start, and free must stay genuinely useful: one child, up to 10 readers, a monthly issue (product plan section 5.4). Money comes from the lines below. Each one is scored for how well it fits the privacy brand.
+
+| # | Revenue line | Who pays | Price (proposal) | Unit economics (est.) | Brand fit |
+|---|---|---|---|---|---|
+| 1 | **Premium** (more children, unlimited readers and photos, video, private collections, full archive) | Parent | £3.99/month or £29.99/year | ~£25.50/year net after Apple/Google's 15% small-business commission; cost to serve ~£1–2/year | ✅ |
+| 2 | **Printed first-year book** (and yearbooks after) | Parent or grandparent | £35–£45 | ~£15 gross profit per book after print-on-demand and postage (est.) | ✅ Needs a one-off "unlock for printing" if E2EE |
+| 3 | **Post edition**: each month's issue printed as a small folded card or booklet and mailed to Grandma | Grandparent or parent | £4.99/month per address | ~£2 gross profit per month after print and second-class postage (est.) | ✅ The recipient chooses to receive prints |
+| 4 | **Grandparent gifting**: a year of premium, a book, or the Post edition, bought on the web | Grandparent | Same prices | Bought on the web with Stripe, so no app store cut | ✅ |
+| 5 | **Child's own inbox / time capsule** | Parent | £1–2/month | ~£15/year net at £1.49/month; very low cost | ✅ Long-lived and sticky |
+| 6 | **Gift-list and employer bundles** | Retailers, employers | Wholesale codes | Lower price per family, but zero CAC | ✅ |
+| 7 | **Opt-in partner perks** (a "perks" page in the parent's app only, with partners paying per code redeemed) | Brands | Per redemption | Small; adds up at scale | ⚠️ Only if no data is shared, nothing appears in issues, and it's off by default. Probably later or never. |
+| ✗ | Ads in the newsletter or reader web app | — | — | — | ❌ Never |
+| ✗ | Selling or sharing user data, or "audience insights" for brands | — | — | — | ❌ Never |
+| ✗ | Licensing photos or text for AI training | — | — | — | ❌ Never |
+
+**Why the Post edition matters:** it solves the "not tech-savvy grandparent" problem from the product plan in the nicest possible way, it's something grandparents can buy for themselves, and physical goods aren't subject to Apple's in-app purchase rules. It also brings a monthly reminder of the brand into homes full of friends of grandparents. Its privacy trade-off (printed photos leave our system) should be explained, and it's opt-in per reader.
+
+**Paywall design.** RevenueCat's 2026 data shows a big gap between freemium (2.1% install-to-paid) and hard paywalls (10.7%). We shouldn't go hard-paywall, but we can borrow the idea at natural moments:
+- **Pregnancy is free.** The birth announcement and the first three monthly issues are free with no limits (like Letterloop's two free issues).
+- **The paywall appears at a high-value moment**, e.g. adding a second child, adding the 11th reader, adding video, or keeping the archive past 12 months.
+- **Offer annual first.** RevenueCat found apps that lead with yearly plans earn about twice as much per install by day 60.
+
+---
+
+## 5. Unit economics
+
+### 5.1 Gross profit per active family (est.)
+
+Assumptions per active family. Cost to serve covers SMS verification, storage, email and hosting.
+
+| Assumption | Cautious | Base | Strong |
+|---|---|---|---|
+| Families paying for premium | 5% | 10% | 15% |
+| Families with a child inbox | 2% | 4% | 8% |
+| Families buying a book each year | 5% | 10% | 18% |
+| Families with a Post edition subscription | 2% | 4% | 7% |
+| Year-on-year renewal of paid plans | 45% | 55% | 65% |
+| Families still active after each year | 60% | 60% | 60% |
+| Cost to serve per active family per year | £2.00 | £1.50 | £1.20 |
+
+| Gross profit per active family | Cautious | Base | Strong |
+|---|---|---|---|
+| Year 1 | £0.81 | £4.12 | £8.22 |
+| Year 2 | £0.18 | £2.26 | £5.27 |
+| Year 3 | –£0.03 | £1.25 | £3.38 |
+| **3-year total** | **£0.95** | **£7.63** | **£16.87** |
+
+### 5.2 Does paid acquisition pay back?
+
+| | Cautious | Base | Strong |
+|---|---|---|---|
+| Paid CAC per active family | £25 | £15 | £10 |
+| Extra active families per paid family (viral) | 0.2 | 0.5 | 0.8 |
+| **Blended CAC** | £20.83 | £10.00 | £5.56 |
+| **3-year gross profit per £1 of ad spend** | **£0.05** | **£0.76** | **£3.04** |
+
+**What this tells us:**
+- At base-case assumptions, **paid Meta acquisition loses money** over three years. This is Joe's option 3 (running at a loss and raising), unless we change the inputs.
+- The strong case **triples its money**. The gap between the two is nothing exotic: a few percentage points more paying families, a better viral loop, and £5 less per active family.
+- So the job of the first six months is to **move the three inputs**, not to spend. The biggest levers, in order: (1) viral coefficient, which is free; (2) the share of families paying anything, especially grandparents; (3) paid CAC.
+
+**Break-even rule of thumb:** with blended CAC of £10, we need roughly **£10 of gross profit per active family within 12–18 months**. For example: 12% paying for premium (£3.06), 15% buying a book (£2.25), 6% on the Post edition (£1.44) and 5% on the child inbox (£0.76) gives about £7.50 in year 1, or about £6 after cost to serve. The rest has to come from second-year renewals and books, which is why retention and the yearbook matter so much.
+
+---
+
+## 6. Budget scenarios
+
+All figures are estimates.
+
+### 6.1 Phase 0: validate before building (4–6 weeks, ~£5k)
+
+| Item | Budget |
+|---|---|
+| Meta test: 3–4 creative angles (bump updates; WhatsApp chaos; privacy; grandparents) to a waitlist landing page | £2,500–£3,000 |
+| 5–10 micro-creators (gifted lifetime premium plus a small fee) | £1,000 |
+| Landing page, domain, email tool | £300 |
+| 10 interviews with expectant and new mums, and a few grandparents (vouchers) | £300 |
+| Contingency | £500 |
+
+**What we learn:** cost per waitlist sign-up by angle, which stage responds best (pregnant vs newborn), and early interest in the Post edition and gifting (a "would you like this?" question on the waitlist).
+
+**Gate to build:** cost per waitlist sign-up **below about £3** on at least one angle, and **at least 30% of sign-ups pregnant** (asked on sign-up, stored only as "due month", never shared with Meta).
+
+### 6.2 Launch (first 6 months after launch, ~£25–40k)
+
+- Meta: £2–4k per month, tightly capped.
+- Creators: £1–1.5k per month.
+- NCT and antenatal partnerships: in kind (free premium), plus one paid trial partnership.
+- Aim: **1,000–3,000 active families**, enough to measure payer rate, viral coefficient and retention.
+
+### 6.3 Scale (only once the gates in section 7 are met), per year
+
+| Target share of UK births | Active families | Paid families (base viral 0.5) | Ad spend at base CAC £15 | Ad spend at strong CAC £10, viral 0.8 | Year 1 gross profit (base / strong) |
+|---|---|---|---|---|---|
+| 1% | ~6,500 | ~4,300 | **~£65k** | ~£36k | ~£27k / ~£53k |
+| 3% | ~19,500 | ~13,000 | **~£195k** | ~£108k | ~£80k / ~£160k |
+| 5% | ~32,500 | ~21,700 | **~£325k** | ~£180k | ~£134k / ~£267k |
+
+Note: CAC tends to rise as spend scales, because Meta runs out of the cheapest audiences. The 5% line should be treated as optimistic.
+
+---
+
+## 7. Gates: when to spend more
+
+| Metric | Gate before scaling paid spend | Where it comes from |
+|---|---|---|
+| Paid CAC per active family | ≤ £15 for 2 months running | Meta + app analytics |
+| Families sending 3 issues in a row | ≥ 50% | Product analytics |
+| Families paying for anything (any line in section 4) within 12 months | ≥ 10% | RevenueCat + Stripe |
+| New active families from readers and referrals, per paid family | ≥ 0.5 | Referral codes and footer UTM tags |
+| Reader open rate | ≥ 60% | Email provider |
+
+If the gates aren't met by month 6, the options are Joe's three paths: improve the economics (price, paywall moments, Post edition), widen to a family-update app, or raise money and run at a loss on purpose.
+
+---
+
+## 8. The privacy tension, stated plainly
+
+- **Advertising to get users is fine. Advertising to users is not.** We'll buy Meta ads, but we never put ads in front of our users or their readers.
+- **The Meta pixel and SDK are a risk.** Sending app events to Meta for ad optimisation means sharing some data about our users with Meta. To stay honest: no Meta SDK in the reader web app at all; in the parent app, send only the minimum (install, sign-up, first issue sent), never anything about children or pregnancy, and say so in the privacy promise. Consider server-side conversions with only hashed, consented data, or none at all if the numbers work without it.
+- **"We can't see your photos" must be true before we say it** (product plan D1). The ad creative can only make claims the product backs up.
+- **Due-date data is sensitive.** We need it for age-appropriate prompts, but it never leaves our systems, is never used for ad targeting, and is deleted if a parent closes after a loss.
+
+---
+
+## 9. Timeline
+
+| When | What | Spend (est.) |
+|---|---|---|
+| Dec 2026 – Jan 2027 | Phase 0: landing page, Meta test, creators, interviews | ~£5k |
+| Jan – Apr 2027 | Build the MVP (product plan Phase 1). Keep the waitlist warm with prompts and bump-issue examples | ~£500/month organic and creators |
+| Spring 2027 | Private beta with 50–100 waitlist families, ideally mostly due in the next 2–3 months, so we see the birth announcement in action | ~£0 |
+| Summer 2027 | Public launch: Meta, creators, first NCT/antenatal partnership; Post edition and gifting live by Christmas | £25–40k over 6 months |
+| Christmas 2027 | First big gifting season (grandparents buying premium, books, Post edition) | Gifting creative to readers |
+| 2028 | Scale if gates are met; otherwise change the economics or raise | £65k+ per year |
+
+---
+
+## 10. Open decisions for Joe and Alison
+
+**M1. Free forever tier, or free through pregnancy plus three issues, then a paywall?**
+Recommended: a genuinely free tier (as in the product plan), with paywall prompts at high-value moments. Fully free with only add-ons makes the CAC maths much harder.
+
+**M2. Do we build the Post edition?**
+Recommended: yes, as a Phase 2 priority. It's the most grandparent-friendly revenue line and it doesn't depend on Apple's in-app purchase rules.
+
+**M3. How much Meta data sharing are we comfortable with?**
+Recommended: the minimum set of events in the parent app only, nothing in the reader app, and written publicly in the privacy promise.
+
+**M4. Partner perks: ever?**
+Recommended: not in year 1. Revisit only if the brand is strong enough that an opt-in, no-data perks page wouldn't damage it.
+
+**M5. Who is the face of the brand?**
+Founder-led content (Joe and Alison as parents) is far cheaper and more trusted than brand content. Are you comfortable being on camera?
+
+---
+
+## Sources
+
+- ONS, Births in England and Wales: 2025 (final rates), released 8 Sep 2026: https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/birthsummarytablesenglandandwales/2025finalrates
+- NRS, Registrar General's annual tables 2025 (Scotland), 25 Aug 2026: https://nrscotland.gov.uk/publications/adoptions-births-deaths-marriages-and-civil-partnerships-in-scotland-2025-registrar-generals-annual-statistical-tables-of-vital-events/
+- NISRA, Registrar General annual report 2025: births, 19 Nov 2026: https://www.nisra.gov.uk/publications/registrar-general-annual-report-2025-births
+- ONS FOI on first-time parents (points to birth registration tables 4 and 7): https://www.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/livebirthstofirsttimeparentsintheuk
+- Retail Times / Wolfenden, "The baby boom that wasn't", 30 May 2025: https://retailtimes.co.uk/the-baby-boom-that-wasnt-how-brands-can-still-thrive-in-a-shrinking-parenting-market
+- MHI Growth Engine, Meta Ads benchmarks by billing currency (2026), 31 Oct 2026: https://mhigrowthengine.com/blog/meta-ads-benchmarks-by-billing-currency-2026/
+- Superads, Facebook cost per app install, United Kingdom (Dec 2025 – Nov 2026): https://www.superads.ai/facebook-ads-costs/cost-per-app-install/united-kingdom
+- RevenueCat, State of Subscription Apps 2026: https://www.revenuecat.com/state-of-subscription-apps-2026/
+- MediaPost, Meta to remove more detailed targeting options deemed "sensitive": https://www.mediapost.com/publications/article/392609/meta-to-remove-more-detailed-targeting-options-dee.html
+- Click, Meta's new advertising restrictions for health and wellness brands, 6 Feb 2025: https://www.click.co.uk/insights/metas-new-advertising-restrictions-impacts-health-and-wellness-brands/
+- NBC News, Facebook plans to remove thousands of sensitive ad-targeting options (Nov 2021): https://www.nbcnews.com/news/amp/rcna5029
+- BBC (via mirror), The women taking Meta to task after their baby loss: https://briefly-prod.herokuapp.com/anchor/Privacy_professionals/story/the-women-taking-meta-to-task-after-their-baby-loss
+- ASA, Handle with care: advice on advertising to new and expectant parents, 24 Sep 2026: https://www.asa.org.uk/news/handle-with-care-advice-on-advertising-to-new-and-expectant-parents.html
+- Osborne Clarke, Regulatory Outlook October 2026, advertising and marketing: https://www.osborneclarke.com/insights/regulatory-outlook-october-2026-advertising-marketing
+- NCT, Partner with us: https://www.nct.org.uk/support-us/partner-with-us
+- Wikipedia, Bounty (parenting club), citing The Telegraph, 12 Apr 2019: https://en.wikipedia.org/wiki/Bounty_(parenting_club)
+- Letterloop pricing: https://letterloop.co/pricing
+- Wikipedia, Tinybeans: https://en.wikipedia.org/wiki/Tinybeans
+- Tinybeans photo store announcement, 13 Nov 2025: https://tinybeans.com/tinybeans-photo-store-photo-books-calendars-in-app/
+- Adapty paywall library, BabyPage: https://adapty.io/paywall-library/baby-book-milestones/
+- TechCrunch, 23snaps monetises with printed photo books (2013): https://techcrunch.com/2013/05/01/23snaps/
