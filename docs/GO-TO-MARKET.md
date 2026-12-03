@@ -10,7 +10,7 @@ _Working name. Drafted 2 December 2026 from Joe and Alison's notes. Companion to
 2. **Start in pregnancy, not at birth.** The best moment to sign a mum up is the second or third trimester, when she has time and is already thinking about telling people. The "birth announcement" issue then becomes our biggest viral moment, because it reaches every grandparent, aunt and friend at once.
 3. **Meta will be the main paid channel, but it can't target "pregnant women" directly.** Meta has removed many sensitive targeting options, and pregnancy targeting is a live privacy and ethics issue in the UK (women targeted with baby ads after miscarriage, the ICO siding against Meta). We use broad targeting with creative that only resonates with expectant and new mums, plus partnerships and our own referral loop.
 4. **Paid ads alone won't pay back on a freemium app.** In our base case, £1 of Meta spend earns back about **£0.57 of gross profit over three years** (after the cost of texting readers). It only works if three things are true together: at least ~10% of active families pay for something, each paid family brings in at least one more through the newsletter footer and referrals, and the cost of a family who actually sends their first issue stays around £10–15. The plan is built to **measure those three numbers cheaply before scaling spend**.
-5. **Grandparents are the payers we're underrating.** They're the most willing to spend, and they're on the receiving end of every issue. Gifted premium, the printed first-year book, and a **printed monthly "Post edition" mailed to Grandma** are the strongest revenue lines, and none of them touch advertising or data.
+5. **Make Baby Boop a baby-shower gift.** Alison's idea is the strongest in the plan. A friend, a group of guests or a grandparent buys a "First Year" pass (proposed £39, £69 with the printed book, £119 with the Post edition for Grandma). The parent arrives free to us and already paying. **If 1 in 10 new families arrives as a gift, the base case pays back** (section 4.1). Grandparents are the other payers we're underrating: gifting, the first-year book and a **printed monthly "Post edition" mailed to Grandma** are the strongest revenue lines, and none of them touch advertising or data.
 6. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
 
 **Recommended budget:** about **£5k** for a 4–6 week validation test, then about **£25–40k** for the first six months after launch, and only move to the **£65k–£200k a year** scenarios once the three numbers above hit their targets (section 7).
@@ -171,6 +171,70 @@ The app is free to start, and free must stay genuinely useful: one child, up to 
 - **The paywall appears at a high-value moment**, e.g. adding a second child, adding the 11th reader, adding video, or keeping the archive past 12 months.
 - **Offer annual first.** RevenueCat found apps that lead with yearly plans earn about twice as much per install by day 60.
 
+### 4.1 Baby-shower gifting: let someone else pay
+
+_Alison's idea, from 3 December 2026._ Baby Boop becomes something you **give** at a baby shower, not only something a parent downloads. A friend, a group of shower guests or a grandparent buys a "First Year" pass, and the parent is invited in already paid up.
+
+**Why this is the best monetisation idea so far:**
+- **The parent arrives for free, and already paying.** A gifted family costs us no ad spend, and the gift's profit lands on day one. In CAC terms, a gifted family has a **negative acquisition cost**.
+- **Gift buyers aren't price-shoppers.** People choose a budget for a gift, not a cheapest option. In a 2025 TK Maxx survey of over 2,000 UK adults, average spend on pre-birth gifts was £102.91 (£147.66 in London), and 33% gave gift cards. That lets the gift price sit above our £29.99 annual plan and closer to Letterloop's price (about $5 a month, roughly £45 a year; Joe's figure was about £48).
+- **It arrives at exactly the right moment.** Showers happen in the third trimester, which the plan already treats as the front door (section 2). The pass can switch on immediately for bump issues and the birth announcement.
+- **Every shower is a room full of the right people.** Guests are friends of an expectant mum, often pregnant themselves or soon to be. The gift card and the invite QR code put the brand in front of all of them.
+- **It sidesteps Meta's targeting limits.** We don't have to find pregnant women. Their friends find them for us.
+- **It's on brand.** Gifting involves no ads and no data sharing, and the givers are the same people who'll read the issues.
+
+**Volume is the game, but only if acquisition is cheap.** Joe is right that running costs are low: about £1.90–3.50 per family per year, including SMS (section 5.1). But paid acquisition costs £10–25 per active family, so volume through Meta alone loses money (section 5.2). Gifting is the way to get volume where the cost per family is below zero.
+
+#### What we sell
+
+| Product | Price (proposal) | What's in it | Gross profit, year 1 (est.) |
+|---|---|---|---|
+| **First Year pass** | £39 | Premium for 12 months from activation (so pregnancy plus most of the first year), and a printed welcome card with the redeem code | ~£35.50 |
+| **First Year + Book** | £69 | The pass, plus a printed first-year book at month 11 (with "consent to print", as in product plan section 6) | ~£43 |
+| **Grandparent bundle** | £119 | The pass, the book, and 12 months of the Post edition mailed to one grandparent | ~£56 |
+| **Chip-in pot** | Any amount, from £5 | A shared page where shower guests chip in towards any of the above; it tops up to the next tier and leftover becomes credit | Same as the tier it buys |
+| **Gift card** | £10 / £25 / £50 | Credit for premium, books or the Post edition | Depends on what it's spent on |
+
+Assumptions (est.): sold on the web through Stripe at 1.5% + 20p for standard UK cards, so there's no app store commission; book cost about £22 including postage; Post edition cost about £3 per month per address; year-1 cost to serve as in the base case (£2.67 including SMS). For comparison, the same £29.99 annual plan bought in the app nets about £25.50, and the £39 pass sold on the web nets about £35.50 before cost to serve.
+
+**Pricing options to test:**
+- **Option A: match the app price (£29.99).** Simplest and consistent, but leaves money on the table with gift buyers.
+- **Option B: gift-priced tiers (£39 / £69 / £119), recommended.** It's a gift, not a subscription. It's priced next to what a shower gift costs, and the £69 middle tier is the natural "group present".
+- **Option C: a single £49 "First Year" bundle with the book discounted.** Easiest to explain, but it caps what grandparents can spend.
+
+**The thing to check before launch:** a gift code bought on our website and redeemed in the iOS app has to fit Apple's App Store rules for content bought outside the app. Most multiplatform services do this, and the app will also sell premium in-app. But the redeem flow must be checked against the current guidelines before we print a single card.
+
+#### How gifting reaches people
+
+| Channel | How it works | Notes |
+|---|---|---|
+| **Our own gift page** | babyboop.co.uk/gift (or whatever the final name is): choose a tier, add a message, send now or on the shower date, or print a card | The core. Everything else links here. |
+| **Chip-in from the shower invite** | The parent-to-be, or the shower host, creates a Baby Boop chip-in link and adds it to the invite or WhatsApp group | Brings in the whole guest list. Reminds guests by email before the shower, never by SMS. |
+| **Shower host kit** | A free printable pack: invite template with a QR code, "advice for baby" cards and a "guess the date" game | The "advice for baby" cards become the first prompts in the baby's time capsule, which ties the shower to the product. |
+| **Gift lists that accept any item or cash funds** | Joy's UK registry lets parents add gifts from any website and offers zero-fee cash funds and group gifting | A low-effort first listing. No partnership needed. |
+| **Retailer baby lists** | Mamas & Papas lists items from brands it stocks. Amazon's baby wishlist is built around Amazon-sold items | These need a partnership or a physical gift card on the shelf. Later, not at launch. |
+| **Etsy-style marketplaces** | A digital-download listing (printable card plus code) on Etsy or Not On The High Street | Good for discovery by people searching "baby shower gift"; marketplace fees apply, so price the same and accept a lower margin. |
+| **Reader gifting** | "Give a First Year pass to someone expecting" in the footer of every issue, and a Christmas push to grandparents | Readers already love the product. This is the referral loop with money attached. |
+| **Shower hosts and planners** | Affiliate fee (e.g. £5 per pass) for baby-shower planners, venues and party-box shops | Pay on sale only. |
+
+#### What gifting does to the numbers
+
+Per 1,000 new active families, base case (paid CAC £15, viral 0.5), assuming each gifted family costs about £3 in affiliate fees, marketplace fees and printed cards (est.), and that 35% of gifted families renew themselves after the first year (est.):
+
+| Share of new families arriving as a gift | Ad and gifting spend | Year-1 gross profit | 3-year gross profit | 3-year gross profit per £1 spent |
+|---|---|---|---|---|
+| 0% (today's plan) | £10,000 | £2,950 | £5,740 | **£0.57** |
+| 10% | £9,300 | £6,640 | £10,600 | **£1.14** |
+| 20% | £8,600 | £10,340 | £15,460 | **£1.80** |
+| 30% | £7,900 | £14,030 | £20,320 | **£2.57** |
+
+The average gifted family earns about **£40 in year 1** (assuming a 60/30/10 split across the three tiers), against about £3 for a self-signed-up family. **If just 1 in 10 new families arrives as a gift, the base case goes from losing money to paying back.** That makes gift share the most important number in the plan after the viral coefficient.
+
+**Risks:**
+- **Gifted families may engage less** if they didn't choose the app themselves. Make onboarding from a gift feel personal: show who gave it and their message, and get the first reader (often the giver) invited in the first session.
+- **Unredeemed gifts.** Some codes will never be redeemed. That's cash we keep, but it shouldn't become a business model. Send reminders, and let the giver re-send or transfer the code.
+- **Seasonality.** Showers run all year, but grandparent gifting peaks at Christmas. Plan stock of printed cards and support around it.
+
 ---
 
 ## 5. Unit economics
@@ -267,6 +331,7 @@ Note: CAC tends to rise as spend scales, because Meta runs out of the cheapest a
 | New active families from readers and referrals, per paid family | ≥ 0.5 | Referral codes and footer UTM tags |
 | Reader open rate | ≥ 60% | Email provider |
 | Readers on email rather than SMS | ≥ 65% | Delivery logs |
+| New active families arriving as a gift | ≥ 10% | Gift codes redeemed |
 
 If the gates aren't met by month 6, the options are Joe's three paths: improve the economics (price, paywall moments, Post edition), widen to a family-update app, or raise money and run at a loss on purpose.
 
@@ -288,7 +353,8 @@ If the gates aren't met by month 6, the options are Joe's three paths: improve t
 | Dec 2026 – Jan 2027 | Phase 0: landing page, Meta test, creators, interviews | ~£5k |
 | Jan – Apr 2027 | Build the MVP (product plan Phase 1). Keep the waitlist warm with prompts and bump-issue examples | ~£500/month organic and creators |
 | Spring 2027 | Private beta with 50–100 waitlist families, ideally mostly due in the next 2–3 months, so we see the birth announcement in action | ~£0 |
-| Summer 2027 | Public launch: Meta, creators, first NCT/antenatal partnership; Post edition and gifting live by Christmas | £25–40k over 6 months |
+| Spring 2027 | Gift page, First Year pass and shower host kit ready for the beta, so beta families can be gifted in | ~£1k (printed cards, kit design) |
+| Summer 2027 | Public launch: Meta, creators, first NCT/antenatal partnership, Joy and Etsy gift listings; Post edition live by Christmas | £25–40k over 6 months |
 | Christmas 2027 | First big gifting season (grandparents buying premium, books, Post edition) | Gifting creative to readers |
 | 2028 | Scale if gates are met; otherwise change the economics or raise | £65k+ per year |
 
@@ -310,6 +376,9 @@ Recommended: not in year 1. Revisit only if the brand is strong enough that an o
 
 **M5. Who is the face of the brand?**
 Founder-led content (Joe and Alison as parents) is far cheaper and more trusted than brand content. Are you comfortable being on camera?
+
+**M6. How should gifts be priced?**
+Recommended: Option B, gift-priced tiers at £39, £69 and £119, sold on the web (section 4.1). Test against Option A (£29.99) in Phase 0 by showing different prices on the waitlist page.
 
 ---
 
@@ -336,4 +405,9 @@ Founder-led content (Joe and Alison as parents) is far cheaper and more trusted 
 - Tinybeans photo store announcement, 13 Nov 2025: https://tinybeans.com/tinybeans-photo-store-photo-books-calendars-in-app/
 - Adapty paywall library, BabyPage: https://adapty.io/paywall-library/baby-book-milestones/
 - Twilio, SMS pricing for the United Kingdom (current as of November 2026): https://www.twilio.com/en-us/sms/pricing/gb
+- Retail Times, TK Maxx survey on pre-birth celebrations (2,000+ people), 25 Feb 2025: https://retailtimes.co.uk/tk-maxx-reveals-brits-spending-big-on-pre-birth-celebrations-despite-cost-cutting-trends
+- Joy, UK baby registry (add gifts from any website, zero-fee cash funds, group gifting): https://withjoy.com/baby-registry/?l=en-GB
+- Mamas & Papas, My Baby List: https://www.mamasandpapas.com/pages/my-baby-list
+- Amazon UK, What is a baby wishlist (updated 19 Mar 2025): https://www.aboutamazon.co.uk/news/retail/what-is-a-baby-wishlist
+- Stripe UK pricing (standard UK cards 1.5% + 20p): https://stripe.com/gb/pricing
 - TechCrunch, 23snaps monetises with printed photo books (2013): https://techcrunch.com/2013/05/01/23snaps/
