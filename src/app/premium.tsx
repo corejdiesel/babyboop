@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
@@ -15,7 +15,7 @@ const PLANS = [
     price: 'Free',
     per: 'always',
     tint: colors.surfaceSoft,
-    perks: ['Photos only, up to 15 an issue', 'Voice notes and sounds', 'Open albums', 'Unlimited family readers'],
+    perks: ['The last 3 months in full, one photo from each older month', 'Photos only, up to 15 an issue', 'Voice notes and sounds', 'Open albums', 'Unlimited family readers'],
     missing: ['No video'],
   },
   {
@@ -24,7 +24,7 @@ const PLANS = [
     price: '£2.99',
     per: 'a month',
     tint: colors.surfaceTint,
-    perks: ['Video clips as well as photos', 'Unlimited photos', 'Private albums just for you two', '{name}’s own inbox included', '20% off printed books'],
+    perks: ['Every photo from every month, all time', 'Video clips as well as photos', 'Unlimited photos', 'Private albums just for you two', '{name}’s own inbox included', '20% off printed books'],
     missing: [],
   },
   {
@@ -40,7 +40,8 @@ const PLANS = [
 
 /** Plans and the child-email upsell. Preview only: no payment is taken. */
 export default function Premium() {
-  const { children, setPlan } = useStore();
+  const { children, setPlan, parentName } = useStore();
+  const { gift } = useLocalSearchParams<{ gift?: string }>();
   const name = children[0]?.name ?? 'Ava';
   const handle = `${name.toLowerCase()}@babyboop.me`;
   const plan = useStore((st) => st.plan);
@@ -48,7 +49,7 @@ export default function Premium() {
   const fill = (s: string) => s.replaceAll('{name}', name).replaceAll('{handle}', handle);
 
   return (
-    <AppScreen back tabs={false} kicker="Lite or Pro" title="A little more," italic="for a lifetime." right={<View />}>
+    <AppScreen back tabs={false} kicker={gift ? `Gift Pro to ${parentName || 'the family'}` : 'Lite or Pro'} title={gift ? 'Give them' : 'A little more,'} italic={gift ? 'every memory.' : 'for a lifetime.'} right={<View />}>
       <Rise index={1} style={{ gap: space.md }}>
         {PLANS.map((p) => {
           const on = pick === p.id;
@@ -93,7 +94,7 @@ export default function Premium() {
       </Rise>
       <Rise index={2} style={{ gap: space.sm }}>
         <Button
-          label={pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : 'Try Pro free for 30 days'}
+          label={gift ? 'Gift Pro to the family' : pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : 'Try Pro free for 30 days'}
           onPress={() => {
             haptic.success();
             if (pick === 'pro' || pick === 'lite') setPlan(pick);
@@ -101,7 +102,7 @@ export default function Premium() {
           }}
         />
         <Text variant="small" color={colors.inkFaint} align="center">
-          Preview: no payment is taken. Prices are being tested.
+          Anyone in the circle can pay for Pro, not just parents. Preview: no payment is taken.
         </Text>
       </Rise>
     </AppScreen>

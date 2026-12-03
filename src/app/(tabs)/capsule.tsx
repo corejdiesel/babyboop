@@ -4,6 +4,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { AppScreen } from '@/components/AppScreen';
+import { LifetimeSlider } from '@/components/LifetimeSlider';
 import { PressableScale, Rise, Text } from '@/components/ui';
 import { monthName, prettyDate } from '@/lib/dates';
 import { useStore } from '@/lib/store';
@@ -25,6 +26,13 @@ export default function Capsule() {
 
   return (
     <AppScreen kicker="Time capsule" title={`For ${name},`} italic="one day.">
+      {child ? (
+        <Rise index={1} style={{ gap: space.md }}>
+          <Text variant="title">{name}’s lifetime</Text>
+          <LifetimeSlider child={child} />
+        </Rise>
+      ) : null}
+
       <Rise index={1} style={styles.address}>
         <Text variant="caption" color={colors.inkMuted}>
           {name}’s own inbox

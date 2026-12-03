@@ -2,7 +2,9 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { IssueView } from '@/components/IssueView';
-import { Logo, Rise, Text } from '@/components/ui';
+import { router } from 'expo-router';
+
+import { Logo, PressableScale, Rise, Text } from '@/components/ui';
 import { colors, radii, space } from '@/theme/tokens';
 
 /** What a verified reader (e.g. Grandma) sees after tapping through from the email. */
@@ -11,7 +13,12 @@ export default function Read() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.surfaceSoft }}>
       <View style={[styles.bar, { paddingTop: insets.top + space.md }]}>
-        <Logo size={20} />
+        <Logo size={20} mark={false} />
+        <PressableScale onPress={() => router.push('/library')} style={styles.me}>
+          <Text variant="small" style={{ fontFamily: 'Nunito_700Bold' }}>
+            Library
+          </Text>
+        </PressableScale>
         <View style={styles.me}>
           <Text variant="small" style={{ fontFamily: 'Nunito_700Bold' }}>
             Grandma Sue

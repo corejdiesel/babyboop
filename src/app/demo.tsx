@@ -12,8 +12,9 @@ export function demoData(plan: 'lite' | 'pro' = 'pro') {
     return d;
   };
   const dob = new Date(now.getFullYear(), now.getMonth() - 6, Math.max(1, now.getDate() - 9));
+  let seq = 0;
   const m = (months: number, day: number, x: Partial<Moment>): Moment => ({
-    id: `demo-${months}-${day}-${(x.prompt ?? x.text ?? '').length}`,
+    id: `demo-${seq++}`,
     issue: issueKey(ago(months, day)),
     childIds: ['ava'],
     text: '',
@@ -63,6 +64,14 @@ export function demoData(plan: 'lite' | 'pro' = 'pro') {
     m(1, 14, { prompt: 'What makes Ava laugh?', text: 'Peekaboo with a muslin. Every single time.', photos: ['demo:#FFC9DE:🙈', 'demo:#E3D4FF:😂'], collectionId: 'funny' }),
     m(1, 9, { prompt: 'Record Ava’s giggle', audio: [{ id: 'a3', kind: 'sound', seconds: 9, label: 'The giggle' }], collectionId: 'sounds' }),
     m(1, 4, { prompt: 'Any firsts this month?', text: 'First swim! She was unimpressed, then thrilled.', photos: ['demo:#BFE2FF:🏊'], collectionId: 'firsts' }),
+    m(3, 12, { prompt: 'Record Ava’s giggle', text: 'The very first proper laugh, at the dog.', photos: ['demo:#FFF0B3:🐶'], collectionId: 'firsts' }),
+    m(4, 6, { prompt: 'What noises does Ava make?', photos: ['demo:#E3D4FF:🌙', 'demo:#CDE7FC:🍼'], audio: [{ id: 'a4', kind: 'sound', seconds: 7, label: 'Newborn squeaks' }] }),
+    m(5, 25, { prompt: 'Tell everyone about the day Ava arrived.', text: 'Ava Rose, 7lb 2oz, born at 4:12am with a full head of hair.', photos: ['demo:#FCDDE9:👶', 'demo:#FFF9E6:🌅'], collectionId: 'firsts' }),
+    // Leo, big brother (3)
+    m(0, 2, { childIds: ['leo'], prompt: 'What did Leo tell you about his day?', text: 'Leo announced nursery has a “spider hospital”. Nobody can confirm this.', photos: ['demo:#DDF5EA:🕷️', 'demo:#FFF0B3:🦖'] }),
+    m(0, 1, { childIds: ['leo'], prompt: 'Record Leo singing', audio: [{ id: 'a5', kind: 'sound', seconds: 22, label: 'Twinkle Twinkle, Leo’s version' }] }),
+    m(1, 10, { childIds: ['leo'], text: 'First go on a scooter. Fearless, then very fearful.', photos: ['demo:#CDE7FC:🛴'], videos: [{ id: 'v2', uri: 'demo:#FFC9DE:🛴', seconds: 12 }] }),
+    m(0, 3, { childIds: ['ava', 'leo'], prompt: 'One photo that sums up the month, and why?', text: 'Leo “reading” Ava a bedtime story. She was asleep in a minute, he wasn’t.', photos: ['demo:#FCDDE9:📚'] }),
     m(2, 20, { prompt: 'Has Ava rolled over yet?', text: 'Front to back, mostly by accident.', photos: ['demo:#FFF0B3:🌼'], collectionId: 'firsts' }),
   ];
 
@@ -77,7 +86,10 @@ export function demoData(plan: 'lite' | 'pro' = 'pro') {
   return {
     onboarded: true,
     parentName: 'Alison',
-    children: [{ id: 'ava', name: 'Ava', dob: dob.toISOString() }],
+    children: [
+      { id: 'ava', name: 'Ava', dob: dob.toISOString() },
+      { id: 'leo', name: 'Leo', dob: new Date(now.getFullYear() - 3, now.getMonth() - 2, 14).toISOString() },
+    ],
     sendDay: 'first' as const,
     readers,
     moments,
