@@ -55,7 +55,7 @@ export default function ScheduleStep() {
       </View>
 
       <View style={{ gap: space.md, backgroundColor: colors.surfaceSoft, borderRadius: radii.lg, padding: space.lg }}>
-        <Text variant="caption" color={colors.accent}>
+        <Text variant="caption" color={colors.inkMuted}>
           Our promise to you
         </Text>
         {PROMISES.map((p) => (

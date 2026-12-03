@@ -300,9 +300,11 @@ export function Logo({ size = 34, color = colors.ink, mark = true }: { size?: nu
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.18 }} accessibilityRole="header" accessibilityLabel="Baby Boop">
       {mark ? <ThreadMark size={size * 0.95} /> : null}
-      <RNText style={{ fontFamily: fonts.display, fontSize: size, lineHeight: size * 1.1, color, letterSpacing: -size * 0.04 }}>
-        baby boop
-      </RNText>
+      {/* Two words with a real gap: tight tracking would otherwise swallow the space. */}
+      <View style={{ flexDirection: 'row', gap: size * 0.26 }} accessible={false}>
+        <RNText style={{ fontFamily: fonts.display, fontSize: size, lineHeight: size * 1.1, color, letterSpacing: -size * 0.03 }}>baby</RNText>
+        <RNText style={{ fontFamily: fonts.display, fontSize: size, lineHeight: size * 1.1, color, letterSpacing: -size * 0.03 }}>boop</RNText>
+      </View>
     </View>
   );
 }

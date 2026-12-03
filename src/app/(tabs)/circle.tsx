@@ -36,7 +36,7 @@ export default function Circle() {
         </Rise>
       ) : null}
 
-      <Rise index={2} style={[styles.box, { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.hairline }]}>
+      <Rise index={2} style={[styles.box, { backgroundColor: colors.surface,  }]}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text variant="bodyBold">
             {readers.length} {readers.length === 1 ? 'person' : 'people'}

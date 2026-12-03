@@ -52,7 +52,7 @@ export default function Join() {
         <Animated.View key={step} entering={FadeInDown.duration(420)} style={{ width: '100%' }}>
           {step === 'invite' ? (
             <Card style={{ gap: space.lg }}>
-              <Text variant="caption" color={colors.accent}>
+              <Text variant="caption" color={colors.inkMuted}>
                 You’re invited
               </Text>
               <Text style={styles.h}>

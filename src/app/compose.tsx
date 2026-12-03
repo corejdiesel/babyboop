@@ -83,7 +83,7 @@ export default function Compose() {
         title="Add a moment"
         action={
           <PressableScale onPress={save} disabled={!canSave} accessibilityRole="button">
-            <Text variant="bodyBold" color={canSave ? colors.accent : colors.inkFaint}>
+            <Text variant="bodyBold" color={canSave ? colors.ink : colors.inkFaint}>
               Save
             </Text>
           </PressableScale>

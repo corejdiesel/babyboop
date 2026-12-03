@@ -24,7 +24,7 @@ export function MomentCard({ moment, reader = false }: { moment: Moment; reader?
       {moment.videos?.map((v) => <VideoTile key={v.id} clip={v} style={{ height: 220 }} />)}
       <View style={{ gap: 6 }}>
         {moment.prompt ? (
-          <Text variant="small" color={colors.accent} style={{ fontFamily: fonts.displayLight, fontSize: 14 }}>
+          <Text variant="small" color={colors.inkMuted} style={{ fontFamily: fonts.displayLight, fontSize: 14 }}>
             {moment.prompt}
           </Text>
         ) : null}
@@ -58,9 +58,7 @@ export function MomentCard({ moment, reader = false }: { moment: Moment; reader?
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: colors.hairline,
+    borderRadius: radii.lg, 
     padding: space.md,
     gap: space.md,
   },

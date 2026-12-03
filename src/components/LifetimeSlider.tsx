@@ -109,7 +109,7 @@ export function LifetimeSlider({ child, reader = false }: { child: Child; reader
         {locked && ms.length ? <UnlockRow reader={reader} /> : null}
         {ms.length && !locked ? (
           <PressableScale onPress={() => router.push('/read')} style={{ alignSelf: 'flex-start' }}>
-            <Text variant="bodyBold" color={colors.accent} style={{ fontSize: 14 }}>
+            <Text variant="bodyBold" color={colors.ink} style={{ fontSize: 14 }}>
               Open the {monthName(sel.date)} issue ›
             </Text>
           </PressableScale>
@@ -162,7 +162,7 @@ export function LifetimeSlider({ child, reader = false }: { child: Child; reader
 
 const styles = StyleSheet.create({
   wrap: { gap: space.sm },
-  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.hairline, borderRadius: radii.lg, padding: space.lg, gap: space.md },
+  card: { backgroundColor: colors.surface,  borderRadius: radii.lg, padding: space.lg, gap: space.md },
   age: { fontFamily: fonts.display, fontSize: 26, color: colors.ink, letterSpacing: -0.4 },
   strip: { flexDirection: 'row', gap: 4 },
   ends: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4 },

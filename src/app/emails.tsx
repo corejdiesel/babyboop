@@ -35,7 +35,7 @@ export default function Emails() {
         </Text>
       </View>
       {Platform.OS === 'web' ? (
-        <View style={{ borderRadius: radii.lg, overflow: 'hidden', borderWidth: 1, borderColor: colors.hairline, height: 1100 }}>
+        <View style={{ borderRadius: radii.lg, overflow: 'hidden',  height: 1100 }}>
           {createElement('iframe', { srcDoc: e.html, title: e.subject, style: { border: 0, width: '100%', height: '100%' } })}
         </View>
       ) : (

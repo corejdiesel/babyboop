@@ -120,7 +120,7 @@ export default function Book() {
 }
 
 const styles = StyleSheet.create({
-  page: { aspectRatio: 0.78, backgroundColor: '#FFFDF8', borderRadius: 6, padding: space.lg, gap: space.sm, borderWidth: 1, borderColor: colors.hairline, overflow: 'hidden' },
+  page: { aspectRatio: 0.78, backgroundColor: '#FFFDF8', borderRadius: 6, padding: space.lg, gap: space.sm,  overflow: 'hidden' },
   cover: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceTint },
   coverTitle: { fontFamily: fonts.displayItalic, fontSize: 34, color: colors.ink, marginTop: space.sm },
   month: { fontFamily: fonts.display, fontSize: 22, color: colors.ink },

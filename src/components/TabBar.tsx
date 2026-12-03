@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -65,7 +65,7 @@ function Tab({ label, icon, focused, onPress }: { label: string; icon: IconName;
   }));
   return (
     <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected: focused }} style={styles.tab}>
-      <ThreadIcon name={icon} size={22} color={focused ? colors.accent : colors.inkFaint} key={String(focused)} />
+      <ThreadIcon name={icon} size={22} color={focused ? colors.ink : colors.inkFaint} key={String(focused)} />
       <Text variant="bodyBold" style={{ fontSize: 12 }} color={focused ? colors.ink : colors.inkFaint}>
         {label}
       </Text>
@@ -79,15 +79,14 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceGlass,
     borderRadius: radii.pill,
+    ...(Platform.OS === 'web' ? ({ backdropFilter: 'blur(16px)' } as object) : {}),
     paddingHorizontal: 10,
     height: 72,
-    width: 360,
-    borderWidth: 1,
-    borderColor: colors.hairline,
+    width: 360, 
   },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 1, height: '100%' },
   centre: { width: 70, alignItems: 'center', marginTop: -26 },
-  dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: colors.accent, marginTop: 3 },
+  dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: colors.ink, marginTop: 3 },
 });

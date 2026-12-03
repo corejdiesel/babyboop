@@ -73,7 +73,7 @@ export default function Settings() {
             sub={showCode ? 'PEAR · MOON · 4271 · OTTER · 9KQ2' : 'Keep it somewhere safe. It’s the only way back in if you lose every device.'}
             right={
               <PressableScale onPress={() => setShowCode((s) => !s)}>
-                <Text variant="bodyBold" color={colors.accent} style={{ fontSize: 14 }}>
+                <Text variant="bodyBold" color={colors.ink} style={{ fontSize: 14 }}>
                   {showCode ? 'Hide' : 'Show'}
                 </Text>
               </PressableScale>
@@ -212,7 +212,7 @@ function Toggle({ on, onChange }: { on: boolean; onChange?: (v: boolean) => void
 
 const styles = StyleSheet.create({
   preview: { backgroundColor: colors.yellow, borderRadius: radii.md, padding: space.md },
-  group: { borderRadius: radii.lg, borderWidth: 1, borderColor: colors.hairline, overflow: 'hidden' },
+  group: { borderRadius: radii.lg,  overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderBottomWidth: 1, borderBottomColor: colors.hairline, backgroundColor: colors.surface },
   toggle: { width: 48, height: 28, borderRadius: 14, backgroundColor: colors.hairline, padding: 2 },
   knob: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' },

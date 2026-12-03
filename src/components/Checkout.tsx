@@ -70,7 +70,7 @@ export function Checkout({ amount, label, onPaid }: { amount: string; label: str
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.md, borderWidth: 1, borderColor: colors.hairline },
+  box: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.md,  },
   test: { alignSelf: 'flex-start', backgroundColor: colors.warnSoft, borderRadius: radii.pill, paddingHorizontal: 10, paddingVertical: 4 },
   busy: { flexDirection: 'row', gap: space.sm, alignItems: 'center', justifyContent: 'center', height: 54 },
 });

@@ -101,7 +101,7 @@ export default function Capsule() {
           return (
             <View key={k} style={styles.issueRow}>
               <View style={styles.month}>
-                <Text variant="bodyBold" style={{ fontSize: 12 }} color={colors.accent}>
+                <Text variant="bodyBold" style={{ fontSize: 12 }} color={colors.ink}>
                   {monthName(d).slice(0, 3).toUpperCase()}
                 </Text>
                 <Text variant="small" color={colors.inkMuted}>
@@ -137,11 +137,11 @@ const styles = StyleSheet.create({
   address: { backgroundColor: colors.surfaceTint, borderRadius: radii.xl, padding: space.xl, gap: space.sm },
   handle: { fontFamily: fonts.display, fontSize: 24, color: colors.ink, letterSpacing: -0.4 },
   reserve: { alignSelf: 'flex-start', backgroundColor: colors.ink, borderRadius: radii.pill, paddingHorizontal: 18, height: 42, justifyContent: 'center', marginTop: 4 },
-  letterBox: { borderWidth: 1, borderColor: colors.hairline, borderRadius: radii.lg, padding: space.lg, gap: space.md },
+  letterBox: {  borderRadius: radii.lg, padding: space.lg, gap: space.md },
   input: { minHeight: 70, fontFamily: fonts.displayLight, fontSize: 17, lineHeight: 24, color: colors.ink, textAlignVertical: 'top', outlineStyle: 'none' } as object,
-  seal: { backgroundColor: colors.accent, borderRadius: radii.pill, paddingHorizontal: 16, height: 36, justifyContent: 'center' },
+  seal: { backgroundColor: colors.ink, borderRadius: radii.pill, paddingHorizontal: 16, height: 36, justifyContent: 'center' },
   envelope: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderRadius: radii.lg, backgroundColor: colors.surfaceSoft },
   issueRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: colors.hairline },
   month: { width: 52, height: 52, borderRadius: radii.md, backgroundColor: colors.surfaceTint, alignItems: 'center', justifyContent: 'center' },
-  book: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.hairline },
+  book: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderRadius: radii.lg,  },
 });

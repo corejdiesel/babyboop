@@ -129,6 +129,6 @@ export default function Inbox() {
 const styles = StyleSheet.create({
   addr: { gap: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.surfaceSoft, borderRadius: radii.lg, padding: space.lg },
-  card: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.md, alignItems: 'center', borderWidth: 1, borderColor: colors.hairline },
+  card: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.md, alignItems: 'center',  },
   big: { fontFamily: fonts.display, fontSize: 24, color: colors.ink, textAlign: 'center' },
 });

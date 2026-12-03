@@ -24,7 +24,7 @@ function WelcomeWide() {
       <View style={styles.wideRow}>
         <View style={{ flex: 1, gap: space.xl, maxWidth: 560 }}>
           <Animated.View entering={after(0)}>
-            <Text variant="caption" color={colors.accent}>
+            <Text variant="caption" color={colors.inkMuted}>
               A private monthly newsletter for your family
             </Text>
           </Animated.View>

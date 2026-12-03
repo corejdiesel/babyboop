@@ -62,7 +62,7 @@ export function QuestionDeck({ prompts, month }: { prompts: Prompt[]; month: str
       <View style={styles.head}>
         <Text variant="title">Questions for you</Text>
         <PressableScale onPress={() => router.push('/questions')}>
-          <Text variant="bodyBold" color={colors.accent} style={{ fontSize: 14 }}>
+          <Text variant="bodyBold" color={colors.ink} style={{ fontSize: 14 }}>
             Browse all
           </Text>
         </PressableScale>
@@ -279,7 +279,7 @@ export function AnswerCard({
                 setText(tidied);
                 setTidied(null);
               }}>
-              <Text variant="bodyBold" color={colors.accent} style={{ marginLeft: space.md }}>
+              <Text variant="bodyBold" color={colors.ink} style={{ marginLeft: space.md }}>
                 Use this
               </Text>
             </PressableScale>
@@ -310,8 +310,8 @@ export function AnswerCard({
 function Tool({ label, icon, hot, pro, onPress }: { label: string; icon: IconName; hot?: boolean; pro?: boolean; onPress: () => void }) {
   return (
     <PressableScale onPress={onPress} style={[styles.tool, hot && styles.toolHot]}>
-      <ThreadIcon name={icon} size={17} color={hot ? colors.accent : colors.ink} draw={false} />
-      <Text variant="bodyBold" style={{ fontSize: 13 }} color={hot ? colors.accent : colors.ink}>
+      <ThreadIcon name={icon} size={17} color={colors.ink} draw={false} />
+      <Text variant="bodyBold" style={{ fontSize: 13 }} color={colors.ink}>
         {label}
       </Text>
       {pro ? (
@@ -328,7 +328,7 @@ function Tool({ label, icon, hot, pro, onPress }: { label: string; icon: IconNam
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   card: { borderRadius: radii.xl, padding: space.xl, gap: space.lg },
-  cardFlat: { borderWidth: 1, borderColor: colors.hairline, borderRadius: radii.lg, padding: space.lg },
+  cardFlat: {  borderRadius: radii.lg, padding: space.lg },
   question: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.4, color: colors.ink },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   choice: {
@@ -336,11 +336,9 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: radii.pill,
     backgroundColor: colors.surface,
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.hairline,
+    justifyContent: 'center', 
   },
-  choiceOn: { backgroundColor: colors.ink, borderColor: colors.ink },
+  choiceOn: { backgroundColor: colors.highlight },
   answerBox: { backgroundColor: colors.surface, borderRadius: radii.lg, padding: space.md, gap: space.md },
   input: {
     minHeight: 64,
@@ -369,9 +367,7 @@ const styles = StyleSheet.create({
     height: 38,
     justifyContent: 'center',
     borderRadius: radii.pill,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.hairline,
+    backgroundColor: colors.surface, 
   },
   helper: { backgroundColor: colors.surface, borderRadius: radii.lg, padding: space.lg, gap: space.md, borderWidth: 1, borderColor: colors.accentSoft },
   follow: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: radii.pill, backgroundColor: colors.surfaceSoft },
@@ -380,7 +376,7 @@ const styles = StyleSheet.create({
   dotsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.md },
   dots: { flexDirection: 'row', gap: 6, alignItems: 'center' },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.hairline },
-  dotOn: { width: 18, backgroundColor: colors.accent },
+  dotOn: { width: 18, backgroundColor: colors.ink },
   arrow: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceSoft },
   toast: {
     position: 'absolute',

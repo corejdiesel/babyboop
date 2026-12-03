@@ -113,6 +113,6 @@ const styles = StyleSheet.create({
   option: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.xl, borderRadius: radii.xl, borderWidth: 2, borderColor: colors.hairline, backgroundColor: colors.surface },
   optionOn: { borderColor: colors.ink, backgroundColor: colors.surfaceTint },
   title: { fontFamily: fonts.display, fontSize: 20, color: colors.ink },
-  card: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.md, alignItems: 'center', borderWidth: 1, borderColor: colors.hairline },
+  card: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.md, alignItems: 'center',  },
   note: { backgroundColor: colors.successSoft, borderRadius: radii.md, padding: space.md },
 });

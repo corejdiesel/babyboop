@@ -62,7 +62,7 @@ export function OnboardingShell({
             </PressableScale>
             <Text style={styles.railTitle}>
               Let’s set up your{'\n'}
-              <Text style={[styles.railTitle, { fontFamily: fonts.displayItalic, color: colors.accent }]}>
+              <Text style={[styles.railTitle, { fontFamily: fonts.displayItalic, color: colors.ink }]}>
                 little newsletter.
               </Text>
             </Text>
@@ -75,7 +75,7 @@ export function OnboardingShell({
                       style={[
                         styles.stepDot,
                         state === 'done' && { backgroundColor: colors.ink },
-                        state === 'now' && { backgroundColor: colors.accent },
+                        state === 'now' && { backgroundColor: colors.pinkDeep },
                       ]}>
                       <Text variant="bodyBold" color={state === 'next' ? colors.inkMuted : colors.onInk} style={{ fontSize: 13 }}>
                         {state === 'done' ? '✓' : i + 1}

@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -36,11 +37,12 @@ export default function Home() {
     <AppScreen kicker={`${month} issue`} title={`${names}’s`} italic={month}>
       <Rise index={1}>
         <View style={styles.issue}>
+          <LinearGradient colors={[colors.pinkDeep, colors.pink, colors.pinkSoft]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: space.md }}>
             <Text style={styles.big}>{days}</Text>
             <View style={{ flex: 1, paddingBottom: 6 }}>
               <Text variant="bodyBold">{days === 1 ? 'day' : 'days'} until it sends</Text>
-              <Text variant="small" color={colors.inkMuted}>
+              <Text variant="small" color={colors.ink} style={{ opacity: 0.7 }}>
                 {prettyDate(send)} · to {verified || readers.length} {readers.length === 1 ? 'person' : 'people'}
               </Text>
             </View>
@@ -53,7 +55,7 @@ export default function Home() {
           <View style={styles.progress}>
             <View style={[styles.progressFill, { width: `${Math.min(100, thisMonth.length * 14)}%` }]} />
           </View>
-          <Text variant="small" color={colors.inkMuted}>
+          <Text variant="small" color={colors.ink} style={{ opacity: 0.7 }}>
             {thisMonth.length} moments · {photoCount} photos · {clipCount} sounds
             {children[0] ? ` · ${children.map((c) => `${c.name} is ${ageLabel(new Date(c.dob), now).toLowerCase()}`).join(', ')}` : ''}
           </Text>
@@ -89,16 +91,14 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   issue: {
-    backgroundColor: colors.surface,
     borderRadius: radii.xl,
-    borderWidth: 1,
-    borderColor: colors.hairline,
+    overflow: 'hidden',
     padding: space.xl,
     gap: space.md,
   },
-  big: { fontFamily: fonts.display, fontSize: 56, lineHeight: 58, color: colors.accent, letterSpacing: -1.5 },
-  previewBtn: { height: 40, paddingHorizontal: 16, borderRadius: radii.pill, backgroundColor: colors.surfaceSoft, justifyContent: 'center' },
-  progress: { height: 6, borderRadius: 3, backgroundColor: colors.surfaceSoft, overflow: 'hidden' },
-  progressFill: { height: '100%', backgroundColor: colors.pinkDeep, borderRadius: 3 },
+  big: { fontFamily: fonts.displayLight, fontSize: 64, lineHeight: 64, color: colors.ink, letterSpacing: -2.5 },
+  previewBtn: { height: 40, paddingHorizontal: 16, borderRadius: radii.pill, backgroundColor: colors.surfaceGlass, justifyContent: 'center' },
+  progress: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.6)', overflow: 'hidden' },
+  progressFill: { height: '100%', backgroundColor: colors.ink, borderRadius: 3 },
   empty: { padding: space.xl, gap: space.sm, borderRadius: radii.lg, backgroundColor: colors.surfaceSoft },
 });

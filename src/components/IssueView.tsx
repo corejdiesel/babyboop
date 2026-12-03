@@ -185,7 +185,7 @@ function Entry({ m, locked, interactive, as }: { m: Moment; locked: boolean; int
                       comment(m.id, as, draft.trim());
                       setDraft('');
                     }}>
-                    <Text variant="bodyBold" color={colors.accent}>
+                    <Text variant="bodyBold" color={colors.ink}>
                       Send
                     </Text>
                   </PressableScale>
@@ -200,10 +200,10 @@ function Entry({ m, locked, interactive, as }: { m: Moment; locked: boolean; int
 }
 
 const styles = StyleSheet.create({
-  paper: { backgroundColor: colors.surface, borderRadius: radii.xl, overflow: 'hidden', borderWidth: 1, borderColor: colors.hairline },
+  paper: { backgroundColor: colors.surface, borderRadius: radii.xl, overflow: 'hidden',  },
   masthead: { padding: space.xl, paddingTop: space.xl, gap: 4, overflow: 'hidden', minHeight: 170 },
   title: { fontFamily: fonts.display, fontSize: 30, lineHeight: 35, letterSpacing: -0.6, color: colors.ink },
-  prompt: { fontFamily: fonts.displayItalic, fontSize: 19, lineHeight: 25, color: colors.accent },
+  prompt: { fontFamily: fonts.displayLight, fontSize: 20, lineHeight: 26, letterSpacing: -0.3, color: colors.inkMuted },
   body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 25, color: colors.ink },
   choice: { alignSelf: 'flex-start', backgroundColor: colors.surfaceSoft, borderRadius: radii.pill, paddingHorizontal: 12, paddingVertical: 6 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
@@ -212,8 +212,8 @@ const styles = StyleSheet.create({
   react: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, height: 32, borderRadius: radii.pill, backgroundColor: colors.surfaceSoft },
   reactOn: { backgroundColor: colors.accentSoft },
   comment: { backgroundColor: colors.surfaceSoft, borderRadius: radii.md, paddingHorizontal: space.md, paddingVertical: space.sm, alignSelf: 'flex-start', maxWidth: '92%' },
-  commentBox: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderWidth: 1, borderColor: colors.hairline, borderRadius: radii.pill, paddingHorizontal: space.md, height: 40 },
+  commentBox: { flexDirection: 'row', alignItems: 'center', gap: space.sm,  borderRadius: radii.pill, paddingHorizontal: space.md, height: 40 },
   commentInput: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: colors.ink, outlineStyle: 'none' } as object,
   cta: { backgroundColor: colors.surfaceTint, borderRadius: radii.lg, padding: space.xl, gap: space.sm, alignItems: 'center' },
-  ctaBtn: { marginTop: space.sm, backgroundColor: colors.accent, borderRadius: radii.pill, paddingHorizontal: 22, height: 46, justifyContent: 'center' },
+  ctaBtn: { marginTop: space.sm, backgroundColor: colors.ink, borderRadius: radii.pill, paddingHorizontal: 22, height: 46, justifyContent: 'center' },
 });

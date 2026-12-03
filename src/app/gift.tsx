@@ -78,7 +78,7 @@ export default function Gift() {
               </Text>
               <Text style={styles.title}>{chipping ? CHIP_IN.name : gift?.name}</Text>
             </View>
-            <Text variant="bodyBold" color={colors.accent}>
+            <Text variant="bodyBold" color={colors.ink}>
               Change
             </Text>
           </PressableScale>
@@ -206,5 +206,5 @@ const styles = StyleSheet.create({
   summary: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surfaceSoft, borderRadius: radii.lg, padding: space.lg },
   code: { fontFamily: fonts.bodyHeavy, fontSize: 26, letterSpacing: 2, color: colors.ink, marginVertical: space.sm },
   track: { height: 10, borderRadius: 5, backgroundColor: colors.surfaceSoft, overflow: 'hidden' },
-  fill: { height: 10, borderRadius: 5, backgroundColor: colors.accent },
+  fill: { height: 10, borderRadius: 5, backgroundColor: colors.pinkDeep },
 });

@@ -75,7 +75,7 @@ export function Landing() {
         <View style={[styles.hero, { paddingHorizontal: pad, flexDirection: wide ? 'row' : 'column' }]}>
           <View style={{ flex: wide ? 1 : undefined, gap: space.xl, maxWidth: 580 }}>
             <Animated.View entering={FadeInDown.delay(1400).duration(700)}>
-              <Text variant="caption" color={colors.accent}>
+              <Text variant="caption" color={colors.inkMuted}>
                 A private monthly newsletter for your family
               </Text>
             </Animated.View>
@@ -167,7 +167,7 @@ export function Landing() {
                   ✓ {x}
                 </Text>
               ))}
-              <Text variant="bodyBold" color={colors.accent} style={{ marginTop: space.sm }}>
+              <Text variant="bodyBold" color={colors.ink} style={{ marginTop: space.sm }}>
                 Give this ›
               </Text>
             </PressableScale>
@@ -242,7 +242,7 @@ function Block({
     <View onLayout={onLayout} style={{ backgroundColor: tint ?? 'transparent', paddingVertical: 72 }}>
       <View style={{ paddingHorizontal: pad, gap: space.xxl, width: '100%', maxWidth: 1280, alignSelf: 'center' }}>
         <View style={{ gap: space.sm }}>
-          <Text variant="caption" color={colors.accent}>
+          <Text variant="caption" color={colors.inkMuted}>
             {kicker}
           </Text>
           <Text style={styles.h2} accessibilityRole="header">
@@ -284,7 +284,7 @@ function PriceCard({ name, price, per, perks, cta, onPress, featured }: { name: 
   return (
     <View style={[styles.card, { flex: 1 }, featured && styles.featured]}>
       {featured ? (
-        <Text variant="caption" color={colors.accent}>
+        <Text variant="caption" color={colors.inkMuted}>
           Most families
         </Text>
       ) : null}
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
   h1Small: { fontSize: 44, lineHeight: 48, letterSpacing: -1.2 },
   h2: { fontFamily: fonts.display, fontSize: 38, lineHeight: 44, letterSpacing: -0.8, color: colors.ink },
   iconWrap: { width: 52, height: 52, borderRadius: 26, backgroundColor: colors.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
-  card: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.sm, borderWidth: 1, borderColor: colors.hairline, ...shadow },
+  card: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.xl, gap: space.sm,  ...shadow },
   featured: { borderWidth: 2, borderColor: colors.ink },
   cardTitle: { fontFamily: fonts.display, fontSize: 22, lineHeight: 27, color: colors.ink },
   price: { fontFamily: fonts.display, fontSize: 32, color: colors.ink },

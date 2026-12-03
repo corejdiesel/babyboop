@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.hairline,
   },
-  extras: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.lg, gap: space.sm, borderWidth: 1, borderColor: colors.hairline },
+  extras: { backgroundColor: colors.surface, borderRadius: radii.xl, padding: space.lg, gap: space.sm,  },
   extra: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm },
   me: { flexDirection: 'row', gap: 6, backgroundColor: colors.surfaceSoft, borderRadius: radii.pill, paddingHorizontal: 12, paddingVertical: 6 },
 });

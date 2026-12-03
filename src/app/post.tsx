@@ -38,7 +38,7 @@ export default function Post() {
       {step === 'form' ? (
         <Rise index={1} style={{ gap: space.lg }}>
           <View style={styles.paper}>
-            <Text variant="caption" color={colors.accent}>
+            <Text variant="caption" color={colors.inkMuted}>
               Every month
             </Text>
             <Text variant="body">A beautifully printed issue, posted first class on send day. Photos, notes, and a QR code to hear the sounds.</Text>
