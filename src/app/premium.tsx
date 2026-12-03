@@ -5,6 +5,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { AppScreen } from '@/components/AppScreen';
 import { Button, haptic, PressableScale, Rise, Text } from '@/components/ui';
+import { LIMITS, PRICING } from '@/lib/pricing';
 import { useStore } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
 
@@ -15,22 +16,31 @@ const PLANS = [
     price: 'Free',
     per: 'always',
     tint: colors.surfaceSoft,
-    perks: ['The last 3 months in full, one photo from each older month', 'Photos only, up to 15 an issue', 'Voice notes and sounds', 'Open albums', 'Unlimited family readers'],
+    perks: [`Up to ${LIMITS.litePhotosPerIssue} photos an issue`, 'The last 3 months in full, one photo from each older month', 'Voice notes and sounds', 'Unlimited family readers'],
     missing: ['No video'],
   },
   {
     id: 'pro',
     name: 'Pro',
-    price: '£2.99',
-    per: 'a month',
+    price: PRICING.pro.monthly,
+    per: `a month, or ${PRICING.pro.yearly} a year`,
     tint: colors.surfaceTint,
-    perks: ['Every photo from every month, all time', 'Video clips as well as photos', 'Unlimited photos', 'Private albums just for you two', '{name}’s own inbox included', '20% off printed books'],
+    perks: ['Every photo from every month, all time', 'Video clips as well as photos', 'Unlimited photos', 'Private albums just for you two', '20% off printed books'],
+    missing: [],
+  },
+  {
+    id: 'inbox',
+    name: '{name}’s inbox',
+    price: PRICING.childInbox.monthly,
+    per: 'a month, add-on',
+    tint: '#EEF6FE',
+    perks: ['{handle} reserved', 'Every issue and letter delivered there', 'Hand it over when they’re ready'],
     missing: [],
   },
   {
     id: 'post',
     name: 'Post edition',
-    price: '£4.99',
+    price: PRICING.postEdition.monthly,
     per: 'a month, gifted',
     tint: '#FFF9E6',
     perks: ['A printed issue through Grandma’s door', 'Grandparents can pay for it', 'Turn printing off any time in Settings'],
@@ -69,7 +79,7 @@ export default function Premium() {
               <Text variant="bodyBold">
                 {p.price} <Text variant="small" color={colors.inkMuted}>{p.per}</Text>
               </Text>
-              {on || p.id !== 'post' ? (
+              {on || p.id === 'lite' || p.id === 'pro' ? (
                 <Animated.View entering={FadeIn.duration(200)} style={{ gap: 6, marginTop: 4 }}>
                   {p.perks.map((perk) => (
                     <Text key={perk} variant="small">
@@ -94,7 +104,7 @@ export default function Premium() {
       </Rise>
       <Rise index={2} style={{ gap: space.sm }}>
         <Button
-          label={gift ? 'Gift Pro to the family' : pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : 'Try Pro free for 30 days'}
+          label={gift ? 'Gift Pro to the family' : pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : pick === 'inbox' ? `Reserve ${handle}` : `Try Pro free for ${PRICING.trialDays} days`}
           onPress={() => {
             haptic.success();
             if (pick === 'pro' || pick === 'lite') setPlan(pick);

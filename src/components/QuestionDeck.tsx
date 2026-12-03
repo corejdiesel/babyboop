@@ -8,6 +8,7 @@ import { AudioChip, PhotoTile, Recorder, VideoTile } from './Media';
 import { type IconName, ThreadIcon } from './Thread';
 import { haptic, PressableScale, Text } from './ui';
 import { followUps, helperRuntime, tidy } from '@/lib/helper';
+import { photoLimit } from '@/lib/pricing';
 import type { Prompt } from '@/lib/prompts';
 import { type AudioClip, useStore, type VideoClip } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
@@ -153,7 +154,7 @@ export function AnswerCard({
 
   const pick = async () => {
     const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsMultipleSelection: true, quality: 0.85 });
-    if (!res.canceled) setPhotos((p) => [...p, ...res.assets.map((a) => a.uri)].slice(0, 15));
+    if (!res.canceled) setPhotos((p) => [...p, ...res.assets.map((a) => a.uri)].slice(0, photoLimit(plan)));
   };
 
   const pickVideo = async () => {

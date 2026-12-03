@@ -7,11 +7,11 @@ import Animated, { FadeIn, FadeOut, LinearTransition, ZoomIn } from 'react-nativ
 import { AudioChip, PhotoTile, Recorder, VideoTile } from '@/components/Media';
 import { ModalShell } from '@/components/ModalShell';
 import { Button, Chip, Field, haptic, PressableScale, Text } from '@/components/ui';
-import { monthName } from '@/lib/dates';
+import { issueKey, monthName } from '@/lib/dates';
+import { photoLimit } from '@/lib/pricing';
 import { type AudioClip, useStore, type VideoClip } from '@/lib/store';
 import { colors, motion, radii, shadow, space } from '@/theme/tokens';
 
-const MAX_PHOTOS = 15; // free tier limit per issue, from the plan
 
 /**
  * Add a moment: photos and/or a line of text, optionally answering a prompt.
@@ -21,6 +21,8 @@ export default function Compose() {
   const params = useLocalSearchParams<{ prompt?: string; child?: string; demo?: string }>();
   const collections = useStore((s) => s.collections);
   const plan = useStore((s) => s.plan);
+  const usedThisMonth = useStore((s) => s.moments.filter((m) => m.issue === issueKey()).reduce((n, m) => n + m.photos.length, 0));
+  const MAX_PHOTOS = Math.max(0, photoLimit(plan) - usedThisMonth);
   const children = useStore((s) => s.children);
   const addMoment = useStore((s) => s.addMoment);
 
@@ -116,6 +118,13 @@ export default function Compose() {
                 </PressableScale>
               </Animated.View>
             ))}
+            {photos.length >= MAX_PHOTOS && plan !== 'pro' ? (
+              <PressableScale onPress={() => router.push('/premium')} style={[styles.thumbWrap, styles.addTile]} accessibilityRole="button">
+                <Text variant="small" align="center" color={colors.inkMuted}>
+                  {'Lite holds 5 a month.\nMore with Pro'}
+                </Text>
+              </PressableScale>
+            ) : null}
             {photos.length < MAX_PHOTOS ? (
               <PressableScale onPress={pick} style={[styles.thumbWrap, styles.addTile]} accessibilityRole="button">
                 <Text style={{ fontSize: 28 }}>📷</Text>

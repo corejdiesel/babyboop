@@ -7,6 +7,7 @@ import { AppScreen } from '@/components/AppScreen';
 import { LifetimeSlider } from '@/components/LifetimeSlider';
 import { PressableScale, Rise, Text } from '@/components/ui';
 import { monthName, prettyDate } from '@/lib/dates';
+import { PRICING } from '@/lib/pricing';
 import { useStore } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
 
@@ -16,7 +17,7 @@ import { colors, fonts, radii, space } from '@/theme/tokens';
  * take the account over one day.
  */
 export default function Capsule() {
-  const { children, moments, letters, plan, parentName, addLetter } = useStore();
+  const { children, moments, letters, parentName, addLetter } = useStore();
   const child = children[0];
   const name = child?.name ?? 'your little one';
   const [draft, setDraft] = useState('');
@@ -41,19 +42,11 @@ export default function Capsule() {
         <Text variant="small" color={colors.inkMuted}>
           Every issue, letter and photo lands here too. When {name} is old enough, hand them the keys to their whole childhood.
         </Text>
-        {plan === 'pro' ? (
-          <View style={styles.badge}>
-            <Text variant="bodyBold" style={{ fontSize: 12 }} color={colors.success}>
-              Reserved for {name}
-            </Text>
-          </View>
-        ) : (
-          <PressableScale onPress={() => router.push('/premium')} style={styles.reserve}>
-            <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 14 }}>
-              Included with Pro
-            </Text>
-          </PressableScale>
-        )}
+        <PressableScale onPress={() => router.push('/premium')} style={styles.reserve}>
+          <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 14 }}>
+            {`Reserve it · ${PRICING.childInbox.monthly} a month`}
+          </Text>
+        </PressableScale>
       </Rise>
 
       <Rise index={2} style={{ gap: space.md }}>
@@ -143,7 +136,6 @@ export default function Capsule() {
 const styles = StyleSheet.create({
   address: { backgroundColor: colors.surfaceTint, borderRadius: radii.xl, padding: space.xl, gap: space.sm },
   handle: { fontFamily: fonts.display, fontSize: 24, color: colors.ink, letterSpacing: -0.4 },
-  badge: { alignSelf: 'flex-start', backgroundColor: colors.successSoft, borderRadius: radii.pill, paddingHorizontal: 12, paddingVertical: 6, marginTop: 4 },
   reserve: { alignSelf: 'flex-start', backgroundColor: colors.ink, borderRadius: radii.pill, paddingHorizontal: 18, height: 42, justifyContent: 'center', marginTop: 4 },
   letterBox: { borderWidth: 1, borderColor: colors.hairline, borderRadius: radii.lg, padding: space.lg, gap: space.md },
   input: { minHeight: 70, fontFamily: fonts.displayLight, fontSize: 17, lineHeight: 24, color: colors.ink, textAlignVertical: 'top', outlineStyle: 'none' } as object,

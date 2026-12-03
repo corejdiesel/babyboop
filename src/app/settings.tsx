@@ -7,6 +7,7 @@ import { AppScreen } from '@/components/AppScreen';
 import { haptic, PressableScale, Rise, Text } from '@/components/ui';
 import { SEND_DAY_LABEL } from '@/lib/dates';
 import { helperRuntime } from '@/lib/helper';
+import { LIMITS, PRICING } from '@/lib/pricing';
 import { useStore } from '@/lib/store';
 import { colors, motion, radii, space } from '@/theme/tokens';
 
@@ -92,7 +93,7 @@ export default function Settings() {
           <Row
             icon="🌸"
             title={plan === 'pro' ? 'Baby Boop Pro' : 'Lite plan'}
-            sub={plan === 'pro' ? 'Photos and video, private albums, child’s inbox' : 'Photos only, 15 an issue, open albums'}
+            sub={plan === 'pro' ? `Photos and video, every month, private albums · ${PRICING.pro.monthly} a month` : `Photos only, ${LIMITS.litePhotosPerIssue} an issue, last 3 months in full`}
             right={
               plan === 'pro' ? null : (
                 <PressableScale onPress={() => router.push('/premium')} style={styles.upgrade}>
