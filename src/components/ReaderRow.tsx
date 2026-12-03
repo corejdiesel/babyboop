@@ -1,0 +1,86 @@
+import { StyleSheet, View } from 'react-native';
+import Animated, { FadeOutLeft, LinearTransition, ZoomIn } from 'react-native-reanimated';
+
+import { relationshipEmoji } from './ReaderForm';
+import { PressableScale, Pill, Text } from './ui';
+import { prettyPhone, type Reader } from '@/lib/store';
+import { colors, motion, radii, space } from '@/theme/tokens';
+
+const STATUS = {
+  not_invited: { label: 'Not invited yet', tone: 'neutral' },
+  invited: { label: 'Invite sent', tone: 'warn' },
+  verified: { label: 'Verified', tone: 'success' },
+} as const;
+
+export function ReaderRow({
+  reader,
+  onRemove,
+  onInvite,
+}: {
+  reader: Reader;
+  onRemove?: () => void;
+  onInvite?: () => void;
+}) {
+  const s = STATUS[reader.status];
+  return (
+    <Animated.View
+      entering={ZoomIn.springify().damping(motion.spring.damping)}
+      exiting={FadeOutLeft.duration(220)}
+      layout={LinearTransition.springify().damping(18)}
+      style={styles.row}>
+      <View style={styles.avatar}>
+        <Text style={{ fontSize: 22 }}>{relationshipEmoji(reader.relationship)}</Text>
+      </View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text variant="bodyBold">{reader.name}</Text>
+        <Text variant="small" color={colors.inkMuted}>
+          {reader.relationship} · {prettyPhone(reader.phone)}
+        </Text>
+        <View style={{ marginTop: 4 }}>
+          <Pill label={s.label} tone={s.tone} />
+        </View>
+      </View>
+      <View style={{ alignItems: 'flex-end', gap: space.sm }}>
+        {onInvite && reader.status === 'not_invited' ? (
+          <PressableScale onPress={onInvite} style={styles.invite} accessibilityRole="button">
+            <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 13 }}>
+              Invite
+            </Text>
+          </PressableScale>
+        ) : null}
+        {onRemove ? (
+          <PressableScale onPress={onRemove} accessibilityRole="button" accessibilityLabel={`Remove ${reader.name}`}>
+            <Text variant="small" color={colors.inkMuted}>
+              Remove
+            </Text>
+          </PressableScale>
+        ) : null}
+      </View>
+    </Animated.View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    padding: space.md,
+    borderRadius: radii.lg,
+    backgroundColor: colors.surfaceSoft,
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  invite: {
+    backgroundColor: colors.ink,
+    borderRadius: radii.pill,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+  },
+});
