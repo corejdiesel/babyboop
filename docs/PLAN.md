@@ -135,7 +135,7 @@ Numbers are placeholders to test, not decisions. Letterloop charges about £44/y
   - **Recorded sounds:** capture the giggle, the babble, the first "mama" as an audio clip that plays in the issue. Audio of the child is treated like photos: **end‑to‑end encrypted**, and blurred/hidden in the email behind "tap to listen".
 - **A swipeable deck to choose what to answer.** Each month the parent gets about 8 of these cards per child, picked for the child's age that month. Swipe left to skip a question, answer inline on the ones they like, and 2–3 answered cards make a full issue.
 - **"Browse all" as a calmer option.** A scrollable list grouped by theme (firsts, funny moments, food, sleep, personality, family, letters to the child), with the same inline answer area on each question.
-- **Tidy‑up help (opt‑in).** Turn a rambling voice note into a couple of warm sentences, or suggest a follow‑up question. On‑device models first where the phone supports them. A server‑side text model can be an opt‑in extra, text only and never photos (see section 6).
+- **Tidy‑up help (opt‑in).** Turn a rambling voice note into a couple of warm sentences, or suggest a follow‑up question. Text only, never photos or audio. **Where it runs (Joe, 3 December 2026):** the app checks whether the phone can run a model itself (iOS: Apple Intelligence / Foundation Models available; Android: Gemini Nano via AICore; web: WebGPU) and uses it if so. If not, it automatically falls back to a server‑side text model from a provider contracted for no training and no retention. A small line tells the parent which is used, e.g. _"Tidied on your phone"_ or _"Tidied securely by our AI partner. Text only, never stored or used for training."_
 - **Readers' questions** (later phase) appear in the deck with a "from Grandma" tag.
 - **Skip is fine.** No streaks, no guilt. If nothing's answered, the issue still goes out with photos and a "this month" header.
 
@@ -337,8 +337,8 @@ Freemium (recommended, as above) vs fully free with only upsells (child inbox, b
 **D8. Platform order.**
 Build iOS and Android together with Expo, but test and launch on iOS first? Recommended: yes, since the target audience skews iPhone in the UK and iOS share extensions are the harder part.
 
-**D9. Use of AI anywhere. Partly decided (3 Dec 2026).**
-Photos never touch AI outside the parent's phone. Voice answers are transcribed on the device. A text helper (tidy a voice note, suggest a follow‑up question) is allowed, opt‑in and clearly labelled. Still open: whether the helper runs only on the device (more private, only on newer phones) or can also use a server‑side text model (works on every phone; text is sent to an AI provider under a no‑training, no‑retention agreement). Recommended: on‑device where available, server opt‑in as the fallback, and decide before Phase 2.
+**D9. Use of AI anywhere. Decided (3 Dec 2026).**
+Photos and recordings never touch AI outside the parent's phone. Voice notes are transcribed on the device. The opt‑in text helper runs on the device when the phone is capable (checked automatically), and otherwise falls back to a no‑training, no‑retention server text model, with a short line telling the parent which was used. Details in 5.5.
 
 ---
 
