@@ -109,7 +109,7 @@ The planning figures are deliberately higher than the funnel maths in the base a
 Every issue goes to 5–15 readers. Some are expecting or have young children, and almost all of them know someone who is.
 
 - **"Made with Baby Boop" footer** on every email and web view, with "Start one for your little one" linking to a landing page that shows the actual issue design.
-- **Birth announcement**: the biggest single moment. Make it beautiful and shareable (with the parent's permission) and add a footer CTA aimed at friends who are pregnant.
+- **Birth announcement**: the biggest single moment. Make it beautiful, and let the parent export a shareable version from their phone if they want to (we can't make one server-side, because photos are end-to-end encrypted), and add a footer CTA aimed at friends who are pregnant.
 - **Reader → parent referral**: a reader who is pregnant or a parent gets premium free for their first three months when they start their own.
 - **Grandparent gifting**: "Give Baby Boop Premium" and "Order the first-year book" links aimed at readers.
 - **Viral coefficient target:** each paid family brings in **at least 0.5 more** active families over its lifetime (est.). This is the single biggest lever on blended CAC.
@@ -137,7 +137,7 @@ Every issue goes to 5–15 readers. Some are expecting or have young children, a
 
 - **Instagram and TikTok accounts** posting the design itself: example issues, prompts by baby age ("23 questions to answer in your baby's 6-month update"), birth announcement ideas.
 - **Search and AI answers**: pages for "how to share baby photos privately", "baby update for grandparents", "birth announcement ideas UK", "Letterloop alternative for babies".
-- **PR**: a UK-first privacy story ("the baby app that refuses to train AI on your children") plus a founder story (Joe and Alison building it as parents-to-be or parents, if true).
+- **PR**: a UK-first privacy story ("the baby app that can't see your children's photos, even if it wanted to") plus a founder story (Joe and Alison building it as parents-to-be or parents, if true).
 
 ### 3.6 Channels to avoid early
 
@@ -154,7 +154,7 @@ The app is free to start, and free must stay genuinely useful: one child, up to 
 | # | Revenue line | Who pays | Price (proposal) | Unit economics (est.) | Brand fit |
 |---|---|---|---|---|---|
 | 1 | **Premium** (more children, unlimited readers and photos, video, private collections, full archive) | Parent | £3.99/month or £29.99/year | ~£25.50/year net after Apple/Google's 15% small-business commission; cost to serve ~£1–2/year | ✅ |
-| 2 | **Printed first-year book** (and yearbooks after) | Parent or grandparent | £35–£45 | ~£15 gross profit per book after print-on-demand and postage (est.) | ✅ Needs a one-off "unlock for printing" if E2EE |
+| 2 | **Printed first-year book** (and yearbooks after) | Parent or grandparent | £35–£45 | ~£15 gross profit per book after print-on-demand and postage (est.) | ✅ Photos are end-to-end encrypted, so the parent taps "consent to print" for each order (product plan section 6) |
 | 3 | **Post edition**: each month's issue printed as a small folded card or booklet and mailed to Grandma | Grandparent or parent | £4.99/month per address | ~£2 gross profit per month after print and second-class postage (est.) | ✅ The recipient chooses to receive prints |
 | 4 | **Grandparent gifting**: a year of premium, a book, or the Post edition, bought on the web | Grandparent | Same prices | Bought on the web with Stripe, so no app store cut | ✅ |
 | 5 | **Child's own inbox / time capsule** | Parent | £1–2/month | ~£15/year net at £1.49/month; very low cost | ✅ Long-lived and sticky |
@@ -164,7 +164,7 @@ The app is free to start, and free must stay genuinely useful: one child, up to 
 | ✗ | Selling or sharing user data, or "audience insights" for brands | — | — | — | ❌ Never |
 | ✗ | Licensing photos or text for AI training | — | — | — | ❌ Never |
 
-**Why the Post edition matters:** it solves the "not tech-savvy grandparent" problem from the product plan in the nicest possible way, it's something grandparents can buy for themselves, and physical goods aren't subject to Apple's in-app purchase rules. It also brings a monthly reminder of the brand into homes full of friends of grandparents. Its privacy trade-off (printed photos leave our system) should be explained, and it's opt-in per reader.
+**Why the Post edition matters:** it solves the "not tech-savvy grandparent" problem from the product plan in the nicest possible way, it's something grandparents can buy for themselves, and physical goods aren't subject to Apple's in-app purchase rules. It also brings a monthly reminder of the brand into homes full of friends of grandparents. Because photos are end-to-end encrypted, each month's print needs the parent's "consent to print this issue" tap, which unlocks those photos for the print partner for that order only. To keep revenue from leaking at that step, the consent should sit inside the normal monthly "approve and send" screen as one extra tap, with a reminder if it's missed, rather than a separate flow. The trade-off (printed photos leave our encrypted system) is explained to the parent, and the Post edition is opt-in per reader. Our attach-rate estimates for books and the Post edition assume this tap is near-frictionless; if it isn't, lower them.
 
 **Paywall design.** RevenueCat's 2026 data shows a big gap between freemium (2.1% install-to-paid) and hard paywalls (10.7%). We shouldn't go hard-paywall, but we can borrow the idea at natural moments:
 - **Pregnancy is free.** The birth announcement and the first three monthly issues are free with no limits (like Letterloop's two free issues).
@@ -269,7 +269,7 @@ If the gates aren't met by month 6, the options are Joe's three paths: improve t
 
 - **Advertising to get users is fine. Advertising to users is not.** We'll buy Meta ads, but we never put ads in front of our users or their readers.
 - **The Meta pixel and SDK are a risk.** Sending app events to Meta for ad optimisation means sharing some data about our users with Meta. To stay honest: no Meta SDK in the reader web app at all; in the parent app, send only the minimum (install, sign-up, first issue sent), never anything about children or pregnancy, and say so in the privacy promise. Consider server-side conversions with only hashed, consented data, or none at all if the numbers work without it.
-- **"We can't see your photos" must be true before we say it** (product plan D1). The ad creative can only make claims the product backs up.
+- **"Even we can't see your photos" is now a claim we can make**, because end-to-end encryption from day one is decided (product plan D1). It should lead the privacy creative and PR. The one exception to state honestly is printing: when a parent consents to print an issue, those photos are unlocked for the print partner for that order only. The ad creative can only make claims the product backs up, so nothing goes live saying "end-to-end encrypted" until it's built and checked.
 - **Due-date data is sensitive.** We need it for age-appropriate prompts, but it never leaves our systems, is never used for ad targeting, and is deleted if a parent closes after a loss.
 
 ---
