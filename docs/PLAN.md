@@ -184,16 +184,20 @@ Photos are end‑to‑end encrypted from launch. This is the headline promise: _
 - **Keys live only on verified devices in the circle.** A reader verifies by SMS once; that phone or browser then gets its own device key. The family's photo key is shared to the new device, encrypted to that device's key, by a family member's app (automatically in the background, with the parent able to see and revoke every device). Staff never hold a key.
 - **Blurred previews made on the phone.** The ~20×20px preview for the email is generated on the parent's device, so the email never contains a recognisable image. The overlay says _"Photos are encrypted on Baby Boop. Tap to view."_
 - **Recovery.** Because we can't recover keys for anyone, onboarding sets up a recovery code (written down or saved to the password manager) and, optionally, a family backup key held by a second trusted adult (e.g. the other parent). Without either, losing every device means losing the photos; the app must say this plainly.
-- **Printing needs consent per issue.** Printed books and the "Post edition" can't be made from photos we can't see. The parent taps an explicit _"I consent to print this issue"_ step, which unlocks just those photos for the print partner, for that order only, then deletes the unlocked copies.
+- **Standing consent to see, save and print (Joe, 3 December 2026).** When a parent sets up the family, they agree that anyone in their circle can see the photos, save them, and order prints, books or posted issues. There is no per‑issue tap. This is shown as a clear, plain‑English screen during onboarding (not buried in the terms), e.g. _"Everyone you invite can see, save and print your photos. You can turn off printing for anyone in Settings."_
+  - **How a print works with encryption:** the ordering device (parent or circle member) already holds the keys, so it decrypts the chosen photos and sends them straight to the print partner for that order only. The print partner deletes them after printing. Our servers still never hold an unlocked photo.
+  - **Safety valve:** an "Allow printing" toggle per circle and per person in Settings, plus a notification to the parent whenever someone orders a print.
 - **Photo‑based smart features run on the phone only.** Anything like picking the best photos or photo search has to run on the device. Nothing server‑side ever sees a photo.
 - **Text is private but not end‑to‑end encrypted (Joe, 3 December 2026).** Photos are the sensitive part. The words parents write (captions, prompt answers, comments) are encrypted in transit and in storage, access is restricted and logged, and they are never used to train AI. Not being end‑to‑end encrypted means text can power the issue email (full text in the inbox), search, and an opt‑in AI helper that tidies voice notes and suggests prompts. Voice notes are transcribed on the phone; any audio clip that is kept (e.g. a recorded giggle) is end‑to‑end encrypted like photos.
 - **Minimal data, no trackers.** Collect only what the service needs, no ad or tracking pixels anywhere, UK/EU hosting, and a public plain‑English promise that photos are never used for AI or ads.
 
 **What we can then honestly promise**
-- _"Your photos and recordings are end‑to‑end encrypted. Your words are private and never used to train AI."_
+- _"Your photos and recordings are end‑to‑end encrypted, except when you or your circle order prints. Your words are private and never used to train AI."_
 - Photos of your children are end‑to‑end encrypted. Only devices you've let into your circle can see them. Not even Baby Boop staff can.
 - We must not say "everything is end‑to‑end encrypted": text isn't, and the promise has to be literally true.
 - They are never used to train AI, never shown to advertisers, and never sold.
+
+**Honest public wording:** _"End‑to‑end encrypted, except when you or your circle order prints."_ Saving a photo on a circle member's device also takes it outside our encryption, which the onboarding screen should say.
 
 **Trade‑offs we're accepting:** an estimated 20–30% more build time up front, trickier support (lost‑device cases), no full photos in emails, and no server‑side "smart" features. Hosting and storage cost about the same.
 
@@ -313,7 +317,7 @@ Everything in this table is a suggestion to confirm. Several of these are alread
 These need Joe and Alison's call. Each has a recommendation, not a final answer, unless marked **Decided**.
 
 **D1. How far to go with encryption in the MVP? Decided (3 Dec 2026): end‑to‑end from day one.**
-Photos are encrypted on the parent's phone; keys only on SMS‑verified devices in the circle; recovery code / family backup key; per‑issue consent to print; photo‑based smart features on the device only. **Amended 3 Dec:** text is encrypted in storage but not end‑to‑end, so it can appear in emails and feed an opt‑in AI helper; never used for training. Full detail in section 6.
+Photos are encrypted on the parent's phone; keys only on SMS‑verified devices in the circle; recovery code / family backup key; standing consent (at sign‑up) for anyone in the circle to see, save and print, with a per‑person "allow printing" toggle; photo‑based smart features on the device only. **Amended 3 Dec:** text is encrypted in storage but not end‑to‑end, so it can appear in emails and feed an opt‑in AI helper; never used for training. Full detail in section 6.
 
 **D2. Photos in the email: blurred tiles or full images after verification? Decided (follows from D1): blurred tiles.**
 - _Recommended:_ blurred tiles + tap to view. Keeps photos out of inboxes (which are forwarded, synced and scanned), gives us per‑reader engagement data and delivery confirmation, and is the only option compatible with E2EE. Risk: some grandparents find the tap‑through confusing, so the web view must be instant (no password, device remembered).
