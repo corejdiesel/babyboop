@@ -133,7 +133,62 @@ function bandFor(months: number) {
   return BANDS.find((b) => months >= b.from && months <= b.to) ?? BANDS[BANDS.length - 1];
 }
 
-export type Prompt = { id: string; text: string; childId?: string };
+/** How a question invites an answer. Every question also accepts text, photos and voice. */
+export type Prompt = {
+  id: string;
+  text: string;
+  childId?: string;
+  choices?: string[];
+  invite?: 'photo' | 'sound' | 'voice';
+};
+
+type Quick = { text: string; choices?: string[]; invite?: Prompt['invite'] };
+
+/**
+ * Quick questions: one tap answers them (multiple choice), or they invite a
+ * specific medium such as recording a sound. Mixed into the deck so a tired
+ * parent can answer something in two seconds.
+ */
+const QUICK: Record<number, Quick[]> = {
+  [-1]: [
+    { text: 'Bump size this month?', choices: ['🫐 Blueberry', '🍋 Lemon', '🥭 Mango', '🍉 Watermelon'] },
+    { text: 'Record the heartbeat or a kick-count giggle', invite: 'sound' },
+    { text: 'Energy levels?', choices: ['Glowing ✨', 'Coping', 'Running on toast'] },
+    { text: 'Bump photo of the month', invite: 'photo' },
+  ],
+  0: [
+    { text: 'Sleep this month?', choices: ['Dreamy 😴', 'Patchy', 'What is sleep?'] },
+    { text: 'Record {name}’s little newborn noises', invite: 'sound' },
+    { text: 'First week in one photo', invite: 'photo' },
+  ],
+  3: [
+    { text: 'Record {name}’s giggle', invite: 'sound' },
+    { text: 'Favourite way to be held?', choices: ['Over the shoulder', 'Facing out', 'Only by Grandma'] },
+    { text: 'Tummy time verdict?', choices: ['Loves it', 'Tolerates it', 'Outraged'] },
+  ],
+  6: [
+    { text: 'First foods: hit or miss?', choices: ['Hit 🥑', 'Miss 🥦', 'Wore it 🎨'] },
+    { text: 'Record {name}’s babble', invite: 'sound' },
+    { text: 'Messiest mealtime photo', invite: 'photo' },
+  ],
+  9: [
+    { text: 'Getting around by…', choices: ['Crawling', 'Bum shuffling', 'Cruising furniture', 'Being carried, thanks'] },
+    { text: 'Record {name}’s first “words”', invite: 'sound' },
+  ],
+  12: [
+    { text: 'Steps status?', choices: ['Not yet', 'A few wobbly ones', 'Running everywhere'] },
+    { text: 'Tell the story of the birthday in a voice note', invite: 'voice' },
+  ],
+  18: [
+    { text: 'Favourite word right now?', choices: ['No', 'Mine', 'Uh-oh', 'Something else'] },
+    { text: 'Record {name} singing', invite: 'sound' },
+  ],
+  24: [
+    { text: 'Ask {name} what they love and record the answer', invite: 'sound' },
+    { text: 'Current favourite colour?', choices: ['🩷 Pink', '💙 Blue', '💛 Yellow', '🌈 All of them'] },
+  ],
+  36: [{ text: 'Let {name} tell the family about their month', invite: 'voice' }],
+};
 
 /**
  * Pick a small, rotating set of prompts for a child this month. Rotation is
@@ -165,3 +220,50 @@ export function familyPrompt(at: Date = new Date()): Prompt {
   const idx = (at.getFullYear() * 12 + at.getMonth()) % FAMILY_PROMPTS.length;
   return { id: `family:${idx}`, text: FAMILY_PROMPTS[idx] };
 }
+
+const fill = (t: string, name: string) => t.replaceAll('{name}', name || 'your little one');
+
+/**
+ * The full question deck for a child this month: quick one-tap and sound
+ * questions interleaved with the written ones, rotated by month so the deck
+ * feels fresh but stays stable all month.
+ */
+export function deckFor(child: { id: string; name: string; dob: string }, at: Date = new Date()): Prompt[] {
+  const dob = new Date(child.dob);
+  const months = dob > at ? -1 : ageInMonths(dob, at);
+  const band = bandFor(months);
+  const quick = QUICK[band.from] ?? [];
+  const seed = at.getFullYear() * 12 + at.getMonth();
+  const written = band.prompts.map((_, i) => band.prompts[(seed * 3 + i) % band.prompts.length]);
+  const out: Prompt[] = [];
+  const max = Math.max(written.length, quick.length);
+  for (let i = 0; i < max; i++) {
+    if (written[i]) out.push({ id: `${child.id}:${band.from}:w${i}`, text: fill(written[i], child.name), childId: child.id });
+    if (quick[i])
+      out.push({
+        id: `${child.id}:${band.from}:q${i}`,
+        text: fill(quick[i].text, child.name),
+        childId: child.id,
+        choices: quick[i].choices,
+        invite: quick[i].invite,
+      });
+  }
+  return out;
+}
+
+/** Sample questions by stage, for the design gallery and marketing site. */
+export const SAMPLE_STAGES: { stage: string; months: number; questions: Prompt[] }[] = [
+  { stage: 'Bump, weeks 20 to 40', months: -1 },
+  { stage: 'Newborn', months: 0 },
+  { stage: '3 months', months: 3 },
+  { stage: '6 months', months: 6 },
+  { stage: '9 months', months: 9 },
+  { stage: '12 months', months: 12 },
+  { stage: 'Toddler', months: 24 },
+].map(({ stage, months }) => {
+  const now = new Date();
+  const dob = new Date(now);
+  if (months < 0) dob.setMonth(dob.getMonth() + 3);
+  else dob.setMonth(dob.getMonth() - months);
+  return { stage, months, questions: deckFor({ id: 'sample', name: 'Ava', dob: dob.toISOString() }, now).slice(0, 5) };
+});

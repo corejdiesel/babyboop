@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { OnboardingShell } from '@/components/OnboardingShell';
-import { Button, Chip, haptic, Rise, Text } from '@/components/ui';
+import { Button, Chip, haptic, Text } from '@/components/ui';
 import { nextSendDate, prettyDate, SEND_DAY_LABEL, type SendDay } from '@/lib/dates';
 import { useStore } from '@/lib/store';
 import { colors, radii, space } from '@/theme/tokens';
@@ -12,6 +12,7 @@ const PROMISES = [
   { emoji: '🙅‍♀️', text: 'Your child’s photos are never used to train AI, sold, or shown to advertisers.' },
   { emoji: '🌫️', text: 'Emails show soft, blurred previews. The real photos stay behind a verified tap.' },
   { emoji: '📦', text: 'Download everything, any time. It’s your family’s story.' },
+  { emoji: '🖨️', text: 'People in your circle can view, save and order prints or posted issues of what you share. You can turn printing off in Settings.' },
 ];
 
 export default function ScheduleStep() {
@@ -27,6 +28,7 @@ export default function ScheduleStep() {
       title="When should it go out?"
       subtitle="Add bits whenever you like during the month. We’ll gather them into one lovely update and nudge you before it sends. No pressure."
       footer={
+        <>
         <Button
           label="Start my first issue"
           kind="pink"
@@ -36,6 +38,10 @@ export default function ScheduleStep() {
             router.replace('/home');
           }}
         />
+        <Text variant="small" color={colors.inkMuted} align="center">
+          By starting, you agree to these, including printing by your circle.
+        </Text>
+        </>
       }>
       <View style={{ gap: space.md }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
@@ -52,13 +58,13 @@ export default function ScheduleStep() {
         <Text variant="caption" color={colors.accent}>
           Our promise to you
         </Text>
-        {PROMISES.map((p, i) => (
-          <Rise key={p.text} index={i + 1} style={{ flexDirection: 'row', gap: space.md }}>
+        {PROMISES.map((p) => (
+          <View key={p.text} style={{ flexDirection: 'row', gap: space.md }}>
             <Text style={{ fontSize: 18 }}>{p.emoji}</Text>
             <Text variant="small" style={{ flex: 1 }}>
               {p.text}
             </Text>
-          </Rise>
+          </View>
         ))}
       </View>
     </OnboardingShell>

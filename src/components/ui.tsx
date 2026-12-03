@@ -4,7 +4,8 @@
  * styling per screen) so the app stays consistent as it grows.
  */
 import * as Haptics from 'expo-haptics';
-import { forwardRef, type ReactNode } from 'react';
+import { ThreadMark } from './Thread';
+import { forwardRef, type ReactNode, useEffect } from 'react';
 import {
   Platform,
   Pressable,
@@ -22,9 +23,10 @@ import {
 } from 'react-native';
 import Animated, {
   Easing,
-  FadeInDown,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
+  withDelay,
   withSequence,
   withSpring,
   withTiming,
@@ -76,16 +78,16 @@ export function Rise({
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
-  return (
-    <Animated.View
-      style={style}
-      entering={FadeInDown.delay(80 + index * motion.stagger)
-        .duration(motion.enter)
-        .easing(Easing.bezierFn(...motion.rise))
-        .withInitialValues({ opacity: 0, transform: [{ translateY: 14 }] })}>
-      {children}
-    </Animated.View>
-  );
+  // Driven by a shared value rather than a layout `entering` animation: on web
+  // layout animations can briefly take siblings out of flow and overlap them.
+  const reduce = useReducedMotion();
+  const p = useSharedValue(reduce ? 1 : 0);
+  useEffect(() => {
+    if (reduce) return;
+    p.set(withDelay(80 + index * motion.stagger, withTiming(1, { duration: motion.enter, easing: Easing.bezier(...motion.rise) })));
+  }, [p, index, reduce]);
+  const a = useAnimatedStyle(() => ({ opacity: p.value, transform: [{ translateY: (1 - p.value) * 14 }] }));
+  return <Animated.View style={[style, a]}>{children}</Animated.View>;
 }
 
 /* ───────────────────────── pressable with spring ───────────────────────── */
@@ -294,22 +296,13 @@ export function Pill({ label, tone = 'neutral' }: { label: string; tone?: 'neutr
 
 /* ───────────────────────── logo ───────────────────────── */
 
-export function Logo({ size = 34, color = colors.ink }: { size?: number; color?: string }) {
+export function Logo({ size = 34, color = colors.ink, mark = true }: { size?: number; color?: string; mark?: boolean }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'flex-end' }} accessibilityRole="header" accessibilityLabel="Baby Boop">
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.18 }} accessibilityRole="header" accessibilityLabel="Baby Boop">
+      {mark ? <ThreadMark size={size * 0.95} /> : null}
       <RNText style={{ fontFamily: fonts.display, fontSize: size, lineHeight: size * 1.1, color, letterSpacing: -size * 0.03 }}>
         baby boop
       </RNText>
-      <View
-        style={{
-          width: size * 0.22,
-          height: size * 0.22,
-          borderRadius: size,
-          backgroundColor: colors.accent,
-          marginLeft: size * 0.06,
-          marginBottom: size * 0.2,
-        }}
-      />
     </View>
   );
 }
@@ -349,6 +342,8 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderRadius: radii.xl,
+    borderWidth: 1,
+    borderColor: colors.hairline,
   },
   input: {
     ...type.lead,
@@ -356,9 +351,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceSoft,
     borderRadius: radii.md,
     paddingHorizontal: space.lg,
-    paddingVertical: 14,
+    paddingVertical: 15,
     borderWidth: 1,
-    borderColor: colors.hairline,
+    borderColor: 'transparent',
     ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}),
   },
   inputMulti: { minHeight: 120, textAlignVertical: 'top', paddingTop: 14 },

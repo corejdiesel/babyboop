@@ -1,15 +1,15 @@
-import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
 
+import { AudioChip, PhotoTile, Recorder } from '@/components/Media';
 import { ModalShell } from '@/components/ModalShell';
 import { Button, Chip, Field, haptic, PressableScale, Text } from '@/components/ui';
 import { monthName } from '@/lib/dates';
-import { useStore } from '@/lib/store';
-import { colors, motion, palette, radii, shadow, space } from '@/theme/tokens';
+import { type AudioClip, useStore } from '@/lib/store';
+import { colors, motion, radii, shadow, space } from '@/theme/tokens';
 
 const MAX_PHOTOS = 15; // free tier limit per issue, from the plan
 
@@ -18,12 +18,18 @@ const MAX_PHOTOS = 15; // free tier limit per issue, from the plan
  * Built for one-handed, 3am use: big targets, nothing required but one thing.
  */
 export default function Compose() {
-  const params = useLocalSearchParams<{ prompt?: string; child?: string }>();
+  const params = useLocalSearchParams<{ prompt?: string; child?: string; demo?: string }>();
+  const collections = useStore((s) => s.collections);
   const children = useStore((s) => s.children);
   const addMoment = useStore((s) => s.addMoment);
 
-  const [text, setText] = useState('');
-  const [photos, setPhotos] = useState<string[]>([]);
+  const [text, setText] = useState(params.demo ? 'First proper bath in the big tub. Splashed Dad, then looked shocked that water is wet.' : '');
+  const [photos, setPhotos] = useState<string[]>(
+    params.demo ? ['demo:#FFC9DE:🛁', 'demo:#BFE2FF:🐳', 'demo:#FFF0B3:🦆'] : [],
+  );
+  const [audio, setAudio] = useState<AudioClip[]>([]);
+  const [recording, setRecording] = useState<'voice' | 'sound' | null>(null);
+  const [collectionId, setCollectionId] = useState<string | undefined>(params.demo ? 'funny' : undefined);
   const [childIds, setChildIds] = useState<string[]>(
     params.child ? [params.child] : children.map((c) => c.id),
   );
@@ -40,11 +46,11 @@ export default function Compose() {
     if (!res.canceled) setPhotos((p) => [...p, ...res.assets.map((a) => a.uri)].slice(0, MAX_PHOTOS));
   };
 
-  const canSave = text.trim().length > 0 || photos.length > 0;
+  const canSave = text.trim().length > 0 || photos.length > 0 || audio.length > 0;
 
   const save = () => {
     if (!canSave) return;
-    addMoment({ text: text.trim(), photos, childIds, prompt });
+    addMoment({ text: text.trim(), photos, childIds, prompt, audio, collectionId });
     haptic.success();
     setSaved(true);
     setTimeout(() => router.back(), 1100);
@@ -84,7 +90,7 @@ export default function Compose() {
                 entering={ZoomIn.springify().damping(motion.spring.damping)}
                 exiting={FadeOut.duration(150)}
                 style={styles.thumbWrap}>
-                <Image source={{ uri }} style={styles.thumb} contentFit="cover" />
+                <PhotoTile uri={uri} style={styles.thumb} radius={radii.md} />
                 <PressableScale
                   onPress={() => setPhotos((p) => p.filter((_, j) => j !== i))}
                   style={styles.removeBtn}
@@ -113,6 +119,44 @@ export default function Compose() {
           onChangeText={setText}
           autoFocus={!!prompt}
         />
+
+        <View style={{ gap: space.sm }}>
+          {audio.map((a) => (
+            <AudioChip key={a.id} clip={a} />
+          ))}
+          {recording ? (
+            <Recorder
+              kind={recording}
+              onCancel={() => setRecording(null)}
+              onDone={(clip) => {
+                setAudio((a) => [...a, clip]);
+                setRecording(null);
+              }}
+            />
+          ) : (
+            <View style={{ flexDirection: 'row', gap: space.sm }}>
+              <Chip label="Voice note" emoji="🎙" onPress={() => setRecording('voice')} />
+              <Chip label="Record a sound" emoji="🎵" onPress={() => setRecording('sound')} />
+            </View>
+          )}
+        </View>
+
+        <View style={{ gap: 6 }}>
+          <Text variant="caption" color={colors.inkMuted}>
+            Add to an album
+          </Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+            {collections.map((c) => (
+              <Chip
+                key={c.id}
+                label={c.name}
+                emoji={c.emoji}
+                selected={collectionId === c.id}
+                onPress={() => setCollectionId((x) => (x === c.id ? undefined : c.id))}
+              />
+            ))}
+          </View>
+        </View>
 
         {children.length > 1 ? (
           <View style={{ gap: 6 }}>
@@ -150,7 +194,7 @@ export default function Compose() {
 
 const styles = StyleSheet.create({
   promptCard: {
-    backgroundColor: palette.pink,
+    backgroundColor: colors.surfaceTint,
     borderRadius: radii.lg,
     padding: space.lg,
     gap: 6,

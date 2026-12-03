@@ -1,0 +1,96 @@
+import { Redirect, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
+
+import { issueKey } from '@/lib/dates';
+import { type Moment, type Reader, useStore } from '@/lib/store';
+
+/** Seeds a believable family (no real people or photos) and opens the app. */
+export function demoData() {
+  const now = new Date();
+  const ago = (months: number, day = 3) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - months, Math.min(day, now.getDate() || 1), 10);
+    return d;
+  };
+  const dob = new Date(now.getFullYear(), now.getMonth() - 6, Math.max(1, now.getDate() - 9));
+  const m = (months: number, day: number, x: Partial<Moment>): Moment => ({
+    id: `demo-${months}-${day}-${(x.prompt ?? x.text ?? '').length}`,
+    issue: issueKey(ago(months, day)),
+    childIds: ['ava'],
+    text: '',
+    photos: [],
+    createdAt: ago(months, day).toISOString(),
+    ...x,
+  });
+
+  const moments: Moment[] = [
+    m(0, 3, {
+      prompt: 'What has Ava tasted for the first time?',
+      text: 'Avocado, sweet potato and (briefly) broccoli. The broccoli face is going in the family archive forever.',
+      photos: ['demo:#FFD9C7:🥑', 'demo:#DDF5EA:🥦', 'demo:#FFF0B3:🥄', 'demo:#FFC9DE:😝'],
+      collectionId: 'food',
+      reactions: { '❤️': ['Grandad Pete', 'Auntie Mel'], '😂': ['Grandad Pete', 'Auntie Mel', 'Jess'] },
+      comments: [
+        { id: 'c1', by: 'Grandad Pete', text: 'She gets the broccoli opinion from me.', at: now.toISOString() },
+        { id: 'c2', by: 'Auntie Mel', text: 'That face!! 😭', at: now.toISOString() },
+      ],
+    }),
+    m(0, 2, {
+      prompt: 'Record Ava’s babble',
+      audio: [{ id: 'a1', kind: 'sound', seconds: 14, label: 'Babbling at the cat, 7am' }],
+      collectionId: 'sounds',
+      reactions: { '🥹': ['Grandad Pete'] },
+    }),
+    m(0, 2, {
+      prompt: 'First foods: hit or miss?',
+      choice: 'Wore it 🎨',
+      photos: ['demo:#BFE2FF:🎨'],
+      collectionId: 'funny',
+    }),
+    m(0, 1, {
+      prompt: 'Is Ava sitting up, scooting or on the move?',
+      text: 'Sitting up on her own as of Tuesday! She looks very pleased with herself, then topples sideways into the cushions.',
+      photos: ['demo:#FDE6EF:🧸'],
+      audio: [{ id: 'a2', kind: 'voice', seconds: 21, transcript: 'She did it, she actually sat up on her own and then just looked at us like, obviously.' }],
+      collectionId: 'firsts',
+      reactions: { '👏': ['Grandad Pete', 'Auntie Mel'] },
+    }),
+    m(1, 14, { prompt: 'What makes Ava laugh?', text: 'Peekaboo with a muslin. Every single time.', photos: ['demo:#FFC9DE:🙈', 'demo:#E3D4FF:😂'], collectionId: 'funny' }),
+    m(1, 9, { prompt: 'Record Ava’s giggle', audio: [{ id: 'a3', kind: 'sound', seconds: 9, label: 'The giggle' }], collectionId: 'sounds' }),
+    m(1, 4, { prompt: 'Any firsts this month?', text: 'First swim! She was unimpressed, then thrilled.', photos: ['demo:#BFE2FF:🏊'], collectionId: 'firsts' }),
+    m(2, 20, { prompt: 'Has Ava rolled over yet?', text: 'Front to back, mostly by accident.', photos: ['demo:#FFF0B3:🌼'], collectionId: 'firsts' }),
+  ];
+
+  const at = now.toISOString();
+  const readers: Reader[] = [
+    { id: 'r1', name: 'Grandma Sue', relationship: 'Grandma', email: 'sue@example.com', phone: '+447700900123', status: 'verified', invitedVia: 'email', delivery: 'email', addedAt: at },
+    { id: 'r2', name: 'Grandad Pete', relationship: 'Grandad', phone: '+447700900456', status: 'verified', invitedVia: 'sms_link', delivery: 'sms', addedAt: at },
+    { id: 'r3', name: 'Auntie Mel', relationship: 'Aunt', email: 'mel@example.com', status: 'invited', invitedVia: 'email', delivery: 'email', addedAt: at },
+    { id: 'r4', name: 'Jess Taylor', relationship: 'Friend', phone: '+447700900789', status: 'pending_approval', invitedVia: 'share_link', delivery: 'sms', addedAt: at },
+  ];
+
+  return {
+    onboarded: true,
+    parentName: 'Alison',
+    children: [{ id: 'ava', name: 'Ava', dob: dob.toISOString() }],
+    sendDay: 'first' as const,
+    readers,
+    moments,
+    dismissedPrompts: [],
+    aiHelper: true,
+    plan: 'free' as const,
+    letters: [
+      { id: 'l1', from: 'Alison', text: 'The night you were born…', openAt: new Date(dob.getFullYear() + 18, dob.getMonth(), dob.getDate()).toISOString(), createdAt: at },
+    ],
+  };
+}
+
+export default function Demo() {
+  const { to } = useLocalSearchParams<{ to?: string }>();
+  const seedDemo = useStore((s) => s.seedDemo);
+  const seeded = useStore((s) => s.children[0]?.id === 'ava' && s.moments.some((m) => m.id.startsWith('demo-')));
+  useEffect(() => {
+    seedDemo(demoData());
+  }, [seedDemo]);
+  if (!seeded) return null;
+  return <Redirect href={(to && to.startsWith('/') ? to : '/home') as '/home'} />;
+}

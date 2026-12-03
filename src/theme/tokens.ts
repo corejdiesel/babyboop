@@ -1,37 +1,43 @@
 /**
  * Baby Boop design tokens.
  *
- * Direction: pastel baby blue / pink / butter yellow swirling behind a crisp
- * white card. Cute but premium ("the Raya for babies"): one deep plum ink for
- * text and the primary button, pastels as atmosphere, pink as the signal.
- *
- * Structure borrowed from getsorted's design rules: semantic tokens, pill
- * geometry, one soft shadow + hairlines, a strict type scale (nothing < 11px).
+ * Direction (Joe, 3 Dec 2026): calm and collected. A white page, generous
+ * whitespace, refined type, and Threads-launch style ribbons (baby blue, baby
+ * pink, deeper rose) drawing themselves across the screen as the one moment
+ * of colour. Deep plum ink for text and the primary button, rose as the signal.
  */
 import { Platform } from 'react-native';
 
 export const palette = {
   // Atmosphere (the swirl)
   blue: '#BFE2FF',
-  blueDeep: '#9ACFFF',
+  blueDeep: '#8CC7FF',
   pink: '#FFC9DE',
-  pinkDeep: '#FFA8C9',
+  pinkDeep: '#FF9CC2',
   yellow: '#FFF0B3',
-  yellowDeep: '#FFE48A',
+  yellowDeep: '#FFDD6B',
   lilac: '#E3D4FF',
   peach: '#FFD9C7',
 } as const;
 
+/** The three ribbon colours. */
+export const ribbon = {
+  blue: '#B9DDFB',
+  pink: '#FBD3E2',
+  rose: '#F59DBF',
+} as const;
+
 export const colors = {
-  canvas: '#FFF9F7', // page background behind content
-  surface: '#FFFFFF', // the white card
-  surfaceSoft: '#FFF4F8', // tinted inner panels
+  canvas: '#FFFFFF', // page background
+  surface: '#FFFFFF', // cards
+  surfaceSoft: '#F8F6F8', // quiet inner panels, inputs
+  surfaceTint: '#FDF3F7', // the one warm tint
   ink: '#2C2135', // deep plum: text + primary button
   inkMuted: '#7B6F86',
   inkFaint: '#B3A8BC',
-  hairline: '#F1E6EC',
-  accent: '#FF6FA3', // THE pink: signal only (active, hearts, highlights)
-  accentSoft: '#FFE4EE',
+  hairline: '#EEEAEF',
+  accent: '#EE6A9C', // THE rose: signal only (active, hearts, highlights)
+  accentSoft: '#FDE6EF',
   onInk: '#FFFFFF',
   success: '#3FB98A',
   successSoft: '#DDF5EA',
@@ -88,10 +94,10 @@ export const type = {
 
 /** One soft shadow for the whole app. */
 export const shadow = Platform.select({
-  web: { boxShadow: '0 12px 40px rgba(90, 40, 90, 0.10), 0 2px 6px rgba(90, 40, 90, 0.05)' },
+  web: { boxShadow: '0 1px 2px rgba(44, 33, 53, 0.04), 0 12px 32px rgba(44, 33, 53, 0.06)' },
   default: {
-    shadowColor: '#5A285A',
-    shadowOpacity: 0.1,
+    shadowColor: '#2C2135',
+    shadowOpacity: 0.07,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 10 },
     elevation: 6,

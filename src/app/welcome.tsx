@@ -1,79 +1,101 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SwirlBackground } from '@/components/SwirlBackground';
-import { Button, Card, Logo, Rise, Text } from '@/components/ui';
-import { colors, motion, space } from '@/theme/tokens';
+import { IssueMockup } from '@/components/IssueMockup';
+import { Ribbons } from '@/components/Ribbons';
+import { SiteFrame, useWide } from '@/components/SiteFrame';
+import { Button, Logo, Text } from '@/components/ui';
+import { colors, fonts, space } from '@/theme/tokens';
 
-const LINES = [
-  'One lovely update a month.',
-  'No more sending the same photo to four group chats.',
-  'Grandma gets it. Nobody gets left out.',
-  'Private by design. Never used to train AI.',
-];
+/** Copy appears after the ribbons have mostly drawn, so the page settles in two calm beats. */
+const after = (i: number) => FadeInDown.delay(1500 + i * 140).duration(700);
 
 export default function Welcome() {
-  const insets = useSafeAreaInsets();
-  const [line, setLine] = useState(0);
+  const wide = useWide();
+  return wide ? <WelcomeWide /> : <WelcomeMobile />;
+}
 
-  useEffect(() => {
-    const t = setInterval(() => setLine((l) => (l + 1) % LINES.length), 3200);
-    return () => clearInterval(t);
-  }, []);
-
+function WelcomeWide() {
   return (
-    <View style={styles.root}>
-      <SwirlBackground />
-
-      <View style={[styles.top, { paddingTop: insets.top + space.xxl }]}>
-        <Animated.View entering={ZoomIn.springify().damping(motion.spring.damping).delay(150)}>
-          <Logo size={44} />
+    <SiteFrame ribbons={1}>
+      <View style={styles.wideRow}>
+        <View style={{ flex: 1, gap: space.xl, maxWidth: 560 }}>
+          <Animated.View entering={after(0)}>
+            <Text variant="caption" color={colors.accent}>
+              A private monthly newsletter for your family
+            </Text>
+          </Animated.View>
+          <Animated.View entering={after(1)}>
+            <Text style={styles.wideHeadline}>
+              Their little life,{'\n'}
+              <Text style={[styles.wideHeadline, { fontFamily: fonts.displayItalic }]}>beautifully told.</Text>
+            </Text>
+          </Animated.View>
+          <Animated.View entering={after(2)}>
+            <Text variant="lead" color={colors.inkMuted} style={{ fontSize: 19, lineHeight: 29, maxWidth: 460 }}>
+              Save photos and little notes as the month goes by. On the 1st, Baby Boop gathers them into one
+              beautiful update for the people who love them most.
+            </Text>
+          </Animated.View>
+          <Animated.View entering={after(3)} style={{ flexDirection: 'row', gap: space.lg, alignItems: 'center' }}>
+            <Button label="Start your newsletter" onPress={() => router.push('/onboarding/child')} style={{ paddingHorizontal: 34 }} />
+            <Button label="See an example" kind="ghost" onPress={() => router.push('/demo')} />
+          </Animated.View>
+        </View>
+        <Animated.View entering={FadeIn.delay(1200).duration(900)} style={{ flex: 1, alignItems: 'center' }}>
+          <IssueMockup scale={1.05} />
         </Animated.View>
       </View>
+    </SiteFrame>
+  );
+}
 
-      <View style={styles.middle}>
-        <Rise index={2}>
-          <Text variant="hero" align="center">
-            Their little life,{'\n'}
-            <Text variant="hero" style={{ fontFamily: 'Fraunces_600SemiBold_Italic' }}>
-              beautifully told.
-            </Text>
-          </Text>
-        </Rise>
+function WelcomeMobile() {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.canvas }}>
+      <Ribbons />
+      <View style={{ paddingTop: insets.top + space.xl, alignItems: 'center' }}>
+        <Animated.View entering={FadeIn.delay(1300).duration(700)}>
+          <Logo size={30} />
+        </Animated.View>
       </View>
-
-      <Rise index={4} style={[styles.cardWrap, { paddingBottom: insets.bottom + space.lg }]}>
-        <Card style={styles.card}>
-          <View style={styles.lineSlot}>
-            <Animated.View
-              key={line}
-              entering={FadeIn.duration(500).delay(250)}
-              exiting={FadeOut.duration(250)}
-              style={styles.line}>
-              <Text variant="lead" align="center" color={colors.inkMuted}>
-                {LINES[line]}
-              </Text>
-            </Animated.View>
-          </View>
-          <Button label="Start your little newsletter" onPress={() => router.push('/onboarding/child')} />
-          <Text variant="small" align="center" color={colors.inkMuted}>
-            Free to start. Takes about two minutes.
+      <View style={{ flex: 1 }} />
+      <View style={[styles.mobileBottom, { paddingBottom: insets.bottom + space.xl }]}>
+        <Animated.View entering={after(0)}>
+          <Text style={styles.mobileHeadline}>
+            Their little life,{'\n'}
+            <Text style={[styles.mobileHeadline, { fontFamily: fonts.displayItalic }]}>beautifully told.</Text>
           </Text>
-        </Card>
-      </Rise>
+        </Animated.View>
+        <Animated.View entering={after(1)}>
+          <Text variant="lead" color={colors.inkMuted}>
+            One private update a month for the people who love them most. No group chats, no pressure.
+          </Text>
+        </Animated.View>
+        <Animated.View entering={after(2)} style={{ gap: space.sm, marginTop: space.md }}>
+          <Button label="Start your newsletter" onPress={() => router.push('/onboarding/child')} />
+          <Button label="See an example" kind="ghost" onPress={() => router.push('/demo')} />
+        </Animated.View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
-  top: { alignItems: 'center' },
-  middle: { flex: 1, justifyContent: 'center', paddingHorizontal: space.xl },
-  cardWrap: { paddingHorizontal: space.lg, width: '100%', maxWidth: 480, alignSelf: 'center' },
-  card: { gap: space.lg },
-  lineSlot: { height: 52, justifyContent: 'center' },
-  line: { position: 'absolute', left: 0, right: 0 },
+  wideRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 48,
+    paddingHorizontal: 64,
+    width: '100%',
+    maxWidth: 1280,
+    alignSelf: 'center',
+  },
+  wideHeadline: { fontFamily: fonts.display, fontSize: 72, lineHeight: 76, letterSpacing: -2, color: colors.ink },
+  mobileBottom: { paddingHorizontal: 28, gap: space.md, width: '100%', maxWidth: 520, alignSelf: 'center' },
+  mobileHeadline: { fontFamily: fonts.display, fontSize: 42, lineHeight: 46, letterSpacing: -1.2, color: colors.ink },
 });

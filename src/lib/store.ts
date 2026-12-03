@@ -44,15 +44,40 @@ export type Reader = {
   addedAt: string;
 };
 
+/**
+ * A recorded clip. Voice notes are transcribed on the device; sounds (giggles,
+ * babble) are kept as audio only. Privacy (Joe, 3 Dec 2026): audio is treated
+ * like photos (end-to-end encrypted); transcripts are treated like text.
+ */
+export type AudioClip = { id: string; kind: 'voice' | 'sound'; seconds: number; uri?: string; transcript?: string; label?: string };
+
+export type Comment = { id: string; by: string; text: string; at: string };
+
 export type Moment = {
   id: string;
   issue: string; // "2026-12"
   childIds: string[];
   text: string;
   prompt?: string; // the prompt this answers, if any
-  photos: string[]; // local URIs for now
+  choice?: string; // answer to a multiple-choice prompt
+  photos: string[]; // local URIs, or demo:tint:emoji placeholders
+  audio?: AudioClip[];
+  collectionId?: string;
+  reactions?: Record<string, string[]>; // emoji -> reader names
+  comments?: Comment[];
   createdAt: string;
 };
+
+export type Letter = { id: string; text: string; from: string; openAt: string; createdAt: string };
+
+export type Collection = { id: string; name: string; emoji: string; tint: string; locked?: boolean };
+
+const DEFAULT_COLLECTIONS: Collection[] = [
+  { id: 'firsts', name: 'Firsts', emoji: '⭐️', tint: '#FFF0B3' },
+  { id: 'funny', name: 'Funny faces', emoji: '😆', tint: '#FFC9DE' },
+  { id: 'food', name: 'Food adventures', emoji: '🥕', tint: '#FFD9C7' },
+  { id: 'sounds', name: 'Little sounds', emoji: '🎵', tint: '#BFE2FF' },
+];
 
 type State = {
   hydrated: boolean;
@@ -63,6 +88,16 @@ type State = {
   readers: Reader[];
   moments: Moment[];
   dismissedPrompts: string[];
+  collections: Collection[];
+  letters: Letter[];
+  /** Opt-in: lets the writing helper tidy text and transcripts. Never touches photos or audio. */
+  aiHelper: boolean;
+  /**
+   * Standing consent given at onboarding (Joe, 3 Dec 2026): verified circle
+   * members can view, save and order prints or posted issues. No per-issue tap.
+   */
+  allowPrinting: boolean;
+  plan: 'free' | 'plus';
 
   setParentName: (n: string) => void;
   upsertChild: (c: Child) => void;
@@ -73,6 +108,14 @@ type State = {
   addMoment: (m: Omit<Moment, 'id' | 'createdAt' | 'issue'>) => void;
   removeMoment: (id: string) => void;
   dismissPrompt: (id: string) => void;
+  setAiHelper: (on: boolean) => void;
+  setAllowPrinting: (on: boolean) => void;
+  addLetter: (l: Omit<Letter, 'id' | 'createdAt'>) => void;
+  setPlan: (p: 'free' | 'plus') => void;
+  react: (momentId: string, emoji: string, by: string) => void;
+  comment: (momentId: string, by: string, text: string) => void;
+  addCollection: (c: Omit<Collection, 'id'>) => void;
+  seedDemo: (s: Partial<typeof initial>) => void;
   finishOnboarding: () => void;
   reset: () => void;
 };
@@ -87,6 +130,11 @@ const initial = {
   readers: [] as Reader[],
   moments: [] as Moment[],
   dismissedPrompts: [] as string[],
+  collections: DEFAULT_COLLECTIONS,
+  letters: [] as Letter[],
+  aiHelper: false,
+  allowPrinting: true,
+  plan: 'free' as 'free' | 'plus',
 };
 
 export const useStore = create<State>()(
@@ -118,7 +166,9 @@ export const useStore = create<State>()(
       removeReader: (id) => set((s) => ({ readers: s.readers.filter((r) => r.id !== id) })),
       markInvited: (id) =>
         set((s) => ({
-          readers: s.readers.map((r) => (r.id === id ? { ...r, status: 'invited' } : r)),
+          readers: s.readers.map((r) =>
+            r.id === id ? { ...r, status: r.status === 'pending_approval' ? 'verified' : 'invited' } : r,
+          ),
         })),
       addMoment: (m) =>
         set((s) => ({
@@ -129,11 +179,34 @@ export const useStore = create<State>()(
         })),
       removeMoment: (id) => set((s) => ({ moments: s.moments.filter((m) => m.id !== id) })),
       dismissPrompt: (id) => set((s) => ({ dismissedPrompts: [...s.dismissedPrompts, id] })),
+      setAiHelper: (aiHelper) => set({ aiHelper }),
+      setAllowPrinting: (allowPrinting) => set({ allowPrinting }),
+      addLetter: (l) => set((s) => ({ letters: [{ ...l, id: uid(), createdAt: new Date().toISOString() }, ...s.letters] })),
+      setPlan: (plan) => set({ plan }),
+      react: (momentId, emoji, by) =>
+        set((s) => ({
+          moments: s.moments.map((m) => {
+            if (m.id !== momentId) return m;
+            const who = m.reactions?.[emoji] ?? [];
+            const next = who.includes(by) ? who.filter((w) => w !== by) : [...who, by];
+            return { ...m, reactions: { ...m.reactions, [emoji]: next } };
+          }),
+        })),
+      comment: (momentId, by, text) =>
+        set((s) => ({
+          moments: s.moments.map((m) =>
+            m.id === momentId ? { ...m, comments: [...(m.comments ?? []), { id: uid(), by, text, at: new Date().toISOString() }] } : m,
+          ),
+        })),
+      addCollection: (c) => set((s) => ({ collections: [...s.collections, { ...c, id: uid() }] })),
+      seedDemo: (d) => set({ ...initial, ...d }),
       finishOnboarding: () => set({ onboarded: true }),
       reset: () => set({ ...initial }),
     }),
     {
       name: 'babyboop-v1',
+      version: 2,
+      migrate: (old) => ({ ...initial, ...(old as object) }) as State,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ hydrated: _h, ...rest }) => rest,
       onRehydrateStorage: () => () => useStore.setState({ hydrated: true }),

@@ -42,10 +42,10 @@ export function ReaderRow({
         </View>
       </View>
       <View style={{ alignItems: 'flex-end', gap: space.sm }}>
-        {onInvite && reader.status === 'not_invited' ? (
+        {onInvite && (reader.status === 'not_invited' || reader.status === 'pending_approval') ? (
           <PressableScale onPress={onInvite} style={styles.invite} accessibilityRole="button">
             <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 13 }}>
-              Invite
+              {reader.status === 'pending_approval' ? 'Let in' : 'Invite'}
             </Text>
           </PressableScale>
         ) : null}

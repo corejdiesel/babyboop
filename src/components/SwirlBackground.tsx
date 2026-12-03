@@ -29,12 +29,14 @@ type Blob = {
 };
 
 const BLOBS: Blob[] = [
-  { color: palette.pinkDeep, size: 1.05, x: 0.15, y: 0.2, driftX: 0.35, driftY: 0.25, period: 11, delay: 0 },
-  { color: palette.blueDeep, size: 1.1, x: 0.9, y: 0.35, driftX: -0.4, driftY: 0.3, period: 13, delay: 800 },
-  { color: palette.yellowDeep, size: 0.95, x: 0.3, y: 0.85, driftX: 0.4, driftY: -0.35, period: 12, delay: 400 },
-  { color: palette.pink, size: 0.8, x: 0.85, y: 0.9, driftX: -0.3, driftY: -0.3, period: 9, delay: 1200 },
-  { color: palette.yellow, size: 0.6, x: 0.55, y: 0.45, driftX: -0.25, driftY: 0.3, period: 15, delay: 200 },
-  { color: palette.blue, size: 0.75, x: 0.05, y: 0.6, driftX: 0.3, driftY: -0.2, period: 10, delay: 600 },
+  { color: palette.pinkDeep, size: 1.0, x: 0.1, y: 0.15, driftX: 0.3, driftY: 0.25, period: 11, delay: 0 },
+  { color: palette.blueDeep, size: 1.05, x: 0.92, y: 0.2, driftX: -0.35, driftY: 0.3, period: 13, delay: 800 },
+  { color: palette.yellowDeep, size: 0.95, x: 0.55, y: 0.95, driftX: -0.3, driftY: -0.35, period: 12, delay: 400 },
+  { color: palette.pink, size: 0.85, x: 0.95, y: 0.85, driftX: -0.3, driftY: -0.3, period: 9, delay: 1200 },
+  { color: palette.blue, size: 0.85, x: 0.05, y: 0.8, driftX: 0.35, driftY: -0.25, period: 10, delay: 600 },
+  { color: palette.yellow, size: 0.7, x: 0.5, y: 0.4, driftX: 0.25, driftY: 0.3, period: 15, delay: 200 },
+  { color: palette.pinkDeep, size: 0.55, x: 0.7, y: 0.55, driftX: -0.3, driftY: 0.2, period: 8, delay: 900 },
+  { color: palette.blueDeep, size: 0.5, x: 0.3, y: 0.5, driftX: 0.3, driftY: -0.25, period: 9.5, delay: 300 },
 ];
 
 /**
@@ -59,12 +61,14 @@ export function SwirlBackground({ intensity = 1 }: { intensity?: number }) {
     transform: [{ rotate: `${spin.value * 360}deg` }, { scale: 1.35 }],
   }));
 
-  const base = Math.max(width, height);
+  // Blobs scale off the shorter side so wide desktop screens still get
+  // distinct pools of colour instead of one washed-out wash.
+  const base = Math.max(Math.min(width, height) * 1.15, 420);
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <LinearGradient
-        colors={['#FFDCEA', '#DDEFFF', '#FFF3C7']}
+        colors={['#FFE6F0', '#E6F3FF', '#FFF6D6']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill}
@@ -82,8 +86,7 @@ export function SwirlBackground({ intensity = 1 }: { intensity?: number }) {
           />
         ))}
       </Animated.View>
-      {/* a whisper of white so text and cards always sit on something calm */}
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.08)' }]} />
+      
     </View>
   );
 }
