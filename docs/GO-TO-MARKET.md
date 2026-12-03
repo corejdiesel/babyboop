@@ -312,7 +312,7 @@ The money is roughly a wash, so choose on timing and messaging. **Recommended: a
 | **Monthly issue** | ✅ | ✅ | Lite must always send. It's the product, and every issue carries the footer and the sponsor link. |
 | **Readers** | Unlimited | Everyone already invited stays. **New invites capped at 6 readers in total** | Don't remove anyone. Each reader is a potential sponsor and a referral. Capping new invites is enough. |
 | **Photos per issue** | Unlimited | **5** | The main "I miss Pro" lever: month 4 has 40 photos and Lite takes 5. |
-| **Video and audio clips** | ✅ | ❌ | Strong lever: first laugh and first words are video moments. |
+| **Video and audio clips** | ✅ Up to **3 minutes of video per issue** in total (clips up to 60 seconds), compressed on the phone | ❌ **Photos only** (Joe's decision) | Strong lever: first laugh and first words are video moments. |
 | **Photo quality for readers** | Full resolution, can save | Standard resolution in the reader app | Readers notice, which is good for sponsorship. Prints aren't affected: anyone in the circle can still order them. |
 | **Archive** | Everything, full quality | **Last 3 months in full.** Older issues keep their text and small thumbnails; full photos show "Unlock with Pro" | Nothing is ever deleted. Pro unlocks it again instantly. **Export everything stays free** (product plan promise, and the UK GDPR right to data portability). |
 | **Prompts** | Full age-based prompts for every child, plus themed packs | **1 prompt per issue** | Don't remove prompts entirely. They drive content, and content drives everything else. |
@@ -330,6 +330,14 @@ The money is roughly a wash, so choose on timing and messaging. **Recommended: a
 4. **First person to pay covers it.** Everyone else is offered add-ons (Post edition, book, time-capsule inbox).
 5. **No one pays:** the family moves to Lite with no interruption. From then on, every Lite issue carries the reader note and sponsor link, so a grandparent can sponsor at any point. The first Lite issue, with 5 photos instead of 40, is when most of these sponsorships will happen (est.).
 6. **Win-back moments:** a second child, the first birthday, Christmas and the first-year book offer each come with a "Pro unlocks everything again" prompt.
+
+#### What video costs us (est.)
+
+Joe has decided Pro includes video and Lite is photos only. Video is the most expensive thing we store, so Pro gets a cap:
+- **The cap:** 3 minutes of video per issue in total, clips up to 60 seconds, compressed on the parent's phone to about 720p before upload. That's roughly 20 MB a minute, so about 60 MB per issue and about 0.7 GB per family per year (est.). Compression has to happen on the phone anyway, because with end-to-end encryption our servers can't see the video to shrink it.
+- **Storage:** on Cloudflare R2 (the product plan's suggestion), storage is about US$0.015 per GB per month with no fees for downloads. A Pro family's video then costs about **£0.10 in year 1, rising to about £0.30 a year by year 3** as the archive grows (est.; check current R2 pricing).
+- **Downloads:** if we used storage that charges for downloads instead (around US$0.09 per GB), 8 readers watching each issue would add about **£0.40 per Pro family per year** (est.). That's another reason to choose R2.
+- **Effect on the numbers:** with the cap, video adds well under £1 per Pro family per year against about £25.50 of Pro revenue, so it doesn't change the unit economics in section 5. Without a cap, a few heavy users uploading raw 4K video (about 400 MB a minute) could cost 20 times as much, so the cap matters.
 
 **Watch out for:** if Lite feels like a punishment, it'll cost goodwill and reviews. Test the limits in the beta, especially 5 photos vs 8, and the reader note wording, and track whether Lite families keep sending.
 
