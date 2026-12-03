@@ -117,12 +117,14 @@ Goal of the MVP: prove that parents will send at least 3 issues in a row, and th
 | Readers | Everyone already invited stays; new invites capped at 6 readers in total | Unlimited |
 | Media | Photos only, 5 per issue, no video or audio | Unlimited photos, recorded sounds, video (up to 3 min per issue, clips up to 60s, compressed on the phone to ~720p) |
 | Photo resolution for readers | Standard | Full |
-| Archive | Last 3 months in full; older full photos locked (text and thumbnails stay). Nothing ever deleted; export always free | Everything, forever |
+| Archive | Last 3 months in full. For each older month, one photo stays visible and the rest show as blurred tiles with a lock icon; text stays readable (see below). Nothing ever deleted; export always free for the parent | Everything, forever |
 | Prompts | 1 per issue | Full deck (5.5) |
 | AI helper | ❌ | ✅ |
 | Templates | One plain template | All |
 | Private collections | ❌ | ✅ |
 | Footer for readers | Gentle _"Sent with Lite. Sponsor Ava's newsletter"_ note | None |
+
+**Lite archive rule (Joe, 3 December 2026).** For every month older than 3 months, one photo stays visible and the rest are locked behind blurred tiles with a lock icon. The visible photo is picked from a fixed seed (family ID + month, choosing by photo ID), so it's always the same one and doesn't reshuffle. Text always stays readable. Pro unlocks everything, and anyone in the circle can pay for it. With end‑to‑end encryption, the server can't see photos but does know photo IDs, so it enforces the lock by serving only the encrypted thumbnail for locked photos, not the full‑size file. The viewer's device does the decrypting as usual. Export of everything stays free for the parent.
 
 **End of trial.** 7 days before it ends, two emails go out together:
 - **To the parent:** pay myself, let the family sponsor it, or switch to Lite.
