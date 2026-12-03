@@ -9,10 +9,10 @@ _Working name. Drafted 2 December 2026 from Joe and Alison's notes. Companion to
 1. **The market is small and shrinking, so we win on share, not size.** About **650,000** babies were born in the UK in 2025, and births are falling. 1% of that is about 6,500 new families a year; 5% is about 32,500.
 2. **Start in pregnancy, not at birth.** The best moment to sign a mum up is the second or third trimester, when she has time and is already thinking about telling people. The "birth announcement" issue then becomes our biggest viral moment, because it reaches every grandparent, aunt and friend at once.
 3. **Meta will be the main paid channel, but it can't target "pregnant women" directly.** Meta has removed many sensitive targeting options, and pregnancy targeting is a live privacy and ethics issue in the UK (women targeted with baby ads after miscarriage, the ICO siding against Meta). We use broad targeting with creative that only resonates with expectant and new mums, plus partnerships and our own referral loop.
-4. **Paid ads alone won't pay back on a freemium app.** In our base case, £1 of Meta spend earns back about **£0.57 of gross profit over three years** (after the cost of texting readers). It only works if three things are true together: at least ~10% of active families pay for something, each paid family brings in at least one more through the newsletter footer and referrals, and the cost of a family who actually sends their first issue stays around £10–15. The plan is built to **measure those three numbers cheaply before scaling spend**.
+4. **Paid ads alone only just pay back on a freemium app.** In our base case, £1 of Meta spend earns back about **£0.98 of gross profit over three years**, now that updates go by email only and Joe builds and hosts it himself. Ad spend is effectively the only real cost. It works well only if three things are true together: at least ~10% of active families pay for something, each paid family brings in at least one more through the newsletter footer and referrals, and the cost of a family who actually sends their first issue stays around £10–15. The plan is built to **measure those three numbers cheaply before scaling spend**.
 5. **Make Baby Boop a baby-shower gift.** Alison's idea is the strongest in the plan. A friend, a group of guests or a grandparent buys a "First Year" pass (proposed £39, £69 with the printed book, £119 with the Post edition for Grandma). The parent arrives free to us and already paying. **If 1 in 10 new families arrives as a gift, the base case pays back** (section 4.1). Grandparents are the other payers we're underrating: gifting, the first-year book and a **printed monthly "Post edition" mailed to Grandma** are the strongest revenue lines, and none of them touch advertising or data.
 6. **"Free forever, with a 6-month Pro trial."** Letterloop gives two free issues with no card, and only the group's owner ever pays, which is why Alison didn't notice for two months. We go further: every family starts on Pro free for 6 months (never ending before the baby's 3-month issue), then stays free on Lite or pays. Lite keeps sending but caps photos at 5 an issue, drops video, and locks full photos older than 3 months (never deleting anything). Seven days before the trial ends, the parent and the whole circle are emailed, so a grandparent can sponsor it (sections 4.2 and 4.3).
-7. **Can it pay a full-time salary? Yes, but only if gifting works.** Competitors show this is a small-team business, not a unicorn. Tinybeans has 93,000 paying subscribers and is only just breaking even; Storyworth is gift-led and profitable with a small team. A £40k salary needs about 7,300 new families a year (about 1.1% of UK births) if 1 in 5 arrive as gifts, realistically by about 2029 (section 5.3).
+7. **Can it pay a full-time salary? Yes, but only if gifting works.** Competitors show this is a small-team business, not a unicorn. Tinybeans has 93,000 paying subscribers and is only just breaking even; Storyworth is gift-led and profitable with a small team. With email-only delivery and Joe building it himself, a £40k salary needs about 4,000 new families a year (about 0.6% of UK births) if 1 in 5 arrive as gifts, realistically by about 2028–29 (section 5.3).
 8. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
 
 **Recommended budget:** about **£5k** for a 4–6 week validation test, then about **£25–40k** for the first six months after launch, and only move to the **£65k–£200k a year** scenarios once the three numbers above hit their targets (section 7).
@@ -155,7 +155,7 @@ The app is free to start, and free must stay genuinely useful: one child, up to 
 
 | # | Revenue line | Who pays | Price (proposal) | Unit economics (est.) | Brand fit |
 |---|---|---|---|---|---|
-| 1 | **Premium** (more children, unlimited readers and photos, video, private collections, full archive) | Parent | £3.99/month or £29.99/year | ~£25.50/year net after Apple/Google's 15% small-business commission; cost to serve ~£2–3.50/year including SMS (section 5.1) | ✅ |
+| 1 | **Premium** (more children, unlimited readers and photos, video, private collections, full archive) | Parent | £3.99/month or £29.99/year | ~£25.50/year net after Apple/Google's 15% small-business commission; cost to serve under £1/year with email-only delivery (section 5.1) | ✅ |
 | 2 | **Printed first-year book** (and yearbooks after) | Parent or grandparent | £35–£45 | ~£15 gross profit per book after print-on-demand and postage (est.) | ✅ The parent agrees to printing once at sign-up, so anyone in the circle can order a book without asking each time (product plan section 6) |
 | 3 | **Post edition**: each month's issue printed as a small folded card or booklet and mailed to Grandma | Grandparent or parent | £4.99/month per address | ~£2 gross profit per month after print and second-class postage (est.) | ✅ The recipient chooses to receive prints |
 | 4 | **Grandparent gifting**: a year of premium, a book, or the Post edition, bought on the web | Grandparent | Same prices | Bought on the web with Stripe, so no app store cut | ✅ |
@@ -185,19 +185,19 @@ _Alison's idea, from 3 December 2026._ Baby Boop becomes something you **give** 
 - **It sidesteps Meta's targeting limits.** We don't have to find pregnant women. Their friends find them for us.
 - **It's on brand.** Gifting involves no ads and no data sharing, and the givers are the same people who'll read the issues.
 
-**Volume is the game, but only if acquisition is cheap.** Joe is right that running costs are low: about £1.90–3.50 per family per year, including SMS (section 5.1). But paid acquisition costs £10–25 per active family, so volume through Meta alone loses money (section 5.2). Gifting is the way to get volume where the cost per family is below zero.
+**Volume is the game, but only if acquisition is cheap.** Joe is right that running costs are low: about £0.60 per family in year 1 and under £0.20 after that, now that updates go by email only (section 5.1). But paid acquisition costs £10–25 per active family, so volume through Meta alone only just breaks even (section 5.2). Gifting is the way to get volume where the cost per family is below zero.
 
 #### What we sell
 
 | Product | Price (proposal) | What's in it | Gross profit, year 1 (est.) |
 |---|---|---|---|
-| **First Year pass** | £39 | Premium for 12 months, starting when the free period ends (so in practice pregnancy plus the first 15 months), and a printed welcome card with the redeem code | ~£35.50 |
-| **First Year + Book** | £69 | The pass, plus a printed first-year book at month 11 (covered by the printing agreement at sign-up) | ~£43 |
-| **Grandparent bundle** | £119 | The pass, the book, and 12 months of the Post edition mailed to one grandparent | ~£56 |
+| **First Year pass** | £39 | Premium for 12 months, starting when the free period ends (so in practice pregnancy plus the first 15 months), and a printed welcome card with the redeem code | ~£37.60 |
+| **First Year + Book** | £69 | The pass, plus a printed first-year book at month 11 (covered by the printing agreement at sign-up) | ~£45 |
+| **Grandparent bundle** | £119 | The pass, the book, and 12 months of the Post edition mailed to one grandparent | ~£58 |
 | **Chip-in pot** | Any amount, from £5 | A shared page where shower guests chip in towards any of the above; it tops up to the next tier and leftover becomes credit | Same as the tier it buys |
 | **Gift card** | £10 / £25 / £50 | Credit for premium, books or the Post edition | Depends on what it's spent on |
 
-Assumptions (est.): sold on the web through Stripe at 1.5% + 20p for standard UK cards, so there's no app store commission; book cost about £22 including postage; Post edition cost about £3 per month per address; year-1 cost to serve as in the base case (£2.67 including SMS). For comparison, the same £29.99 annual plan bought in the app nets about £25.50, and the £39 pass sold on the web nets about £35.50 before cost to serve.
+Assumptions (est.): sold on the web through Stripe at 1.5% + 20p for standard UK cards, so there's no app store commission; book cost about £22 including postage; Post edition cost about £3 per month per address; year-1 cost to serve as in the base case (about £0.61, mostly one-off verification texts). For comparison, the same £29.99 annual plan bought in the app nets about £25.50, and the £39 pass sold on the web nets about £35.50 before cost to serve.
 
 **Pricing options to test:**
 - **Option A: match the app price (£29.99).** Simplest and consistent, but leaves money on the table with gift buyers.
@@ -225,12 +225,12 @@ Per 1,000 new active families, base case (paid CAC £15, viral 0.5), assuming ea
 
 | Share of new families arriving as a gift | Ad and gifting spend | Year-1 gross profit | 3-year gross profit | 3-year gross profit per £1 spent |
 |---|---|---|---|---|
-| 0% (today's plan) | £10,000 | £2,950 | £5,740 | **£0.57** |
-| 10% | £9,300 | £6,640 | £10,600 | **£1.14** |
-| 20% | £8,600 | £10,340 | £15,460 | **£1.80** |
-| 30% | £7,900 | £14,030 | £20,320 | **£2.57** |
+| 0% (today's plan) | £10,000 | £5,010 | £9,780 | **£0.98** |
+| 10% | £9,300 | £8,710 | £14,640 | **£1.57** |
+| 20% | £8,600 | £12,400 | £19,500 | **£2.27** |
+| 30% | £7,900 | £16,090 | £24,360 | **£3.08** |
 
-The average gifted family earns about **£40 in year 1** (assuming a 60/30/10 split across the three tiers), against about £3 for a self-signed-up family. **If just 1 in 10 new families arrives as a gift, the base case goes from losing money to paying back.** That makes gift share the most important number in the plan after the viral coefficient.
+The average gifted family earns about **£42 in year 1** (assuming a 60/30/10 split across the three tiers), against about £5 for a self-signed-up family. **If just 1 in 10 new families arrives as a gift, the base case goes from break-even to earning back about £1.57 for every £1 spent.** That makes gift share the most important number in the plan after the viral coefficient.
 
 **Risks:**
 - **Gifted families may engage less** if they didn't choose the app themselves. Make onboarding from a gift feel personal: show who gave it and their message, and get the first reader (often the giver) invited in the first session.
@@ -260,14 +260,14 @@ That explains Alison's experience. On a monthly loop, two free issues last about
 | Families who keep sending (est.) | ~100% | ~35% | ~100% |
 | Families paying for Premium (est.) | ~7% | ~22% | ~13% |
 | Viral coefficient (est.) | 0.5 | 0.3 (fewer issues sent, fewer footers seen) | 0.5 |
-| **3-year gross profit per £1 of ad spend, no gifting** | **£0.43** | **£1.08** | **£0.72** |
-| **…with 10% of families arriving as a gift** | **£1.00** | **£1.56** | **£1.28** |
+| **3-year gross profit per £1 of ad spend, no gifting** | **£0.84** | **£1.21** | **£1.12** |
+| **…with 10% of families arriving as a gift** | **£1.44** | **£1.72** | **£1.71** |
 
-All "est." figures are our own assumptions, to be tested in the beta. Other base-case inputs (books, child inbox, Post edition, SMS, paid CAC £15) are as in section 5. RevenueCat's 2026 data points the same way as the table: hard paywalls convert about five times better than freemium (10.7% vs 2.1% of installs paying by day 35).
+All "est." figures are our own assumptions, to be tested in the beta. Other base-case inputs (books, child inbox, Post edition, email-only delivery, paid CAC £15) are as in section 5. RevenueCat's 2026 data points the same way as the table: hard paywalls convert about five times better than freemium (10.7% vs 2.1% of installs paying by day 35).
 
-**Why C, not B, even though B scores higher on paper:**
+**Why C, not B, even though they score about the same on paper:**
 - **B throws away most of the volume Joe wants.** If around 65% of families stop at the paywall, so do their readers, their footers, their books and their Post editions. Our product is the archive of a child's life, and cutting it off at three months is a much harsher moment than Letterloop's friends' group pausing.
-- **B is very sensitive to the guess.** If only 12% of families paid instead of 22%, B would fall to about £0.65 per £1, worse than C.
+- **B is very sensitive to the guess.** If only 12% of families paid instead of 22%, B would fall to about £0.80 per £1, well below C.
 - **C keeps every family sending**, so the viral loop and the grandparent revenue (books, Post edition, gifting) keep working. It still asks for money at a point where the family is hooked.
 - **We can test B cheaply.** Run C as the default and B for a slice of the beta, then pick the winner on real numbers.
 
@@ -300,8 +300,8 @@ _Joe's refinement, 3 December 2026._ The headline is **"Baby Boop is free foreve
 | Headline | "3 months of Pro free" | **"6 months of Pro free"**, which is stronger in ads and at showers |
 | For a mum who signs up at ~28 weeks | Ends around the birth, which is the worst moment to ask | Ends around 3–4 months after birth: after the announcement, at the "I'd miss this" point |
 | Families paying for Pro (est.) | ~13% | ~15% (longer trials convert better: RevenueCat found trials of 17+ days convert at 42.5% vs 25.5%) |
-| Extra cost of 3 more months of Pro (video, storage, SMS) | — | ~£0.60 per family (est.) |
-| 3-year gross profit per £1 of ads, 0% / 10% / 20% gifted | £0.72 / £1.28 / £1.93 | £0.75 / £1.31 / £1.96 |
+| Extra cost of 3 more months of Pro (mainly video storage) | — | ~£0.60 per family (est.) |
+| 3-year gross profit per £1 of ads, 0% / 10% / 20% gifted | £1.12 / £1.71 / £2.40 | £1.15 / £1.75 / £2.43 |
 
 The money is roughly a wash, so choose on timing and messaging. **Recommended: a 6-month Pro trial from sign-up, which never ends before the baby's 3-month issue.** A mum who signs up after the birth still gets 6 months, and one who signs up early in pregnancy has the trial extended so it never ends near the birth.
 
@@ -347,9 +347,9 @@ Joe has decided Pro includes video and Lite is photos only. Video is the most ex
 
 ### 5.1 Gross profit per active family (est.)
 
-Assumptions per active family. Cost to serve is split into SMS and everything else (storage, email, hosting).
+Assumptions per active family. Cost to serve is now small: one-off verification texts plus a little for email and storage.
 
-**SMS is now a real cost line.** The agreed delivery rules (product plan D4) are: readers confirm by SMS, email is the default channel, readers with no email get a monthly SMS saying the update has arrived (and keep being asked to add an email), and anyone whose engagement drops on email goes back to SMS. Joe has said traffic matters more than SMS cost. Twilio's UK price is $0.056 per message segment (≈ 4.2p), as of November 2026. We assume 8 readers per family, about 12 confirmation texts in year 1 (readers × devices) and 2 a year after that, plus 12 monthly texts for each reader on SMS. Every text must fit in one segment (160 plain characters, no emoji), or the cost doubles.
+**Running costs (updated 3 December 2026).** Joe has dropped SMS for delivering updates: issues go by email only, with no "update arrived" texts and no SMS fallback (product plan D4). Texts are used only for one-off joining links and verification codes. Joe builds the product himself and already runs email and storage for other sites, so we treat those as almost free. We assume 8 readers per family and about 12 verification texts in year 1 (readers × devices), then 2 a year, at Twilio's UK price of $0.056 per text (≈ 4.2p, November 2026). That's about **£0.51 in year 1 and £0.08 after**, plus an allowance of **£0.10 a year** for email sending and storage at volume (est.; bulk email isn't literally free once it's millions of messages a year).
 
 | Assumption | Cautious | Base | Strong |
 |---|---|---|---|
@@ -359,18 +359,16 @@ Assumptions per active family. Cost to serve is split into SMS and everything el
 | Families with a Post edition subscription | 2% | 4% | 7% |
 | Year-on-year renewal of paid plans | 45% | 55% | 65% |
 | Families still active after each year | 60% | 60% | 60% |
-| Readers who stay on SMS rather than email | 50% | 35% | 20% |
-| SMS cost per active family, year 1 / later years | £2.53 / £2.11 | £1.92 / £1.50 | £1.31 / £0.89 |
-| Other cost to serve per active family per year | £1.00 | £0.75 | £0.60 |
+| Cost to serve per active family, year 1 / later years | £0.61 / £0.18 | £0.61 / £0.18 | £0.61 / £0.18 |
 
 | Gross profit per active family | Cautious | Base | Strong |
 |---|---|---|---|
-| Year 1 | –£0.72 | £2.95 | £7.50 |
-| Year 2 | –£0.49 | £1.81 | £5.09 |
-| Year 3 | –£0.43 | £0.98 | £3.27 |
-| **3-year total** | **–£1.64** | **£5.74** | **£15.87** |
+| Year 1 | £2.20 | £5.01 | £8.81 |
+| Year 2 | £1.27 | £3.05 | £5.88 |
+| Year 3 | £0.62 | £1.72 | £3.74 |
+| **3-year total** | **£4.09** | **£9.78** | **£18.44** |
 
-In the cautious case, free families who keep half their readers on SMS cost more to serve than they earn. That makes **moving readers to email** a money lever as well as a traffic one, and it's why the product keeps asking SMS readers to add an email.
+With email-only delivery, even a free family now costs well under £1 a year, so free users no longer drag the numbers down. **The one risk:** a grandparent with no email address can't receive updates at all. The product needs a simple way for the parent to help them set one up (or to use the Post edition instead).
 
 ### 5.2 Does paid acquisition pay back?
 
@@ -379,14 +377,14 @@ In the cautious case, free families who keep half their readers on SMS cost more
 | Paid CAC per active family | £25 | £15 | £10 |
 | Extra active families per paid family (viral) | 0.2 | 0.5 | 0.8 |
 | **Blended CAC** | £20.83 | £10.00 | £5.56 |
-| **3-year gross profit per £1 of ad spend** | **–£0.08** | **£0.57** | **£2.86** |
+| **3-year gross profit per £1 of ad spend** | **£0.20** | **£0.98** | **£3.32** |
 
 **What this tells us:**
-- At base-case assumptions, **paid Meta acquisition loses money** over three years. This is Joe's option 3 (running at a loss and raising), unless we change the inputs.
-- The strong case **nearly triples its money**. The gap between the two is nothing exotic: a few percentage points more paying families, a better viral loop, and £5 less per active family.
+- At base-case assumptions, **paid Meta acquisition roughly breaks even** over three years: it doesn't lose money, but it doesn't fund a salary either.
+- The strong case **more than triples its money**. The gap between the two is nothing exotic: a few percentage points more paying families, a better viral loop, and £5 less per active family.
 - So the job of the first six months is to **move the three inputs**, not to spend. The biggest levers, in order: (1) viral coefficient, which is free; (2) the share of families paying anything, especially grandparents; (3) paid CAC.
 
-**Break-even rule of thumb:** with blended CAC of £10, we need roughly **£10 of gross profit per active family within 12–18 months**. For example: 12% paying for premium (£3.06), 15% buying a book (£2.25), 6% on the Post edition (£1.44) and 5% on the child inbox (£0.76) gives about £7.50 in year 1, or about £5 after cost to serve (including SMS). The rest has to come from second-year renewals and books, which is why retention and the yearbook matter so much.
+**Break-even rule of thumb:** with blended CAC of £10, we need roughly **£10 of gross profit per active family within 12–18 months**. For example: 12% paying for premium (£3.06), 15% buying a book (£2.25), 6% on the Post edition (£1.44) and 5% on the child inbox (£0.76) gives about £7.50 in year 1, or about £6.90 after cost to serve. The rest has to come from second-year renewals and books, which is why retention and the yearbook matter so much.
 
 ### 5.3 Can this pay Joe a full-time salary?
 
@@ -414,22 +412,22 @@ We couldn't find reliable public numbers for Chatbooks or Notabli.
 
 Costs to cover each year:
 - **Salary:** £40k costs about **£46k** with employer National Insurance (15% above £5,000) and a 3% workplace pension; £60k costs about **£70k**.
-- **Overheads:** about **£12k a year** (est.) for accounting, insurance, design, tools, Apple and Google developer accounts, and customer support software.
+- **Overheads:** about **£3k a year** (est.) for accounting, insurance, domains, and Apple and Google developer accounts. Joe builds, designs and runs partnerships himself, and already runs email and storage for other sites.
 
-So the business needs **£58–82k a year of profit after ad spend**.
+So the business needs about **£49–73k a year of profit after ad spend**, and ad spend is the only big cost.
 
-Using option C (section 4.2) and the base-case paid CAC of £15, each new active family brings 3-year gross profit of £7.15 if it signs up itself, or £54.34 if it arrives as a gift. That gives:
+Using option C (section 4.2) and the base-case paid CAC of £15, with the 6-month Pro trial (section 4.3) and email-only delivery, each new active family brings 3-year gross profit of about £11.55 if it signs up itself, or about £58.40 if it arrives as a gift. That gives:
 
 | Share of new families arriving as a gift | New active families needed per year, £40k salary | …£60k salary | Share of UK births | Ad budget per year |
 |---|---|---|---|---|
-| 10% | ~22,700 | ~31,800 | 3.5–4.9% | £210–295k |
-| **20%** | **~7,300** | **~10,200** | **1.1–1.6%** | **£63–88k** |
-| 30% | ~4,300 | ~6,100 | 0.7–0.9% | £34–48k |
-| Organic only (no ads), 20% gifted | ~3,600 | ~5,100 | 0.6–0.8% | £0 |
+| 10% | ~7,100 | ~10,500 | 1.1–1.6% | £66–97k |
+| **20%** | **~4,000** | **~5,900** | **0.6–0.9%** | **£34–51k** |
+| 30% | ~2,800 | ~4,100 | 0.4–0.6% | £22–32k |
+| Organic only (no ads), 20% gifted | ~2,400 | ~3,600 | 0.4–0.6% | £0 |
 
-**In plain numbers**, the 20%-gift case at a £40k salary looks like this once it's running, after about three years of cohorts: around 7,300 new families a year, about **1,500 gift passes** sold a year, roughly **2,000 families paying for Premium** at any time, **500–550 Post editions** going out each month, and about **1,400 books** a year (all est.).
+**In plain numbers**, the 20%-gift case at a £40k salary looks like this once it's running, after about three years of cohorts: around 4,000 new families a year, about **800 gift passes** sold a year, roughly **1,100–1,200 families paying for Pro** at any time, **about 300 Post editions** going out each month, and about **800 books** a year (all est.).
 
-**The gift share is what decides it.** At 10% gifted, a salary needs 3–5% of all UK births and a £200k+ ad budget, which isn't realistic for a first business. At 20–30%, it needs about 1% of births, which is plausible within three years. Gift share is now the number to watch most closely in the beta.
+**The gift share is still what decides it**, though the low running costs make every case easier. At 10% gifted, a salary needs about 1–1.6% of UK births and a £66–97k ad budget, which is a stretch for a first business. At 20–30%, it needs about half a percent of births and £22–51k of ads a year, which is plausible within two years of launch. Gift share is now the number to watch most closely in the beta.
 
 #### A realistic timeline (est.)
 
@@ -437,8 +435,8 @@ Using option C (section 4.2) and the base-case paid CAC of £15, each new active
 |---|---|
 | Dec 2026 – Summer 2027 | Phase 0 test, build, beta. No income. Joe keeps his current income. |
 | Summer 2027 – Summer 2028 | Launch year: around 0.5% of births (~3,000 families). Gift revenue arrives up front, so cash comes in from the first showers, but not salary-level. Enough to cover running costs and some ads if the gates in section 7 are met. |
-| 2028 – 2029 | If gift share is 20% or more and paid CAC is around £15, grow to 7,000–10,000 new families a year. **A part-time salary is plausible in 2028; a full £40k salary is plausible by about 2029.** |
-| 2029 – 2030 | £60k is plausible if the business reaches ~10,000 new families a year, or widens beyond babies (Joe's path 2). |
+| 2028 – 2029 | If gift share is 20% or more and paid CAC is around £15, grow to 4,000–6,000 new families a year. **A part-time salary is plausible during 2028; a full £40k salary is plausible by late 2028 to 2029.** |
+| 2029 – 2030 | £60k is plausible at about 6,000 new families a year, or sooner if the business widens beyond babies (Joe's path 2). |
 
 If gift share stalls around 10%, a full salary from Baby Boop alone isn't realistic without outside investment (Joe's path 3).
 
@@ -473,9 +471,9 @@ All figures are estimates.
 
 | Target share of UK births | Active families | Paid families (base viral 0.5) | Ad spend at base CAC £15 | Ad spend at strong CAC £10, viral 0.8 | Year 1 gross profit (base / strong) |
 |---|---|---|---|---|---|
-| 1% | ~6,500 | ~4,300 | **~£65k** | ~£36k | ~£19k / ~£49k |
-| 3% | ~19,500 | ~13,000 | **~£195k** | ~£108k | ~£57k / ~£146k |
-| 5% | ~32,500 | ~21,700 | **~£325k** | ~£180k | ~£96k / ~£244k |
+| 1% | ~6,500 | ~4,300 | **~£65k** | ~£36k | ~£33k / ~£57k |
+| 3% | ~19,500 | ~13,000 | **~£195k** | ~£108k | ~£98k / ~£172k |
+| 5% | ~32,500 | ~21,700 | **~£325k** | ~£180k | ~£163k / ~£286k |
 
 Note: CAC tends to rise as spend scales, because Meta runs out of the cheapest audiences. The 5% line should be treated as optimistic.
 
@@ -490,7 +488,7 @@ Note: CAC tends to rise as spend scales, because Meta runs out of the cheapest a
 | Families paying for anything (any line in section 4) within 12 months | ≥ 10% | RevenueCat + Stripe |
 | New active families from readers and referrals, per paid family | ≥ 0.5 | Referral codes and footer UTM tags |
 | Reader open rate | ≥ 60% | Email provider |
-| Readers on email rather than SMS | ≥ 65% | Delivery logs |
+| Readers with a working email address | ≥ 95% | Delivery logs |
 | New active families arriving as a gift | ≥ 10% | Gift codes redeemed |
 
 If the gates aren't met by month 6, the options are Joe's three paths: improve the economics (price, paywall moments, Post edition), widen to a family-update app, or raise money and run at a loss on purpose.
