@@ -136,6 +136,7 @@ This is the brand. It needs to be true, not just marketing.
 - **Email is the default delivery channel after that.** Email addresses are only added from inside an SMS‑verified session (double verification).
 - **No email yet? SMS instead.** A reader without an email gets a short SMS saying the new update has arrived, with a link to view it. We keep gently prompting them to add an email, because email is much cheaper than SMS.
 - **Engagement fallback.** For each reader we compare engagement on email (opens, taps through to photos, reactions) with what it was on SMS. If it drops after they move to email, we switch them back to SMS or try other levers: an SMS nudge alongside the email, a reminder from the parent, or a different send time. **Traffic matters more than SMS cost.**
+- **Keep every reader text to one SMS segment:** 160 characters or fewer, plain GSM characters, no emoji (an emoji switches encoding and roughly doubles the cost). Twilio's UK rate is about 4p per segment.
 - Each device is remembered after verification; a new device needs a fresh SMS code.
 - The parent can see and revoke every reader and device, and see how each reader gets their updates.
 
