@@ -43,7 +43,7 @@ Readers are a mix of tech‑savvy and not (grandparents). Email has to "just wor
 3. **Capture during the month:** parent shares photos in from the share sheet, jots a line, or answers a prompt (_"What's made Ava laugh this month?"_). Everything lands in this month's draft.
 4. **Nudges, not nagging:** a gentle reminder a few days before send day: _"Ava's April issue goes out Friday. 6 moments so far. Want to add a note?"_
 5. **Auto‑assembled issue:** the app lays out the month's moments, prompt answers and a "this month" header (age, milestones) into a draft. Parent reviews, tweaks, approves. Or sets it to auto‑send if they don't get round to it.
-6. **Delivery:** readers get an email with the text in full and photos as blurred tiles that say _"Tap to see Ava's photos"_. Tapping opens the web app (PWA) on a verified device, where they see the full issue and can react/comment.
+6. **Delivery:** readers get an email with the text in full and photos as blurred tiles that say _"Photos are encrypted on Baby Boop. Tap to view."_ Tapping opens the web app (PWA) on a verified device, where they see the full issue and can react/comment.
 7. **Love flows back:** parent gets a cosy summary: _"Grandma and 4 others read April's issue. 12 hearts, 3 comments."_
 8. **Year end:** _"Ava's first year"_ compiled automatically, offered as a printed book.
 
@@ -68,13 +68,15 @@ Goal of the MVP: prove that parents will send at least 3 issues in a row, and th
 
 **Reader experience (email + web app)**
 - SMS invite → verify number → optional email address confirmed from that session.
-- Monthly email: full text, photos shown as ~20×20px blurred tiles with a "tap to view" overlay.
+- Monthly email: full text, photos shown as ~20×20px blurred tiles with the overlay _"Photos are encrypted on Baby Boop. Tap to view."_ The line doubles as a trust signal.
 - Web app (PWA, installable to home screen): view issues, full‑res photos, react (a small set of emoji), comment.
 - Device remembered after verification; new device requires SMS again.
 - One‑tap reactions straight from the email (each emoji is a link), so grandparents can respond without signing in.
 
 **Privacy and trust**
-- Encryption in transit and at rest; photos never sent to any AI service; no third‑party ad/tracking pixels on child content.
+- **End‑to‑end encryption of photos from day one** (agreed, see section 6): photos are encrypted on the parent's phone before upload; our servers only ever store scrambled files.
+- Recovery code (and optional family backup key) set up during onboarding, so a lost phone doesn't mean lost photos.
+- Minimal data collection, no ad trackers anywhere, UK/EU hosting, photos never sent to any AI service.
 - Blurred previews generated **on the parent's phone**, so the email never contains a recognisable image.
 - Clear, short privacy promise page written in plain English.
 - Export everything (photos + issues as PDF) at any time.
@@ -97,7 +99,6 @@ Goal of the MVP: prove that parents will send at least 3 issues in a row, and th
 
 ### 5.3 Later
 
-- Full end‑to‑end encryption (if not in MVP; see D1).
 - Multiple circles (e.g. "close family" gets everything, "friends" gets a lighter edition).
 - Co‑parent / partner as joint author.
 - Broader "family update" mode for older kids and the whole household (the path beyond the 0–4 niche, see section 9).
@@ -134,13 +135,25 @@ This is the brand. It needs to be true, not just marketing.
 - Each device is remembered after verification; a new device needs a fresh SMS code.
 - The parent can see and revoke every reader and device.
 
-**What we can honestly promise from day one**
-- Photos of your children are never used to train AI, never shown to advertisers, and never sold.
-- Photos are encrypted in storage and only served to verified readers.
-- Email previews are blurred on your own phone before upload.
-- Staff access to photos is technically restricted and logged (MVP), moving to "technically impossible" with end‑to‑end encryption (see D1).
+**Encryption: agreed approach (decided by Joe, 3 December 2026)**
 
-**What we should _not_ claim until it's built:** "end‑to‑end encrypted" or "even we can't see your photos". If we say it, it has to be literally true, or it becomes the story that sinks the brand.
+Photos are end‑to‑end encrypted from launch. This is the headline promise: _only your family can ever see these photos, not even us._
+
+- **Encrypted on the parent's phone.** Each photo is encrypted on the device before upload. The servers only ever hold scrambled files and can't open them.
+- **Keys live only on verified devices in the circle.** A reader verifies by SMS once; that phone or browser then gets its own device key. The family's photo key is shared to the new device, encrypted to that device's key, by a family member's app (automatically in the background, with the parent able to see and revoke every device). Staff never hold a key.
+- **Blurred previews made on the phone.** The ~20×20px preview for the email is generated on the parent's device, so the email never contains a recognisable image. The overlay says _"Photos are encrypted on Baby Boop. Tap to view."_
+- **Recovery.** Because we can't recover keys for anyone, onboarding sets up a recovery code (written down or saved to the password manager) and, optionally, a family backup key held by a second trusted adult (e.g. the other parent). Without either, losing every device means losing the photos; the app must say this plainly.
+- **Printing needs consent per issue.** Printed books and the "Post edition" can't be made from photos we can't see. The parent taps an explicit _"I consent to print this issue"_ step, which unlocks just those photos for the print partner, for that order only, then deletes the unlocked copies.
+- **Smart features run on the phone only.** Anything like picking the best photos, photo search or drafting help has to run on the device. Nothing server‑side ever sees a photo.
+- **Minimal data, no trackers.** Collect only what the service needs, no ad or tracking pixels anywhere, UK/EU hosting, and a public plain‑English promise that photos are never used for AI or ads.
+
+**What we can then honestly promise**
+- Photos of your children are end‑to‑end encrypted. Only devices you've let into your circle can see them. Not even Baby Boop staff can.
+- They are never used to train AI, never shown to advertisers, and never sold.
+
+**Trade‑offs we're accepting:** an estimated 20–30% more build time up front, trickier support (lost‑device cases), no full photos in emails, and no server‑side "smart" features. Hosting and storage cost about the same.
+
+**Still to decide within this approach:** whether a parent must approve each new reader device by hand, or the app shares keys automatically once SMS verification passes (simpler for grandparents, slightly weaker). Recommended: automatic, with a notification to the parent and one‑tap revoke.
 
 **UK compliance to plan for:** UK GDPR (children's photos are personal data; we'll need a DPIA), the ICO Children's Code if the child‑inbox feature means children use the service directly, and PECR for marketing emails/SMS. Data hosted in the UK/EU.
 
@@ -217,7 +230,7 @@ FamilyAlbum and Tinybeans are the closest and both are well funded, so the diffe
 | SMS verification | Twilio Verify (or similar) | Reliable UK delivery; one verification per device keeps cost low |
 | Email | Postmark or Resend | Strong deliverability for transactional email; the newsletter must land in the inbox, not Promotions/spam |
 | Payments | RevenueCat (in‑app) + Stripe (web, for grandparent gifting and books) | Apple/Google require in‑app purchase for digital subscriptions in the app; gifting from the web avoids their cut |
-| Encryption | libsodium on device | Needed for the end‑to‑end option in D1 |
+| Encryption | libsodium on device (parent app and reader PWA) | End‑to‑end encryption of photos (agreed, section 6); keys stored in the iOS Keychain / Android Keystore, and non‑extractable WebCrypto keys in the browser |
 | Analytics | PostHog (EU cloud) | Product analytics with no content, EU data residency |
 | Print | A print‑on‑demand photo book API | Later phase |
 
@@ -245,7 +258,7 @@ Everything in this table is a suggestion to confirm. Several of these are alread
 - First printed "first year" books.
 
 **Phase 3: Grow (6 months +)**
-- End‑to‑end encryption (if not already), multiple circles, co‑parents.
+- Multiple circles, co‑parents.
 - Referral programme tuned; scale Meta spend once payback is understood.
 - Start the "whole family" expansion as the first cohort's children reach 2–3.
 
@@ -253,15 +266,12 @@ Everything in this table is a suggestion to confirm. Several of these are alread
 
 ## 13. Open decisions
 
-These need Joe and Alison's call. Each has a recommendation, not a final answer.
+These need Joe and Alison's call. Each has a recommendation, not a final answer, unless marked **Decided**.
 
-**D1. How far to go with encryption in the MVP?**
-True end‑to‑end encryption (only the family's verified devices can decrypt photos) is possible: blurred previews are made on the phone, and each new reader device gets the family key after the parent approves them. But it rules out some things: full photos straight into email inboxes, server‑side features like auto‑made books (these would need an explicit, one‑off "unlock for printing" step), and it makes "I lost my phone" recovery harder.
-- _Option A:_ Ship E2EE from day one. Strongest brand promise; slower build; parent must approve each new reader device.
-- _Option B (recommended):_ Ship strong encryption at rest + strict access controls + honest wording in the MVP, and architect for E2EE in Phase 3.
-- _Option C:_ No E2EE ever; rely on policy. Weakest fit with the brand.
+**D1. How far to go with encryption in the MVP? Decided (3 Dec 2026): end‑to‑end from day one.**
+Photos are encrypted on the parent's phone; keys only on SMS‑verified devices in the circle; recovery code / family backup key; per‑issue consent to print; on‑device‑only smart features. Full detail in section 6.
 
-**D2. Photos in the email: blurred tiles or full images after verification?**
+**D2. Photos in the email: blurred tiles or full images after verification? Decided (follows from D1): blurred tiles.**
 - _Recommended:_ blurred tiles + tap to view. Keeps photos out of inboxes (which are forwarded, synced and scanned), gives us per‑reader engagement data and delivery confirmation, and is the only option compatible with E2EE. Risk: some grandparents find the tap‑through confusing, so the web view must be instant (no password, device remembered).
 - _Alternative:_ full images inline once a reader is double verified. Easier for grandparents, but breaks the privacy promise once the email leaves our hands.
 
@@ -300,7 +310,7 @@ The promise is "child images never touch AI." Do we use AI for text at all (e.g.
 
 ## 15. Immediate next steps
 
-1. Joe + Alison review this plan and answer the open decisions (especially D1, D2, D5, D6).
+1. Joe + Alison answer the remaining open decisions (especially D5 and D6; D1 and D2 are settled).
 2. Decide the name; check domains and trademarks.
 3. Figma prototype + landing page with waitlist.
-4. Set up the repo structure (Expo app, web app, backend) once D1/D3 are settled.
+4. Set up the repo structure (Expo app, web app, backend) once D3 is settled.
