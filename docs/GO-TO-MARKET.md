@@ -11,7 +11,8 @@ _Working name. Drafted 2 December 2026 from Joe and Alison's notes. Companion to
 3. **Meta will be the main paid channel, but it can't target "pregnant women" directly.** Meta has removed many sensitive targeting options, and pregnancy targeting is a live privacy and ethics issue in the UK (women targeted with baby ads after miscarriage, the ICO siding against Meta). We use broad targeting with creative that only resonates with expectant and new mums, plus partnerships and our own referral loop.
 4. **Paid ads alone won't pay back on a freemium app.** In our base case, £1 of Meta spend earns back about **£0.57 of gross profit over three years** (after the cost of texting readers). It only works if three things are true together: at least ~10% of active families pay for something, each paid family brings in at least one more through the newsletter footer and referrals, and the cost of a family who actually sends their first issue stays around £10–15. The plan is built to **measure those three numbers cheaply before scaling spend**.
 5. **Make Baby Boop a baby-shower gift.** Alison's idea is the strongest in the plan. A friend, a group of guests or a grandparent buys a "First Year" pass (proposed £39, £69 with the printed book, £119 with the Post edition for Grandma). The parent arrives free to us and already paying. **If 1 in 10 new families arrives as a gift, the base case pays back** (section 4.1). Grandparents are the other payers we're underrating: gifting, the first-year book and a **printed monthly "Post edition" mailed to Grandma** are the strongest revenue lines, and none of them touch advertising or data.
-6. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
+6. **Free sign-ups, Letterloop-style, but upfront.** Letterloop gives two free issues with no card, and only the group's owner ever pays, which is why Alison didn't notice for two months. We recommend everything free with no card until the baby's 3-month issue. Then a family member can "sponsor her newsletter", or the family drops to a smaller free tier (section 4.2).
+7. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
 
 **Recommended budget:** about **£5k** for a 4–6 week validation test, then about **£25–40k** for the first six months after launch, and only move to the **£65k–£200k a year** scenarios once the three numbers above hit their targets (section 7).
 
@@ -167,7 +168,7 @@ The app is free to start, and free must stay genuinely useful: one child, up to 
 **Why the Post edition matters:** it solves the "not tech-savvy grandparent" problem from the product plan in the nicest possible way, it's something grandparents can buy for themselves, and physical goods aren't subject to Apple's in-app purchase rules. It also brings a monthly reminder of the brand into homes full of friends of grandparents. Photos are end-to-end encrypted, so printing works like this: when the parent signs up, they agree once (as part of the sign-up terms) that anyone in their circle can view, save and print their images. After that, a grandparent can start or renew a Post edition, or order a book, from their own verified device. That device decrypts the photos for the order and sends them to the print partner, and nothing else leaves encryption. There's no monthly tap for the parent, so print revenue doesn't depend on a tired parent remembering to approve each issue, and the attach-rate estimates in section 5 can stand. The parent is notified whenever someone orders a print and has a per-person "allow printing" switch (product plan section 6), so the sign-up agreement never feels like a trap.
 
 **Paywall design.** RevenueCat's 2026 data shows a big gap between freemium (2.1% install-to-paid) and hard paywalls (10.7%). We shouldn't go hard-paywall, but we can borrow the idea at natural moments:
-- **Pregnancy is free.** The birth announcement and the first three monthly issues are free with no limits (like Letterloop's two free issues).
+- **Pregnancy is free.** Pregnancy, the birth announcement and the issues up to the baby's 3-month issue are free with no limits and no card (section 4.2).
 - **The paywall appears at a high-value moment**, e.g. adding a second child, adding the 11th reader, adding video, or keeping the archive past 12 months.
 - **Offer annual first.** RevenueCat found apps that lead with yearly plans earn about twice as much per install by day 60.
 
@@ -189,7 +190,7 @@ _Alison's idea, from 3 December 2026._ Baby Boop becomes something you **give** 
 
 | Product | Price (proposal) | What's in it | Gross profit, year 1 (est.) |
 |---|---|---|---|
-| **First Year pass** | £39 | Premium for 12 months from activation (so pregnancy plus most of the first year), and a printed welcome card with the redeem code | ~£35.50 |
+| **First Year pass** | £39 | Premium for 12 months, starting when the free period ends (so in practice pregnancy plus the first 15 months), and a printed welcome card with the redeem code | ~£35.50 |
 | **First Year + Book** | £69 | The pass, plus a printed first-year book at month 11 (covered by the printing agreement at sign-up) | ~£43 |
 | **Grandparent bundle** | £119 | The pass, the book, and 12 months of the Post edition mailed to one grandparent | ~£56 |
 | **Chip-in pot** | Any amount, from £5 | A shared page where shower guests chip in towards any of the above; it tops up to the next tier and leftover becomes credit | Same as the tier it buys |
@@ -234,6 +235,51 @@ The average gifted family earns about **£40 in year 1** (assuming a 60/30/10 sp
 - **Gifted families may engage less** if they didn't choose the app themselves. Make onboarding from a gift feel personal: show who gave it and their message, and get the first reader (often the giver) invited in the first session.
 - **Unredeemed gifts.** Some codes will never be redeemed. That's cash we keep, but it shouldn't become a business model. Send reminders, and let the giver re-send or transfer the code.
 - **Seasonality.** Showers run all year, but grandparent gifting peaks at Christmas. Plan stock of printed cards and support around it.
+
+### 4.2 The free sign-up period
+
+_Added 3 December 2026. Joe wants free sign-ups to drive volume. Alison didn't realise Letterloop was paid until about two months in._
+
+#### How Letterloop actually does it
+
+- **The first two issues of each Letterloop are free.** After that, the loop needs an active subscription "to keep delivering new issues".
+- **No credit card up front.** You sign up and send two issues before anyone is asked to pay.
+- **Only one person pays.** The loop's owner "sponsors" it for the whole group. Members never pay, and ownership can be handed to whoever wants to pay.
+- **Price:** $5 a month or $50 a year on the web (about £45 or £38), or $199 for life. Prices in the app stores are in local currency.
+
+That explains Alison's experience. On a monthly loop, two free issues last about two months, and with no card on file nothing reminds you a bill is coming. It's an effective design: people reach the "I'd miss this" point before being asked for money, and only the one keenest person in the group has to pay.
+
+#### Options for Baby Boop
+
+| | A. Free forever core | B. Letterloop-style | C. Free to the 3-month issue, then Lite or Premium (recommended) |
+|---|---|---|---|
+| What's free | The core newsletter forever, with limits (product plan section 5.4) | Everything, through pregnancy and the first 3 issues after birth | Everything, through pregnancy and the first 3 issues after birth |
+| After that | Upsells at high-value moments | Pay to keep sending | Drop to a smaller free "Lite" tier, or pay for Premium |
+| Card up front | No | No | No |
+| Families who keep sending (est.) | ~100% | ~35% | ~100% |
+| Families paying for Premium (est.) | ~7% | ~22% | ~13% |
+| Viral coefficient (est.) | 0.5 | 0.3 (fewer issues sent, fewer footers seen) | 0.5 |
+| **3-year gross profit per £1 of ad spend, no gifting** | **£0.43** | **£1.08** | **£0.72** |
+| **…with 10% of families arriving as a gift** | **£1.00** | **£1.56** | **£1.28** |
+
+All "est." figures are our own assumptions, to be tested in the beta. Other base-case inputs (books, child inbox, Post edition, SMS, paid CAC £15) are as in section 5. RevenueCat's 2026 data points the same way as the table: hard paywalls convert about five times better than freemium (10.7% vs 2.1% of installs paying by day 35).
+
+**Why C, not B, even though B scores higher on paper:**
+- **B throws away most of the volume Joe wants.** If around 65% of families stop at the paywall, so do their readers, their footers, their books and their Post editions. Our product is the archive of a child's life, and cutting it off at three months is a much harsher moment than Letterloop's friends' group pausing.
+- **B is very sensitive to the guess.** If only 12% of families paid instead of 22%, B would fall to about £0.65 per £1, worse than C.
+- **C keeps every family sending**, so the viral loop and the grandparent revenue (books, Post edition, gifting) keep working. It still asks for money at a point where the family is hooked.
+- **We can test B cheaply.** Run C as the default and B for a slice of the beta, then pick the winner on real numbers.
+
+#### How C works
+
+- **Free, with no card, through pregnancy and until the baby's 3-month issue.** Everything is unlocked: unlimited readers, photos, video and the birth announcement. Like Letterloop, no card means no surprise charges.
+- **Never paywall the birth announcement.** It's our best advert, and asking an exhausted mum for money that week would feel grabby.
+- **The 3-month issue is the moment to ask.** By then she has sent the announcement and two or three issues, the grandparents are hooked, and reactions are flowing back. That's the "I'd miss this" point.
+- **Be upfront, unlike Alison's experience.** Say at sign-up "Free until Ava's 3-month issue". Show a gentle countdown from the 2-month issue, and give a clear choice before anything changes.
+- **Let the family sponsor it, Letterloop-style.** At the 3-month point, readers see "Keep Ava's updates coming: sponsor her newsletter" in the issue footer. A grandparent can pay for Premium for a year, or buy a First Year pass, on the web. This joins the paywall up with gifting (section 4.1), and it's likely the single best place to sell a gift pass.
+- **After the free period, families who don't pay drop to Lite.** Lite keeps the monthly issue going with tighter limits than the product plan's free tier (for example 1 child, up to 6 readers, 10 photos an issue). Nothing already sent is ever locked away. The exact limits belong in the product plan.
+
+**What this changes in gifting (M6):** a gift pass is now worth most when it starts **as the free period ends**, so a First Year pass bought at a shower covers the baby's first 15 months in practice. The gift maths in section 4.1 doesn't change per pass. Gift share should rise, though, because the 3-month "sponsor her newsletter" moment gives every grandparent a reason to buy.
 
 ---
 
@@ -362,8 +408,8 @@ If the gates aren't met by month 6, the options are Joe's three paths: improve t
 
 ## 10. Open decisions for Joe and Alison
 
-**M1. Free forever tier, or free through pregnancy plus three issues, then a paywall?**
-Recommended: a genuinely free tier (as in the product plan), with paywall prompts at high-value moments. Fully free with only add-ons makes the CAC maths much harder.
+**M1. What does the free sign-up period look like?**
+Recommended: option C in section 4.2. Everything is free with no card through pregnancy and until the baby's 3-month issue. Then families choose Premium (or a grandparent sponsors it), or drop to a smaller free Lite tier. Run the Letterloop-style "pay to keep sending" option for a slice of the beta to compare.
 
 **M2. Do we build the Post edition?**
 Recommended: yes, as a Phase 2 priority. It's the most grandparent-friendly revenue line and it doesn't depend on Apple's in-app purchase rules.
@@ -401,6 +447,7 @@ Recommended: Option B, gift-priced tiers at £39, £69 and £119, sold on the we
 - NCT, Partner with us: https://www.nct.org.uk/support-us/partner-with-us
 - Wikipedia, Bounty (parenting club), citing The Telegraph, 12 Apr 2019: https://en.wikipedia.org/wiki/Bounty_(parenting_club)
 - Letterloop pricing: https://letterloop.co/pricing
+- Letterloop help, Plans, pricing and free issues (6 Nov 2026): https://help.letterloop.co/en/articles/21-plans-pricing-and-free-issues
 - Wikipedia, Tinybeans: https://en.wikipedia.org/wiki/Tinybeans
 - Tinybeans photo store announcement, 13 Nov 2025: https://tinybeans.com/tinybeans-photo-store-photo-books-calendars-in-app/
 - Adapty paywall library, BabyPage: https://adapty.io/paywall-library/baby-book-milestones/
