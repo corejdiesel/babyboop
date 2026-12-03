@@ -19,7 +19,7 @@ import { colors, motion, radii, shadow, space } from '@/theme/tokens';
  */
 // TODO(real): UPLOAD — resize on device, encryptMedia(), PUT to a presigned R2 URL, then POST the moment. Video: see docs/BACKEND.md §Video.
 export default function Compose() {
-  const params = useLocalSearchParams<{ prompt?: string; child?: string; demo?: string }>();
+  const params = useLocalSearchParams<{ prompt?: string; child?: string; demo?: string; text?: string; photos?: string }>();
   const collections = useStore((s) => s.collections);
   const plan = useStore((s) => s.plan);
   const usedThisMonth = useStore((s) => s.moments.filter((m) => m.issue === issueKey()).reduce((n, m) => n + m.photos.length, 0));
@@ -27,9 +27,9 @@ export default function Compose() {
   const children = useStore((s) => s.children);
   const addMoment = useStore((s) => s.addMoment);
 
-  const [text, setText] = useState(params.demo ? 'First proper bath in the big tub. Splashed Dad, then looked shocked that water is wet.' : '');
+  const [text, setText] = useState(params.demo ? 'First proper bath in the big tub. Splashed Dad, then looked shocked that water is wet.' : (params.text ?? ''));
   const [photos, setPhotos] = useState<string[]>(
-    params.demo ? ['demo:#FFC9DE:🛁', 'demo:#BFE2FF:🐳', 'demo:#FFF0B3:🦆'] : [],
+    params.demo ? ['demo:#FFC9DE:🛁', 'demo:#BFE2FF:🐳', 'demo:#FFF0B3:🦆'] : params.photos ? params.photos.split('|').filter(Boolean) : [],
   );
   const [audio, setAudio] = useState<AudioClip[]>([]);
   const [videos, setVideos] = useState<VideoClip[]>([]);

@@ -18,7 +18,7 @@
  * can be tested with `node --test`.
  */
 
-// TODO(real): CRYPTO — wire into upload (encryptMedia before PUT to R2) and reader devices (sealForDevice on verification). Native needs a WebCrypto polyfill (react-native-quick-crypto).
+// TODO(real): CRYPTO — wire into upload (encryptMedia before PUT to R2) and reader devices (sealForDevice on verification). Native: a small CryptoKit Expo module keeps export compliance simple (docs/APP_STORE.md §7).
 const subtle = () => {
   const s = globalThis.crypto?.subtle;
   if (!s) throw new Error('WebCrypto is not available on this platform');
