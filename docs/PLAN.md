@@ -106,23 +106,29 @@ Goal of the MVP: prove that parents will send at least 3 issues in a row, and th
 - Weekly or fortnightly cadence option.
 - Localisation beyond the UK.
 
-### 5.4 Free vs premium (first proposal)
+### 5.4 Free vs Pro (decided by Joe, 3 December 2026)
 
-| | Free | Premium (~£3.99/mo or ~£29.99/yr) |
+**"Free forever, with a 6‑month Pro trial."** No card needed to start. The trial never ends before the baby's 3‑month issue has gone out. Full detail and reasoning are in [GO‑TO‑MARKET.md](GO-TO-MARKET.md), sections 4.2–4.3.
+
+| | Lite (free) | Pro (£3.99/mo or £29.99/yr) |
 |---|---|---|
-| Monthly issue to readers | ✅ | ✅ |
+| Monthly issue keeps sending | ✅ | ✅ |
 | Children | 1 | Unlimited |
-| Readers | Up to 10 | Unlimited |
-| Photos per issue | 15 | Unlimited |
-| Prompts | ✅ | ✅ + themed prompt packs |
-| Share‑sheet capture | ✅ | ✅ |
-| Reactions & comments | ✅ | ✅ |
+| Readers | Everyone already invited stays; new invites capped at 6 readers in total | Unlimited |
+| Media | Photos only, 5 per issue, no video or audio | Unlimited photos, recorded sounds, video (up to 3 min per issue, clips up to 60s, compressed on the phone to ~720p) |
+| Photo resolution for readers | Standard | Full |
+| Archive | Last 3 months in full; older full photos locked (text and thumbnails stay). Nothing ever deleted; export always free | Everything, forever |
+| Prompts | 1 per issue | Full deck (5.5) |
+| AI helper | ❌ | ✅ |
+| Templates | One plain template | All |
 | Private collections | ❌ | ✅ |
-| Video | ❌ | ✅ |
-| Archive | Last 12 months viewable | Forever |
-| Add‑ons | Child inbox (£1–2/mo), printed books (per order) | Same |
+| Footer for readers | Gentle _"Sent with Lite. Sponsor Ava's newsletter"_ note | None |
 
-Numbers are placeholders to test, not decisions. Letterloop charges about £44/year, which suggests £30–45/year is acceptable for this kind of product.
+**End of trial.** 7 days before it ends, two emails go out together:
+- **To the parent:** pay myself, let the family sponsor it, or switch to Lite.
+- **To the circle:** an invitation to sponsor. This is on by default, and the parent can switch it off. The first person to pay covers Pro; anyone else is offered add‑ons (books, Post edition, child inbox).
+
+Add‑ons sold separately on both plans: child inbox / time capsule (£1–2/mo), printed books, Post edition (~£4.99/mo).
 
 ### 5.5 Prompts: how parents pick and answer questions
 
@@ -335,8 +341,8 @@ A full email account for a baby raises questions: running real mailboxes (spam, 
 **D6. Name.**
 "Baby Boop" is the working name. It's fun but narrows us to babies. Shortlist from earlier: Little Chapters (fits the sequential "chapters" idea and stretches to older kids), Boop, First Pages, Tiny Dispatch. Needs domain + UK trademark checks before committing.
 
-**D7. Pricing model.**
-Freemium (recommended, as above) vs fully free with only upsells (child inbox, books, gifting). Fully free is easier to grow but makes covering Meta CAC harder early on.
+**D7. Pricing model. Decided (3 Dec 2026).**
+Free forever (Lite) with a 6‑month Pro trial and no card; Pro at £3.99/mo or £29.99/yr; family sponsorship of Pro at the end of the trial. See 5.4 and GO‑TO‑MARKET.md.
 
 **D8. Platform order.**
 Build iOS and Android together with Expo, but test and launch on iOS first? Recommended: yes, since the target audience skews iPhone in the UK and iOS share extensions are the harder part.
