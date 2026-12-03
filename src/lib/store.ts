@@ -39,8 +39,16 @@ export type Reader = {
    */
   status: 'not_invited' | 'invited' | 'pending_approval' | 'verified';
   invitedVia?: 'sms_link' | 'email' | 'share_link';
-  /** Where the monthly alert goes. Derived server-side from engagement later. */
-  delivery: 'email' | 'sms';
+  /** Where the monthly alert goes. 'post' is a printed Post edition for people with no email or phone. */
+  delivery: 'email' | 'sms' | 'post';
+  /** Per-person override of the circle's printing consent (default: allowed). */
+  canPrint?: boolean;
+  /** issue key -> when they first opened it. TODO(real): from email/reader open events. */
+  opens?: Record<string, string>;
+  /** How many reminders they've had for the current issue. */
+  nudges?: number;
+  /** Set when the parent made an email for someone who doesn't have one. */
+  managedEmail?: boolean;
   addedAt: string;
 };
 
@@ -112,6 +120,8 @@ type State = {
   allowPrinting: boolean;
   plan: 'lite' | 'pro';
   /** ISO date Pro runs until (trial, gift or sponsorship). null means paid monthly by the family, or Lite. */
+  /** Push: "your issue goes out tomorrow", new comments, and "on this day". */
+  notify: { push: boolean; onThisDay: boolean; reactions: boolean };
   proUntil: string | null;
   proSource: ProSource | null;
   gifts: GiftRecord[];
@@ -123,6 +133,7 @@ type State = {
   setSendDay: (d: SendDay) => void;
   addReader: (r: Omit<Reader, 'id' | 'status' | 'addedAt' | 'delivery'>) => void;
   removeReader: (id: string) => void;
+  updateReader: (id: string, patch: Partial<Reader>) => void;
   markInvited: (id: string) => void;
   addMoment: (m: Omit<Moment, 'id' | 'createdAt' | 'issue'>) => void;
   removeMoment: (id: string) => void;
@@ -131,6 +142,7 @@ type State = {
   setAllowPrinting: (on: boolean) => void;
   addLetter: (l: Omit<Letter, 'id' | 'createdAt'>) => void;
   setPlan: (p: 'lite' | 'pro') => void;
+  setNotify: (n: Partial<State['notify']>) => void;
   /** Turn Pro on for a number of months from today (or from the current end date). */
   grantPro: (months: number, source: ProSource) => void;
   recordGift: (g: Omit<GiftRecord, 'id' | 'createdAt'>) => void;
@@ -160,6 +172,7 @@ const initial = {
   aiHelper: false,
   allowPrinting: true,
   plan: 'lite' as 'lite' | 'pro',
+  notify: { push: false, onThisDay: true, reactions: true },
   proUntil: null as string | null,
   proSource: null as ProSource | null,
   gifts: [] as GiftRecord[],
@@ -193,6 +206,7 @@ export const useStore = create<State>()(
             },
           ],
         })),
+      updateReader: (id, patch) => set((s) => ({ readers: s.readers.map((r) => (r.id === id ? { ...r, ...patch } : r)) })),
       removeReader: (id) => set((s) => ({ readers: s.readers.filter((r) => r.id !== id) })),
       markInvited: (id) =>
         set((s) => ({
@@ -213,6 +227,7 @@ export const useStore = create<State>()(
       setAllowPrinting: (allowPrinting) => set({ allowPrinting }),
       addLetter: (l) => set((s) => ({ letters: [{ ...l, id: uid(), createdAt: new Date().toISOString() }, ...s.letters] })),
       setPlan: (plan) => set(plan === 'lite' ? { plan, proUntil: null, proSource: null } : { plan, proSource: { kind: 'self' } }),
+      setNotify: (n) => set((s) => ({ notify: { ...s.notify, ...n } })),
       grantPro: (months, proSource) =>
         set((s) => {
           const base = s.proUntil && new Date(s.proUntil) > new Date() ? new Date(s.proUntil) : new Date();

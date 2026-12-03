@@ -76,10 +76,14 @@ export function demoData(plan: 'lite' | 'pro' = 'pro') {
   ];
 
   const at = now.toISOString();
+  /** Opens for the issues already sent (1..n months ago), with the day of the month they opened. */
+  const opened = (...ago: [number, number][]) =>
+    Object.fromEntries(ago.map(([a, day]) => [issueKey(new Date(now.getFullYear(), now.getMonth() - a, 1)), new Date(now.getFullYear(), now.getMonth() - a + 1, day, 8).toISOString()]));
   const readers: Reader[] = [
-    { id: 'r1', name: 'Grandma Sue', relationship: 'Grandma', email: 'sue@example.com', phone: '+447700900123', status: 'verified', invitedVia: 'email', delivery: 'email', addedAt: at },
-    { id: 'r2', name: 'Grandad Pete', relationship: 'Grandad', phone: '+447700900456', status: 'verified', invitedVia: 'sms_link', delivery: 'sms', addedAt: at },
-    { id: 'r3', name: 'Auntie Mel', relationship: 'Aunt', email: 'mel@example.com', status: 'invited', invitedVia: 'email', delivery: 'email', addedAt: at },
+    { id: 'r5', name: 'Great-Nana Joan', relationship: 'Other', status: 'verified', invitedVia: 'sms_link', delivery: 'post', canPrint: true, addedAt: at },
+    { id: 'r1', name: 'Grandma Sue', relationship: 'Grandma', email: 'sue@example.com', phone: '+447700900123', status: 'verified', invitedVia: 'email', delivery: 'email', opens: opened([1, 1], [2, 1], [3, 2], [4, 1]), addedAt: at },
+    { id: 'r2', name: 'Grandad Pete', relationship: 'Grandad', phone: '+447700900456', status: 'verified', invitedVia: 'sms_link', delivery: 'sms', opens: opened([2, 4], [3, 3]), nudges: 1, addedAt: at },
+    { id: 'r3', name: 'Auntie Mel', relationship: 'Aunt', email: 'mel@example.com', status: 'invited', invitedVia: 'email', delivery: 'email', canPrint: false, addedAt: at },
     { id: 'r4', name: 'Jess Taylor', relationship: 'Friend', phone: '+447700900789', status: 'pending_approval', invitedVia: 'share_link', delivery: 'sms', addedAt: at },
   ];
 

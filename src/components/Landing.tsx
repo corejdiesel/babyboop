@@ -202,9 +202,18 @@ export function Landing() {
 
       <View style={[styles.footer, { paddingHorizontal: pad, flexDirection: wide ? 'row' : 'column' }]}>
         <Logo size={20} />
-        <Text variant="small" color={colors.inkMuted}>
-          © {new Date().getFullYear()} Baby Boop · Made in the UK with love · Privacy · Terms · Help
-        </Text>
+        <View style={{ flexDirection: 'row', gap: space.lg, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <Text variant="small" color={colors.inkMuted}>
+            © {new Date().getFullYear()} Baby Boop · Made in the UK with love
+          </Text>
+          {(['/privacy', '/terms', '/redeem'] as const).map((h) => (
+            <PressableScale key={h} onPress={() => router.push(h)} accessibilityRole="link">
+              <Text variant="small" color={colors.ink} style={{ textDecorationLine: 'underline' }}>
+                {h === '/privacy' ? 'Privacy' : h === '/terms' ? 'Terms' : 'Redeem a gift'}
+              </Text>
+            </PressableScale>
+          ))}
+        </View>
       </View>
     </ScrollView>
   );

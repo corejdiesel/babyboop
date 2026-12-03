@@ -53,6 +53,7 @@ export default function Circle() {
           others.map((r) => <ReaderRow key={r.id} reader={r} onRemove={() => removeReader(r.id)} onInvite={() => markInvited(r.id)} />)
         )}
         <Button label="Invite someone" onPress={() => router.push('/add-reader')} />
+        {verified ? <Button kind="secondary" label="Who’s seen what" onPress={() => router.push('/engagement')} /> : null}
       </Rise>
 
       <Rise index={3} style={{ gap: space.md }}>

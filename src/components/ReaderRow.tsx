@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeOutLeft, LinearTransition, ZoomIn } from 'react-native-reanimated';
 
@@ -32,15 +33,21 @@ export function ReaderRow({
       <View style={styles.avatar}>
         <Text style={{ fontSize: 22 }}>{relationshipEmoji(reader.relationship)}</Text>
       </View>
-      <View style={{ flex: 1, gap: 2 }}>
+      <PressableScale
+        style={{ flex: 1, gap: 2 }}
+        scaleTo={0.99}
+        onPress={() => router.push({ pathname: '/reader/[id]', params: { id: reader.id } })}
+        accessibilityRole="button"
+        accessibilityLabel={`${reader.name}, details`}>
         <Text variant="bodyBold">{reader.name}</Text>
         <Text variant="small" color={colors.inkMuted}>
-          {reader.relationship} · {reader.phone ? prettyPhone(reader.phone) : reader.email}
+          {reader.relationship} · {reader.delivery === 'post' ? 'Post edition' : reader.phone ? prettyPhone(reader.phone) : reader.email}
+          {reader.canPrint === false ? ' · no printing' : ''}
         </Text>
         <View style={{ marginTop: 4 }}>
           <Pill label={s.label} tone={s.tone} />
         </View>
-      </View>
+      </PressableScale>
       <View style={{ alignItems: 'flex-end', gap: space.sm }}>
         {onInvite && (reader.status === 'not_invited' || reader.status === 'pending_approval') ? (
           <PressableScale onPress={onInvite} style={styles.invite} accessibilityRole="button">

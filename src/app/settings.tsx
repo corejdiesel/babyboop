@@ -18,7 +18,7 @@ import { colors, motion, radii, space } from '@/theme/tokens';
  * This build is a preview: encryption is designed, not switched on, and says so.
  */
 export default function Settings() {
-  const { parentName, children, sendDay, aiHelper, setAiHelper, allowPrinting, setAllowPrinting, plan, reset } = useStore();
+  const { parentName, children, sendDay, aiHelper, setAiHelper, allowPrinting, setAllowPrinting, plan, reset, notify, setNotify, proSource, proUntil } = useStore();
   const [showCode, setShowCode] = useState(false);
   const runtime = helperRuntime();
 
@@ -93,7 +93,13 @@ export default function Settings() {
           <Row
             icon="🌸"
             title={plan === 'pro' ? 'Baby Boop Pro' : 'Lite plan'}
-            sub={plan === 'pro' ? `Photos and video, every month, private albums · ${PRICING.pro.monthly} a month` : `Photos only, ${LIMITS.litePhotosPerIssue} an issue, last 3 months in full`}
+            sub={
+              plan === 'pro'
+                ? proSource && proSource.kind !== 'self'
+                  ? `${proSource.kind === 'trial' ? 'Free trial' : `Sponsored by ${proSource.by ?? 'your circle'}`}${proUntil ? ` until ${new Date(proUntil).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}`
+                  : `Photos and video, every month, private albums · ${PRICING.pro.monthly} a month`
+                : `Photos only, ${LIMITS.litePhotosPerIssue} an issue, last 3 months in full`
+            }
             right={
               plan === 'pro' ? null : (
                 <PressableScale onPress={() => router.push('/premium')} style={styles.upgrade}>
@@ -107,7 +113,42 @@ export default function Settings() {
         </Group>
       </Rise>
 
-      <Rise index={5}>
+      <Rise index={5} style={{ gap: space.sm }}>
+        <Text variant="caption" color={colors.inkMuted}>
+          Notifications
+        </Text>
+        <Group>
+          <Row icon="🔔" title="Push notifications" sub={notify.push ? 'A nudge the day before your issue goes out, and when someone comments.' : 'Off. We’ll only email you.'} right={<Toggle on={notify.push} onChange={(v) => setNotify({ push: v })} />} />
+          <Row icon="📅" title="On this day" sub="A little look back at the same day last year." right={<Toggle on={notify.onThisDay} onChange={(v) => setNotify({ onThisDay: v })} />} />
+          <Row icon="❤️" title="Reactions and comments" sub="A daily round-up, never one buzz per heart." right={<Toggle on={notify.reactions} onChange={(v) => setNotify({ reactions: v })} />} />
+        </Group>
+      </Rise>
+
+      <Rise index={6} style={{ gap: space.sm }}>
+        <Text variant="caption" color={colors.inkMuted}>
+          Gifts and your data
+        </Text>
+        <Group>
+          <Link icon="🎁" title="Redeem a gift code" to="/redeem" />
+          <Link icon="💌" title="Give Baby Boop as a gift" to="/gift" />
+          <Link icon="📦" title="Export everything" sub="Every photo, sound, video and word, as a zip" to="/export" />
+          <Link icon="📄" title="Privacy policy" to="/privacy" />
+          <Link icon="📄" title="Terms" to="/terms" />
+        </Group>
+      </Rise>
+
+      <Rise index={7} style={{ gap: space.sm }}>
+        <Text variant="caption" color={colors.inkMuted}>
+          Internal (preview only)
+        </Text>
+        <Group>
+          <Link icon="✉️" title="Email templates" to="/emails" />
+          <Link icon="📊" title="Ops and storage costs" to="/ops" />
+          <Link icon="👀" title="Who’s seen what" to="/engagement" />
+        </Group>
+      </Rise>
+
+      <Rise index={8}>
         <PressableScale
           onPress={() => {
             reset();
@@ -123,6 +164,14 @@ export default function Settings() {
   );
 }
 
+function Link({ icon, title, sub, to }: { icon: string; title: string; sub?: string; to: string }) {
+  return (
+    <PressableScale onPress={() => router.push(to as never)} scaleTo={0.99} accessibilityRole="link">
+      <Row icon={icon} title={title} sub={sub ?? ''} right={<Text color={colors.inkFaint}>›</Text>} />
+    </PressableScale>
+  );
+}
+
 function Group({ children }: { children: React.ReactNode }) {
   return <View style={styles.group}>{children}</View>;
 }
@@ -133,9 +182,11 @@ function Row({ icon, title, sub, right }: { icon: string; title: string; sub: st
       <Text style={{ fontSize: 18, width: 26 }}>{icon}</Text>
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="bodyBold">{title}</Text>
-        <Text variant="small" color={colors.inkMuted}>
-          {sub}
-        </Text>
+        {sub ? (
+          <Text variant="small" color={colors.inkMuted}>
+            {sub}
+          </Text>
+        ) : null}
       </View>
       {right}
     </View>
