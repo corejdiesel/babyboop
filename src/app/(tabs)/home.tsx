@@ -34,7 +34,7 @@ export default function Home() {
   }, [children, dismissedPrompts, thisMonth.length]);
 
   return (
-    <AppScreen kicker={`${month} issue`} title={`${names}’s`} italic={month}>
+    <AppScreen title={`${names}’s`} italic={month}>
       <Rise index={1}>
         <View style={styles.issue}>
           <LinearGradient colors={[colors.pinkDeep, colors.pink, colors.pinkSoft]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />

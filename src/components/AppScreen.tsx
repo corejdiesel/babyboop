@@ -35,11 +35,12 @@ export function AppScreen({
   return (
     <View style={{ flex: 1, backgroundColor: colors.canvas }}>
       <Orbs variant="calm" opacity={0.7} />
-      <Ribbons compact opacity={0.5} />
+      <Ribbons compact opacity={0.32} />
       <ScrollView
         contentContainerStyle={{ paddingTop: insets.top + space.lg, paddingBottom: tabs ? 140 : insets.bottom + space.xxl }}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled">
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets>
         <View style={styles.inner}>
           <View style={styles.top}>
             {back ? (

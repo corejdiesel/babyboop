@@ -36,7 +36,7 @@ export default function Export() {
   };
 
   return (
-    <AppScreen back tabs={false} kicker="Your data" title="Take it" italic="with you." right={<View />}>
+    <AppScreen back tabs={false} title="Take it" italic="with you." right={<View />}>
       <Rise index={1} style={styles.box}>
         <Text variant="body">It’s yours, always. Export everything you’ve saved, any time, no questions asked.</Text>
         <Text variant="bodyBold">

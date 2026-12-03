@@ -57,7 +57,7 @@ export function IssueView({ mode, as = 'Grandma Sue' }: { mode: 'email' | 'reade
         {locked ? (
           <View style={styles.cta}>
             <Text variant="bodyBold" align="center">
-              🔒 Photos and sounds are encrypted on Baby Boop
+              Photos and sounds are encrypted on Baby Boop
             </Text>
             <Text variant="small" color={colors.inkMuted} align="center">
               Tap to view. You’ll confirm your phone once, then it just opens.
@@ -117,7 +117,7 @@ function Entry({ m, locked, interactive, as }: { m: Moment; locked: boolean; int
           ? (
               <View style={styles.lockedSound}>
                 <Text variant="bodyBold" style={{ fontSize: 14 }}>
-                  🎵 {sounds.length === 1 ? `A ${sounds[0].kind === 'voice' ? 'voice note' : 'sound'}` : `${sounds.length} sounds`} to listen to
+                  {sounds.length === 1 ? `A ${sounds[0].kind === 'voice' ? 'voice note' : 'sound'}` : `${sounds.length} sounds`} to listen to
                 </Text>
                 <Text variant="small" color={colors.inkMuted}>
                   Encrypted, tap to listen
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   reactOn: { backgroundColor: colors.accentSoft },
   comment: { backgroundColor: colors.surfaceSoft, borderRadius: radii.md, paddingHorizontal: space.md, paddingVertical: space.sm, alignSelf: 'flex-start', maxWidth: '92%' },
   commentBox: { flexDirection: 'row', alignItems: 'center', gap: space.sm,  borderRadius: radii.pill, paddingHorizontal: space.md, height: 40 },
-  commentInput: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: colors.ink, outlineStyle: 'none' } as object,
+  commentInput: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: colors.ink } as object,
   cta: { backgroundColor: colors.surfaceTint, borderRadius: radii.lg, padding: space.xl, gap: space.sm, alignItems: 'center' },
   ctaBtn: { marginTop: space.sm, backgroundColor: colors.ink, borderRadius: radii.pill, paddingHorizontal: 22, height: 46, justifyContent: 'center' },
 });

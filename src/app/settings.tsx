@@ -23,7 +23,7 @@ export default function Settings() {
   const runtime = helperRuntime();
 
   return (
-    <AppScreen back tabs={false} kicker="Settings" title="Private by" italic="design." right={<View />}>
+    <AppScreen back tabs={false} title="Private by" italic="design." right={<View />}>
       <Rise index={1} style={styles.preview}>
         <Text variant="small" color={colors.ink}>
           <Text variant="small" style={{ fontFamily: 'HankenGrotesk_500Medium' }}>
@@ -38,10 +38,9 @@ export default function Settings() {
           What’s protected, and how
         </Text>
         <Group>
-          <Row icon="🖼" title="Photos and sounds" sub="End-to-end encrypted. Only verified phones in your circle hold the keys. Our team can’t open them." />
-          <Row icon="✍️" title="Words and transcripts" sub="Encrypted in storage. Never sold, never used to train AI." />
-          <Row
-            icon="✨"
+          <Row  title="Photos and sounds" sub="End-to-end encrypted. Only verified phones in your circle hold the keys. Our team can’t open them." />
+          <Row  title="Words and transcripts" sub="Encrypted in storage. Never sold, never used to train AI." />
+          <Row 
             title="Writing helper"
             sub={
               aiHelper
@@ -52,8 +51,7 @@ export default function Settings() {
             }
             right={<Toggle on={aiHelper} onChange={setAiHelper} />}
           />
-          <Row
-            icon="🖨"
+          <Row 
             title="Allow printing"
             sub={allowPrinting ? 'Your circle can view, save and order prints or posted issues.' : 'Off. Your circle can view photos but not save or print them.'}
             right={<Toggle on={allowPrinting} onChange={setAllowPrinting} />}
@@ -67,8 +65,7 @@ export default function Settings() {
         </Text>
         <Group>
           {/* TODO(real): CRYPTO — show the real code from makeRecoveryCode() once, at setup, and store only the wrapped key. */}
-          <Row
-            icon="🗝"
+          <Row 
             title="Recovery code"
             sub={showCode ? 'PEAR · MOON · 4271 · OTTER · 9KQ2' : 'Keep it somewhere safe. It’s the only way back in if you lose every device.'}
             right={
@@ -79,8 +76,8 @@ export default function Settings() {
               </PressableScale>
             }
           />
-          <Row icon="📱" title="This phone" sub="Added today · holds a key" />
-          <Row icon="💻" title="Add another device" sub="Scan a code from this phone to add a key" right={<Text color={colors.inkFaint}>›</Text>} />
+          <Row  title="This phone" sub="Added today · holds a key" />
+          <Row  title="Add another device" sub="Scan a code from this phone to add a key" right={<Text color={colors.inkFaint}>›</Text>} />
         </Group>
       </Rise>
 
@@ -89,10 +86,9 @@ export default function Settings() {
           Your newsletter
         </Text>
         <Group>
-          <Row icon="🙂" title={parentName || 'You'} sub={children.map((c) => c.name).join(', ') || 'No little ones yet'} />
-          <Row icon="📮" title="Send day" sub={SEND_DAY_LABEL[sendDay]} />
-          <Row
-            icon="🌸"
+          <Row  title={parentName || 'You'} sub={children.map((c) => c.name).join(', ') || 'No little ones yet'} />
+          <Row  title="Send day" sub={SEND_DAY_LABEL[sendDay]} />
+          <Row 
             title={plan === 'pro' ? 'Baby Boop Pro' : 'Lite plan'}
             sub={
               plan === 'pro'
@@ -119,9 +115,9 @@ export default function Settings() {
           Notifications
         </Text>
         <Group>
-          <Row icon="🔔" title="Push notifications" sub={notify.push ? 'A nudge the day before your issue goes out, and when someone comments.' : 'Off. We’ll only email you.'} right={<Toggle on={notify.push} onChange={(v) => setNotify({ push: v })} />} />
-          <Row icon="📅" title="On this day" sub="A little look back at the same day last year." right={<Toggle on={notify.onThisDay} onChange={(v) => setNotify({ onThisDay: v })} />} />
-          <Row icon="❤️" title="Reactions and comments" sub="A daily round-up, never one buzz per heart." right={<Toggle on={notify.reactions} onChange={(v) => setNotify({ reactions: v })} />} />
+          <Row  title="Push notifications" sub={notify.push ? 'A nudge the day before your issue goes out, and when someone comments.' : 'Off. We’ll only email you.'} right={<Toggle on={notify.push} onChange={(v) => setNotify({ push: v })} />} />
+          <Row  title="On this day" sub="A little look back at the same day last year." right={<Toggle on={notify.onThisDay} onChange={(v) => setNotify({ onThisDay: v })} />} />
+          <Row  title="Reactions and comments" sub="A daily round-up, never one buzz per heart." right={<Toggle on={notify.reactions} onChange={(v) => setNotify({ reactions: v })} />} />
         </Group>
       </Rise>
 
@@ -130,11 +126,11 @@ export default function Settings() {
           Gifts and your data
         </Text>
         <Group>
-          <Link icon="🎁" title="Redeem a gift code" to="/redeem" />
-          <Link icon="💌" title="Give Baby Boop as a gift" to="/gift" />
-          <Link icon="📦" title="Export everything" sub="Every photo, sound, video and word, as a zip" to="/export" />
-          <Link icon="📄" title="Privacy policy" to="/privacy" />
-          <Link icon="📄" title="Terms" to="/terms" />
+          <Link  title="Redeem a gift code" to="/redeem" />
+          <Link  title="Give Baby Boop as a gift" to="/gift" />
+          <Link  title="Export everything" sub="Every photo, sound, video and word, as a zip" to="/export" />
+          <Link  title="Privacy policy" to="/privacy" />
+          <Link  title="Terms" to="/terms" />
         </Group>
       </Rise>
 
@@ -143,9 +139,9 @@ export default function Settings() {
           Internal (preview only)
         </Text>
         <Group>
-          <Link icon="✉️" title="Email templates" to="/emails" />
-          <Link icon="📊" title="Ops and storage costs" to="/ops" />
-          <Link icon="👀" title="Who’s seen what" to="/engagement" />
+          <Link  title="Email templates" to="/emails" />
+          <Link  title="Ops and storage costs" to="/ops" />
+          <Link  title="Who’s seen what" to="/engagement" />
         </Group>
       </Rise>
 
@@ -165,10 +161,10 @@ export default function Settings() {
   );
 }
 
-function Link({ icon, title, sub, to }: { icon: string; title: string; sub?: string; to: string }) {
+function Link({ title, sub, to }: { title: string; sub?: string; to: string }) {
   return (
     <PressableScale onPress={() => router.push(to as never)} scaleTo={0.99} accessibilityRole="link">
-      <Row icon={icon} title={title} sub={sub ?? ''} right={<Text color={colors.inkFaint}>›</Text>} />
+      <Row title={title} sub={sub ?? ''} right={<Text color={colors.inkFaint}>›</Text>} />
     </PressableScale>
   );
 }
@@ -177,10 +173,9 @@ function Group({ children }: { children: React.ReactNode }) {
   return <View style={styles.group}>{children}</View>;
 }
 
-function Row({ icon, title, sub, right }: { icon: string; title: string; sub: string; right?: React.ReactNode }) {
+function Row({ title, sub, right }: { title: string; sub: string; right?: React.ReactNode }) {
   return (
     <View style={styles.row}>
-      <Text style={{ fontSize: 18, width: 26 }}>{icon}</Text>
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="bodyBold">{title}</Text>
         {sub ? (

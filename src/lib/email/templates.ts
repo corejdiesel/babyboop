@@ -110,7 +110,7 @@ ${gap(8)}
 ${entries}
 ${gap(18)}
 <tr><td style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${C.tint}" style="border-radius:16px;padding:22px;text-align:center;font-family:${SANS}">
-<div style="font-weight:700;font-size:16px;color:${C.ink}">🔒 Photos are encrypted on Baby Boop</div>
+<div style="font-weight:700;font-size:16px;color:${C.ink}">Photos are encrypted on Baby Boop</div>
 <div style="font-size:14px;line-height:20px;color:${C.muted};margin:6px 0 10px">Tap to view. You’ll confirm your phone once, then it just opens.</div>
 ${button(`See ${d.child}’s photos`, d.openUrl, 'rose')}
 </td></tr></table></td></tr>
@@ -186,7 +186,7 @@ ${p(`<span style="font-size:13px;color:${C.muted}">No pressure at all. Every pho
 }
 
 export function sponsorThanks(d: { parent: string; child: string; sponsor: string; until: string }): Email {
-  const subject = `${d.sponsor} is keeping ${d.child}’s photos open 💛`;
+  const subject = `${d.sponsor} is keeping ${d.child}’s photos open`;
   const preheader = `Pro is on until ${d.until}.`;
   const body = `
 ${kicker('Good news')}
@@ -214,7 +214,7 @@ ${p(`<span style="font-size:13px;color:${C.muted}">${esc(d.price)}, posted free 
 // ---------------- gift card ----------------
 
 export function giftCard(d: { from: string; to: string; gift: string; code: string; message?: string; redeemUrl: string }): Email {
-  const subject = `${d.from} sent you a gift for the family 🎁`;
+  const subject = `${d.from} sent you a gift for the family`;
   const preheader = `${d.gift} on Baby Boop.`;
   const body = `
 ${kicker('A gift for you')}
@@ -229,6 +229,6 @@ ${p(`<div style="text-align:center;margin:12px 0"><span style="font-size:13px;co
 
 /** Prefilled WhatsApp text for the parent to forward to someone who hasn't opened the issue. */
 export function whatsappNudge(d: { reader: string; child: string; month: string; url: string }) {
-  const text = `Hi ${d.reader}! ${d.child}’s ${d.month} update is waiting for you 💌 ${d.url}`;
+  const text = `Hi ${d.reader}! ${d.child}’s ${d.month} update is waiting for you: ${d.url}`;
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }

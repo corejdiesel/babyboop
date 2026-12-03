@@ -209,7 +209,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     paddingHorizontal: space.lg,
     paddingVertical: 14, 
-    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}),
   },
   inputFocused: { borderColor: colors.pinkDeep },
   wheels: {

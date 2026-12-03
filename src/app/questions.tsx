@@ -8,8 +8,9 @@ import { PressableScale, Rise, Text } from '@/components/ui';
 import { deckFor, type Prompt, SAMPLE_STAGES } from '@/lib/prompts';
 import { useStore } from '@/lib/store';
 import { colors, radii, space } from '@/theme/tokens';
+import { type IconName, ThreadIcon } from '@/components/Thread';
 
-const ICON: Record<string, string> = { choice: '◉', sound: '🎵', photo: '📷', voice: '🎙', written: '✎' };
+const ICON: Record<string, IconName> = { choice: 'circle', sound: 'sound', photo: 'camera', voice: 'mic', written: 'month' };
 
 /** Browse every question as a list instead of swiping. Answers open in place. */
 export default function Questions() {
@@ -24,7 +25,7 @@ export default function Questions() {
       : deckFor({ id: 'stage', name: child?.name ?? 'Ava', dob: dobFor(stage ?? 0) });
 
   return (
-    <AppScreen back tabs={false} kicker="All questions" title="Pick any" italic="you like.">
+    <AppScreen back tabs={false} title="Pick any" italic="you like.">
       <Rise index={1}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm }} style={{ marginHorizontal: -space.gutter, paddingLeft: space.gutter }}>
           {child ? <StageChip label={`${child.name} now`} on={stage === null} onPress={() => setStage(null)} /> : null}
@@ -47,7 +48,7 @@ export default function Questions() {
               ) : (
                 <PressableScale onPress={() => setOpen(p.id)} style={styles.row} scaleTo={0.99}>
                   <View style={styles.icon}>
-                    <Text style={{ fontSize: 14 }}>{ICON[kind]}</Text>
+                    <ThreadIcon name={ICON[kind]} size={16} draw={false} />
                   </View>
                   <Text variant="body" style={{ flex: 1, fontSize: 16 }}>
                     {p.text}

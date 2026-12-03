@@ -18,7 +18,7 @@ export default function Engagement() {
   const missing = online.filter((r) => !r.opens?.[last]);
 
   return (
-    <AppScreen back tabs={false} kicker="Your circle" title="Who’s" italic="seen it." right={<View />}>
+    <AppScreen back tabs={false} title="Who’s" italic="seen it." right={<View />}>
       <Rise index={1} style={styles.hero}>
         <Text style={styles.big}>
           {seen}/{online.length}

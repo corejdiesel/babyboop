@@ -31,7 +31,7 @@ export default function Book() {
   const price = plan === 'pro' ? PRICING.yearBook.proPrice : PRICING.yearBook.hardback;
 
   return (
-    <AppScreen back tabs={false} kicker="Year book" title={`${child?.name ?? 'Their'}’s`} italic="first year." right={<View />}>
+    <AppScreen back tabs={false} title={`${child?.name ?? 'Their'}’s`} italic="first year." right={<View />}>
       {children.length > 1 ? (
         <View style={{ flexDirection: 'row', gap: space.sm }}>
           {children.map((c) => (

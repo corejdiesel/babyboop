@@ -48,7 +48,7 @@ export function QuestionDeck({ prompts, month }: { prompts: Prompt[]; month: str
   if (!prompts.length) {
     return (
       <View style={[styles.card, { backgroundColor: TINTS[0], alignItems: 'center', gap: space.sm }]}>
-        <Text style={{ fontSize: 30 }}>🌙</Text>
+        <ThreadIcon name="capsule" size={32} color={colors.inkMuted} draw={false} />
         <Text variant="bodyBold">You’ve answered everything this month.</Text>
         <Text variant="small" color={colors.inkMuted}>
           New questions arrive on the 1st.
@@ -254,7 +254,7 @@ export function AnswerCard({
           disabled={thinking}
           style={styles.helperBtn}>
           <Text variant="bodyBold" style={{ fontSize: 14 }}>
-            {thinking ? '✨ Writing…' : '✨ Turn my voice note into a paragraph'}
+            {thinking ? 'Writing…' : 'Turn my voice note into a paragraph'}
           </Text>
         </PressableScale>
       ) : null}
@@ -347,7 +347,6 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: colors.ink,
     textAlignVertical: 'top',
-    outlineStyle: 'none',
   } as object,
   tools: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, borderTopWidth: 1, borderTopColor: colors.hairline, paddingTop: space.md },
   tool: {

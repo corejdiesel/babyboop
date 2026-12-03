@@ -6,13 +6,14 @@ import { Button, Chip, haptic, Text } from '@/components/ui';
 import { nextSendDate, prettyDate, SEND_DAY_LABEL, type SendDay } from '@/lib/dates';
 import { useStore } from '@/lib/store';
 import { colors, radii, space } from '@/theme/tokens';
+import { ThreadIcon } from '@/components/Thread';
 
 const PROMISES = [
-  { emoji: '🔒', text: 'Photos only go to people who’ve verified their phone number.' },
-  { emoji: '🙅‍♀️', text: 'Your child’s photos are never used to train AI, sold, or shown to advertisers.' },
-  { emoji: '🌫️', text: 'Emails show soft, blurred previews. The real photos stay behind a verified tap.' },
-  { emoji: '📦', text: 'Download everything, any time. It’s your family’s story.' },
-  { emoji: '🖨️', text: 'People in your circle can view, save and order prints or posted issues of what you share. You can turn printing off in Settings.' },
+  { icon: 'lock' as const, text: 'Photos only go to people who’ve verified their phone number.' },
+  { icon: 'circle' as const, text: 'Your child’s photos are never used to train AI, sold, or shown to advertisers.' },
+  { icon: 'month' as const, text: 'Emails show soft, blurred previews. The real photos stay behind a verified tap.' },
+  { icon: 'albums' as const, text: 'Download everything, any time. It’s your family’s story.' },
+  { icon: 'camera' as const, text: 'People in your circle can view, save and order prints or posted issues of what you share. You can turn printing off in Settings.' },
 ];
 
 export default function ScheduleStep() {
@@ -31,7 +32,6 @@ export default function ScheduleStep() {
         <>
         <Button
           label="Start my first issue"
-          kind="pink"
           onPress={() => {
             haptic.success();
             finish();
@@ -60,7 +60,7 @@ export default function ScheduleStep() {
         </Text>
         {PROMISES.map((p) => (
           <View key={p.text} style={{ flexDirection: 'row', gap: space.md }}>
-            <Text style={{ fontSize: 18 }}>{p.emoji}</Text>
+            <ThreadIcon name={p.icon} size={20} draw={false} />
             <Text variant="small" style={{ flex: 1 }}>
               {p.text}
             </Text>

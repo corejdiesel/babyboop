@@ -4,7 +4,7 @@
  * styling per screen) so the app stays consistent as it grows.
  */
 import * as Haptics from 'expo-haptics';
-import { ThreadMark } from './Thread';
+import { type IconName, ThreadIcon, ThreadMark } from './Thread';
 import { forwardRef, type ReactNode, useEffect } from 'react';
 import {
   Platform,
@@ -257,18 +257,22 @@ export function Chip({
   selected,
   onPress,
   emoji,
+  icon,
 }: {
   label: string;
   selected?: boolean;
   onPress?: () => void;
+  /** For people's own content only (an album's emoji). UI uses `icon`. */
   emoji?: string;
+  icon?: IconName;
 }) {
   return (
     <PressableScale
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      style={[styles.chip, selected && styles.chipOn]}>
+      style={[styles.chip, icon && styles.chipIcon, selected && styles.chipOn]}>
+      {icon ? <ThreadIcon name={icon} size={17} color={colors.ink} draw={false} /> : null}
       <Text variant="bodyBold" color={colors.ink} style={{ fontSize: 14 }}>
         {emoji ? `${emoji}  ` : ''}
         {label}
@@ -355,7 +359,6 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderWidth: 1,
     borderColor: 'transparent',
-    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}),
   },
   inputMulti: { minHeight: 120, textAlignVertical: 'top', paddingTop: 14 },
   chip: {
@@ -364,6 +367,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.pill,
     backgroundColor: colors.surfaceSoft,
   },
+  chipIcon: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   chipOn: { backgroundColor: colors.highlight },
   pill: {
     alignSelf: 'flex-start',

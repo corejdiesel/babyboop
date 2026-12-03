@@ -55,7 +55,7 @@ export function IssueMockup({ scale = 1 }: { scale?: number }) {
                 {i === 1 ? (
                   <View style={styles.lock}>
                     <Text variant="bodyBold" style={{ fontSize: 9 * scale }}>
-                      🔒 Tap to view
+                      Tap to view
                     </Text>
                   </View>
                 ) : null}
@@ -82,13 +82,12 @@ export function IssueMockup({ scale = 1 }: { scale?: number }) {
         entering={ZoomIn.delay(900).springify().damping(9)}
         style={[styles.bubble, shadow, { right: 0, bottom: 40 * scale }]}>
         <Text variant="bodyBold" style={{ fontSize: 13 * scale }}>
-          👵 “She’s got your nose!”
+          “She’s got your nose!”
         </Text>
       </Animated.View>
 
       <Sticker shape="heart" color={colors.accent} size={54 * scale} style={{ top: 10 * scale, right: 14 * scale }} rotate={12} />
       <Sticker shape="star" color={palette.yellowDeep} size={46 * scale} style={{ bottom: 10 * scale, left: 6 * scale }} delay={600} rotate={-10} />
-      <Sticker shape="sparkle" color={palette.blueDeep} size={34 * scale} style={{ top: 70 * scale, left: 0 }} delay={1200} />
     </View>
   );
 }

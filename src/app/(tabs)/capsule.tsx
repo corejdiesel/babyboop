@@ -10,6 +10,7 @@ import { monthName, prettyDate } from '@/lib/dates';
 import { PRICING } from '@/lib/pricing';
 import { useStore } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
+import { ThreadIcon } from '@/components/Thread';
 
 /**
  * Time capsule: every issue kept forever, sealed letters for their 18th, and
@@ -26,7 +27,7 @@ export default function Capsule() {
   const handle = `${(child?.name ?? 'ava').toLowerCase()}@babyboop.me`;
 
   return (
-    <AppScreen kicker="Time capsule" title={`For ${name},`} italic="one day.">
+    <AppScreen title={`For ${name},`} italic="one day.">
       {child ? (
         <Rise index={1} style={{ gap: space.md }}>
           <Text variant="title">{name}’s lifetime</Text>
@@ -79,16 +80,14 @@ export default function Capsule() {
         </View>
         {letters.map((l) => (
           <Animated.View key={l.id} entering={FadeInDown.duration(280)} style={styles.envelope}>
-            <Text style={{ fontSize: 24 }}>💌</Text>
+            <ThreadIcon name="month" size={26} draw={false} />
             <View style={{ flex: 1 }}>
               <Text variant="bodyBold">From {l.from}</Text>
               <Text variant="small" color={colors.inkMuted}>
                 Sealed {prettyDate(new Date(l.createdAt))} · opens {new Date(l.openAt).getFullYear()}
               </Text>
             </View>
-            <Text variant="small" color={colors.inkFaint}>
-              🔒
-            </Text>
+            <ThreadIcon name="lock" size={18} color={colors.inkFaint} draw={false} />
           </Animated.View>
         ))}
       </Rise>
@@ -119,7 +118,7 @@ export default function Capsule() {
           );
         })}
         <PressableScale onPress={() => router.push('/book')} style={styles.book}>
-          <Text style={{ fontSize: 22 }}>📖</Text>
+          <ThreadIcon name="albums" size={24} draw={false} />
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold">Turn the year into a book</Text>
             <Text variant="small" color={colors.inkMuted}>
@@ -138,7 +137,7 @@ const styles = StyleSheet.create({
   handle: { fontFamily: fonts.display, fontSize: 24, color: colors.ink, letterSpacing: -0.4 },
   reserve: { alignSelf: 'flex-start', backgroundColor: colors.ink, borderRadius: radii.pill, paddingHorizontal: 18, height: 42, justifyContent: 'center', marginTop: 4 },
   letterBox: {  borderRadius: radii.lg, padding: space.lg, gap: space.md },
-  input: { minHeight: 70, fontFamily: fonts.displayLight, fontSize: 17, lineHeight: 24, color: colors.ink, textAlignVertical: 'top', outlineStyle: 'none' } as object,
+  input: { minHeight: 70, fontFamily: fonts.displayLight, fontSize: 17, lineHeight: 24, color: colors.ink, textAlignVertical: 'top' } as object,
   seal: { backgroundColor: colors.ink, borderRadius: radii.pill, paddingHorizontal: 16, height: 36, justifyContent: 'center' },
   envelope: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderRadius: radii.lg, backgroundColor: colors.surfaceSoft },
   issueRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: colors.hairline },

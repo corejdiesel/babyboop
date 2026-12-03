@@ -158,7 +158,7 @@ export function AudioChip({ clip, compact = false }: { clip: AudioClip; compact?
       </View>
       {!compact && (clip.label || clip.transcript) ? (
         <Text variant="small" color={colors.inkMuted} style={{ marginTop: 6 }}>
-          {clip.kind === 'sound' ? `🎵 ${clip.label ?? 'Sound'}` : `“${clip.transcript}”`}
+          {clip.kind === 'sound' ? `${clip.label ?? 'Sound'}` : `“${clip.transcript}”`}
         </Text>
       ) : null}
     </View>

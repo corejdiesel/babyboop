@@ -69,7 +69,6 @@ export function ReaderForm({ onAdded, compact }: { onAdded?: () => void; compact
             <Chip
               key={r.label}
               label={r.label}
-              emoji={r.emoji}
               selected={relationship === r.label}
               onPress={() => setRelationship(r.label)}
             />
@@ -81,8 +80,8 @@ export function ReaderForm({ onAdded, compact }: { onAdded?: () => void; compact
           Invite them by
         </Text>
         <View style={{ flexDirection: 'row', gap: space.sm }}>
-          <Chip label="Text" emoji="💬" selected={via === 'phone'} onPress={() => setVia('phone')} />
-          <Chip label="Email" emoji="✉️" selected={via === 'email'} onPress={() => setVia('email')} />
+          <Chip label="Text" selected={via === 'phone'} onPress={() => setVia('phone')} />
+          <Chip label="Email" selected={via === 'email'} onPress={() => setVia('email')} />
         </View>
       </View>
       {via === 'phone' ? (

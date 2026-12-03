@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeOutLeft, LinearTransition, ZoomIn } from 'react-native-reanimated';
 
-import { relationshipEmoji } from './ReaderForm';
 import { PressableScale, Pill, Text } from './ui';
 import { prettyPhone, type Reader } from '@/lib/store';
 import { colors, motion, radii, space } from '@/theme/tokens';
@@ -31,7 +30,7 @@ export function ReaderRow({
       layout={LinearTransition.springify().damping(18)}
       style={styles.row}>
       <View style={styles.avatar}>
-        <Text style={{ fontSize: 22 }}>{relationshipEmoji(reader.relationship)}</Text>
+        <Text variant="bodyBold" style={{ fontSize: 17 }}>{initials(reader.name)}</Text>
       </View>
       <PressableScale
         style={{ flex: 1, gap: 2 }}
@@ -81,7 +80,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.blue,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -92,3 +91,9 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
 });
+
+/** "Great-Nana Joan" → "J", "Jess Taylor" → "JT". */
+function initials(name: string) {
+  const words = name.trim().split(/\s+/).filter((w) => !/^(great-)?(nana|grandma|grandad|grandpa|granny|auntie|aunt|uncle)$/i.test(w));
+  return (words.length ? words : [name]).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? '').join('');
+}

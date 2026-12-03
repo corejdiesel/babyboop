@@ -9,6 +9,7 @@ import { Ribbons } from '@/components/Ribbons';
 import { Button, Card, Field, haptic, Logo, PressableScale, Text } from '@/components/ui';
 import { useStore } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
+import { ThreadIcon } from '@/components/Thread';
 
 type Step = 'invite' | 'phone' | 'code' | 'done';
 type Via = 'sms' | 'email' | 'link';
@@ -63,7 +64,7 @@ export default function Join() {
               </Text>
               {via === 'sms' ? (
                 <View style={styles.note}>
-                  <Text variant="small">💬 This link is just for you and works once. Opening it confirms it’s you.</Text>
+                  <Text variant="small">This link is just for you and works once. Opening it confirms it’s you.</Text>
                 </View>
               ) : null}
               <Button label={`Join ${name}’s circle`} onPress={() => setStep(via === 'sms' ? 'done' : 'phone')} />
@@ -120,7 +121,7 @@ export default function Join() {
           {step === 'done' ? (
             <Card style={{ gap: space.lg, alignItems: 'center' }}>
               <Animated.View entering={ZoomIn.springify().damping(12)}>
-                <Text style={{ fontSize: 48 }}>{via === 'link' ? '⏳' : '💛'}</Text>
+                <ThreadIcon name={via === 'link' ? 'capsule' : 'circle'} size={48} color={colors.pinkDeep} />
               </Animated.View>
               <Text style={[styles.h, { textAlign: 'center' }]}>{via === 'link' ? `Nearly there` : `You’re in, Sue.`}</Text>
               <Text variant="body" color={colors.inkMuted} align="center">

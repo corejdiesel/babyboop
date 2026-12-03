@@ -33,8 +33,8 @@ export default function ChildStep() {
         ? 'A due date should be in the future.'
         : 'A birthday should be in the past.'
       : expecting
-        ? `${label}: ${ageLabel(date).toLowerCase()} 💛`
-        : `${label} is ${ageLabel(date)} 💛`;
+        ? `${label}: ${ageLabel(date).toLowerCase()}`
+        : `${label} is ${ageLabel(date)}`;
 
   const next = () => {
     if (!valid || !date) return;
@@ -63,7 +63,6 @@ export default function ChildStep() {
         <View style={{ flexDirection: 'row', gap: space.sm }}>
           <Chip
             label="They’re here"
-            emoji="👶"
             selected={!expecting}
             onPress={() => {
               setExpecting(false);
@@ -72,7 +71,6 @@ export default function ChildStep() {
           />
           <Chip
             label="Expecting"
-            emoji="🤰"
             selected={expecting}
             onPress={() => {
               setExpecting(true);

@@ -6,11 +6,12 @@ import { ReaderRow } from '@/components/ReaderRow';
 import { Button, Rise, Text } from '@/components/ui';
 import { useStore } from '@/lib/store';
 import { colors, radii, space } from '@/theme/tokens';
+import { ThreadIcon } from '@/components/Thread';
 
 const TIERS = [
-  { icon: '💬', title: 'Text invite', body: 'A personal link that works once, tied to their number. Opening it lets them straight in.' },
-  { icon: '✉️', title: 'Email invite', body: 'They confirm their mobile with a 6-digit code before they can see photos.' },
-  { icon: '🔗', title: 'Share link', body: 'For Instagram or a group chat. They verify by code, then you approve them.' },
+  { icon: 'mic' as const, title: 'Text invite', body: 'A personal link that works once, tied to their number. Opening it lets them straight in.' },
+  { icon: 'month' as const, title: 'Email invite', body: 'They confirm their mobile with a 6-digit code before they can see photos.' },
+  { icon: 'circle' as const, title: 'Share link', body: 'For Instagram or a group chat. They verify by code, then you approve them.' },
 ];
 
 export default function Circle() {
@@ -23,7 +24,7 @@ export default function Circle() {
   const others = readers.filter((r) => r.status !== 'pending_approval');
 
   return (
-    <AppScreen kicker="Your circle" title={`${childName}’s`} italic="people.">
+    <AppScreen title={`${childName}’s`} italic="people.">
       {pending.length ? (
         <Rise index={1} style={styles.box}>
           <Text variant="bodyBold">Waiting for you</Text>
@@ -60,7 +61,7 @@ export default function Circle() {
         <Text variant="title">Three ways in</Text>
         {TIERS.map((t) => (
           <View key={t.title} style={styles.tier}>
-            <Text style={{ fontSize: 20 }}>{t.icon}</Text>
+            <ThreadIcon name={t.icon} size={22} draw={false} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text variant="bodyBold">{t.title}</Text>
               <Text variant="small" color={colors.inkMuted}>

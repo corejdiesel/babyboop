@@ -9,6 +9,7 @@ import { readGiftCode } from '@/lib/giftcode';
 import { GIFTS } from '@/lib/pricing';
 import { useStore } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
+import { ThreadIcon } from '@/components/Thread';
 
 /** Redeem a gift code. Forgiving about case, spaces and dashes; the checksum catches typos. */
 export default function Redeem() {
@@ -33,10 +34,10 @@ export default function Redeem() {
         : `${gift?.name ?? 'A gift'}${record ? ` from ${record.from}` : ''} ✓`;
 
   return (
-    <AppScreen back tabs={false} kicker="Gift code" title={done ? 'Pro is on.' : 'Open your'} italic={done ? 'Enjoy every photo.' : 'gift.'} right={<View />}>
+    <AppScreen back tabs={false} title={done ? 'Pro is on.' : 'Open your'} italic={done ? 'Enjoy every photo.' : 'gift.'} right={<View />}>
       {done ? (
         <Animated.View entering={ZoomIn.springify()} style={styles.card}>
-          <Text style={{ fontSize: 44 }}>🎁</Text>
+          <ThreadIcon name="capsule" size={48} color={colors.pinkDeep} />
           <Text variant="body" align="center">
             {gift?.name ?? 'Your gift'} is applied. Pro runs until{' '}
             {proUntil ? new Date(proUntil).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'next year'}.

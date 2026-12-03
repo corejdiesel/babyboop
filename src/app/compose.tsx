@@ -11,6 +11,7 @@ import { issueKey, monthName } from '@/lib/dates';
 import { photoLimit } from '@/lib/pricing';
 import { type AudioClip, useStore, type VideoClip } from '@/lib/store';
 import { colors, motion, radii, shadow, space } from '@/theme/tokens';
+import { ThreadIcon } from '@/components/Thread';
 
 
 /**
@@ -88,7 +89,7 @@ export default function Compose() {
             </Text>
           </PressableScale>
         }
-        footer={<Button label={`Add to ${monthName(new Date())}’s issue`} kind="pink" onPress={save} disabled={!canSave} />}>
+        footer={<Button label={`Add to ${monthName(new Date())}’s issue`} onPress={save} disabled={!canSave} />}>
         {prompt ? (
           <View style={styles.promptCard}>
             <Text variant="caption" color={colors.inkMuted}>
@@ -127,12 +128,14 @@ export default function Compose() {
               </PressableScale>
             ) : null}
             {photos.length < MAX_PHOTOS ? (
-              <PressableScale onPress={pick} style={[styles.thumbWrap, styles.addTile]} accessibilityRole="button">
-                <Text style={{ fontSize: 28 }}>📷</Text>
+<View style={photos.length ? undefined : { width: '100%' }}>
+              <PressableScale onPress={pick} style={[photos.length ? styles.thumbWrap : styles.heroTile, styles.addTile]} accessibilityRole="button">
+                <ThreadIcon name="camera" size={30} draw={false} />
                 <Text variant="small" color={colors.inkMuted}>
                   {photos.length ? 'More' : 'Add photos'}
                 </Text>
               </PressableScale>
+              </View>
             ) : null}
           </Animated.View>
         </View>
@@ -163,9 +166,9 @@ export default function Compose() {
             />
           ) : (
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-              <Chip label="Voice note" emoji="🎙" onPress={() => setRecording('voice')} />
-              <Chip label="Sound" emoji="🎵" onPress={() => setRecording('sound')} />
-              <Chip label={plan === 'pro' ? 'Video' : 'Video · Pro'} emoji="🎬" onPress={pickVideo} />
+              <Chip label="Voice note" icon="mic" onPress={() => setRecording('voice')} />
+              <Chip label="Sound" icon="sound" onPress={() => setRecording('sound')} />
+              <Chip label={plan === 'pro' ? 'Video' : 'Video · Pro'} icon="video" onPress={pickVideo} />
             </View>
           )}
         </View>
@@ -179,7 +182,6 @@ export default function Compose() {
               <Chip
                 key={c.id}
                 label={c.name}
-                emoji={c.emoji}
                 selected={collectionId === c.id}
                 onPress={() => setCollectionId((x) => (x === c.id ? undefined : c.id))}
               />
@@ -209,7 +211,7 @@ export default function Compose() {
       {saved ? (
         <Animated.View entering={FadeIn.duration(150)} style={styles.celebrate} pointerEvents="none">
           <Animated.View entering={ZoomIn.springify().damping(8).stiffness(260)} style={[styles.boopBubble, shadow]}>
-            <Text style={{ fontSize: 44 }}>💗</Text>
+            <ThreadIcon name="circle" size={48} color={colors.pinkDeep} />
             <Text variant="title">Boop!</Text>
             <Text variant="small" color={colors.inkMuted}>
               Added to {monthName(new Date())}
@@ -231,11 +233,10 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   thumbWrap: { width: 96, height: 96, borderRadius: radii.md, overflow: 'hidden' },
   thumb: { width: '100%', height: '100%' },
+  // Empty state: the photo picker is the first thing on the sheet, full width, in the soft pink glow.
+  heroTile: { width: '100%', height: 168, borderRadius: radii.lg, overflow: 'hidden' },
   addTile: {
-    backgroundColor: colors.surfaceSoft,
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderColor: colors.pinkDeep,
+    backgroundColor: colors.pinkSoft,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 2,

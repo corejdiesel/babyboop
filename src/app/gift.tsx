@@ -50,7 +50,7 @@ export default function Gift() {
   };
 
   return (
-    <AppScreen back tabs={false} kicker="Give a gift" title={step === 'done' ? 'Thank you,' : 'The gift they’ll'} italic={step === 'done' ? `${from.trim() || 'lovely'}.` : 'open every month.'} right={<View />}>
+    <AppScreen back tabs={false} title={step === 'done' ? 'Thank you,' : 'The gift they’ll'} italic={step === 'done' ? `${from.trim() || 'lovely'}.` : 'open every month.'} right={<View />}>
       {step === 'pick' ? (
         <Rise index={1} style={{ gap: space.md }}>
           {GIFTS.map((g) => (
@@ -115,7 +115,7 @@ export default function Gift() {
               <PotBar total={potTotal} />
               {potTotal >= CHIP_IN.goalPence ? (
                 <Text variant="bodyBold" color={colors.success}>
-                  The pot is full. Pro is on for a year 🎉
+                  The pot is full. Pro is on for a year.
                 </Text>
               ) : (
                 <Text variant="small" color={colors.inkMuted}>
