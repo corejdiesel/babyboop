@@ -8,45 +8,72 @@
     "scheme": "babyboop",
     "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "app.babyboop",
+      "buildNumber": "1",
       "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Baby Boop uses your photos so you can add them to your monthly update. They're only shared with the family you choose."
+        "NSPhotoLibraryUsageDescription": "Baby Boop uses your photos so you can add them to your monthly update. They're encrypted and only shared with the family you choose.",
+        "NSPhotoLibraryAddUsageDescription": "Baby Boop saves photos from your family's updates to your library when you ask it to.",
+        "NSCameraUsageDescription": "Baby Boop uses the camera so you can take a photo or video for your monthly update.",
+        "NSMicrophoneUsageDescription": "Baby Boop uses the microphone to record voice notes and your little one's sounds for your monthly update.",
+        "NSSpeechRecognitionUsageDescription": "Baby Boop turns your voice notes into words on your phone, so you don't have to type.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "associatedDomains": [
+        "applinks:babyboop.app"
+      ],
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          }
+        ]
       }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#FFE4EE",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "app.babyboop"
+      "package": "app.babyboop",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ]
     },
     "web": {
       "output": "single",
       "favicon": "./assets/images/favicon.png",
       "name": "Baby Boop",
       "shortName": "Baby Boop",
-      "themeColor": "#FFD6E5",
-      "backgroundColor": "#FFF9F7"
+      "themeColor": "#FFFFFF",
+      "backgroundColor": "#FFFFFF"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFE4EE",
+          "backgroundColor": "#FFFFFF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 120
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Baby Boop uses your photos so you can add them to your monthly update. They're only shared with the family you choose."
+          "photosPermission": "Baby Boop uses your photos so you can add them to your monthly update. They're encrypted and only shared with the family you choose.",
+          "cameraPermission": "Baby Boop uses the camera so you can take a photo or video for your monthly update.",
+          "microphonePermission": "Baby Boop uses the microphone to record voice notes and your little one's sounds for your monthly update."
         }
       ],
       "expo-font"
@@ -54,6 +81,19 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "description": "A private monthly newsletter about your little ones, for the people who love them most.",
+    "owner": "TODO-expo-account",
+    "extra": {
+      "eas": {
+        "projectId": "TODO(real): run `npx eas-cli@latest init` to fill this in"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/TODO-project-id"
     }
   }
 }

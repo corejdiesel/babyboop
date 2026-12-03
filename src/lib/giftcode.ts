@@ -15,6 +15,7 @@ function checksum(body: string) {
   return ALPHABET[sum];
 }
 
+// TODO(real): GIFTS — codes must be minted and redeemed server-side (POST /api/gifts, /api/gifts/redeem); the checksum here only catches typos.
 export function makeGiftCode(kind: GiftKind, random: () => number = Math.random) {
   let body = ALPHABET[KINDS.indexOf(kind)];
   while (body.length < 7) body += ALPHABET[Math.floor(random() * ALPHABET.length)];

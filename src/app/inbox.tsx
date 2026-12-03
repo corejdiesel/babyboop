@@ -24,9 +24,9 @@ export default function Inbox() {
   const child = children.find((c) => c.id === childId);
   const existing = inboxes.find((i) => i.childId === childId);
   const first = (child?.name ?? 'ava').toLowerCase();
-  const [handle, setHandle] = useState(existing?.handle ?? first);
   const [forward, setForward] = useState(true);
   const [step, setStep] = useState<'pick' | 'pay' | 'done'>(existing ? 'done' : 'pick');
+  const [handle, setHandle] = useState(existing?.handle ?? (TAKEN.includes(first) ? `${first}.rose` : first));
   const h = clean(handle);
   const taken = TAKEN.includes(h);
   const ideas = [`${first}.rose`, `${first}${child ? new Date(child.dob).getFullYear() : ''}`, `little.${first}`].filter((x) => !TAKEN.includes(x));

@@ -9,6 +9,7 @@
  * "Photos are encrypted on Baby Boop" over them. One tap opens the reader.
  */
 
+// TODO(real): EMAIL — send through the email provider (Resend/Postmark) from the scheduled send job; see runbook §Email.
 export type Email = { subject: string; preheader: string; html: string; text: string };
 
 const C = { ink: '#2C2135', muted: '#7B6F86', faint: '#B3A8BC', rose: '#EE6A9C', tint: '#FDF3F7', soft: '#F8F6F8', blue: '#B9DDFB', pink: '#FBD3E2', line: '#EEEAEF' };

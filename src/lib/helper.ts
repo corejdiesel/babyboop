@@ -20,7 +20,7 @@ export function helperRuntime(): HelperRuntime {
     const nav = (globalThis as { navigator?: { gpu?: unknown } }).navigator;
     return nav && 'gpu' in nav && nav.gpu ? 'device' : 'server';
   }
-  // TODO: native module: iOS SystemLanguageModel.default.isAvailable, Android AICore availability.
+  // TODO(real): native module: iOS SystemLanguageModel.default.isAvailable, Android AICore availability.
   return 'server';
 }
 

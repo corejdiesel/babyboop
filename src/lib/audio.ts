@@ -6,6 +6,7 @@
  */
 export type Recording = { stop: () => Promise<{ uri?: string; seconds: number; transcript?: string }>; cancel: () => void; live: boolean };
 
+// TODO(real): AUDIO — expo-audio recorder/player on native.
 export async function startRecording(_opts: { transcribe: boolean }): Promise<Recording> {
   const start = Date.now();
   return {

@@ -5,6 +5,7 @@ import { ReaderForm } from '@/components/ReaderForm';
 import { haptic, Text } from '@/components/ui';
 import { colors } from '@/theme/tokens';
 
+// TODO(real): INVITES — POST /api/circles/:id/readers sends the SMS link or email invite (see docs/BACKEND.md).
 export default function AddReader() {
   return (
     <ModalShell title="Add to your circle">

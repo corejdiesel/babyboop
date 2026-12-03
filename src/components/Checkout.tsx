@@ -11,6 +11,7 @@ import { colors, radii, space } from '@/theme/tokens';
  * Stripe's public test card, and never takes money. Swap for Stripe Checkout
  * (test mode first) once Joe has an account.
  */
+// TODO(real): STRIPE — replace with Stripe Payment Element / Checkout Session (web) and StoreKit IAP for digital goods in the iOS app. See docs/MORNING_RUNBOOK.md §Payments.
 export function Checkout({ amount, label, onPaid }: { amount: string; label: string; onPaid: () => void }) {
   const [name, setName] = useState('');
   const [card, setCard] = useState('4242 4242 4242 4242');

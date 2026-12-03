@@ -11,6 +11,7 @@ import { colors, space } from '@/theme/tokens';
  * Preview of this month's issue: as it lands in an inbox (blurred photos,
  * locked sounds) and as a verified reader sees it.
  */
+// TODO(real): SEND — the scheduled send job renders monthlyIssue() per reader on send day.
 export default function Preview() {
   const [mode, setMode] = useState<'email' | 'parent'>('email');
   return (

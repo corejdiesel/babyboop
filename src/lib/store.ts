@@ -185,6 +185,7 @@ const initial = {
   inboxes: [] as ChildInbox[],
 };
 
+// TODO(real): BACKEND — this store persists to the device only. Sync circles, moments, readers and opens with the API in docs/BACKEND.md.
 export const useStore = create<State>()(
   persist(
     (set) => ({

@@ -17,6 +17,7 @@ import { colors, motion, radii, shadow, space } from '@/theme/tokens';
  * Add a moment: photos and/or a line of text, optionally answering a prompt.
  * Built for one-handed, 3am use: big targets, nothing required but one thing.
  */
+// TODO(real): UPLOAD — resize on device, encryptMedia(), PUT to a presigned R2 URL, then POST the moment. Video: see docs/BACKEND.md §Video.
 export default function Compose() {
   const params = useLocalSearchParams<{ prompt?: string; child?: string; demo?: string }>();
   const collections = useStore((s) => s.collections);

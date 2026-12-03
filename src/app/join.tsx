@@ -19,6 +19,7 @@ type Via = 'sms' | 'email' | 'link';
  *  - email: confirm a mobile with a 6-digit code.
  *  - link: public share link. Code, then the parent approves.
  */
+// TODO(real): SMS — send and check codes via the SMS provider (Twilio Verify or similar) through POST /api/verify/start and /api/verify/check. See runbook §SMS.
 export default function Join() {
   const params = useLocalSearchParams<{ step?: Step; via?: Via }>();
   const insets = useSafeAreaInsets();

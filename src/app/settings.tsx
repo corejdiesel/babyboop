@@ -66,6 +66,7 @@ export default function Settings() {
           Your keys
         </Text>
         <Group>
+          {/* TODO(real): CRYPTO — show the real code from makeRecoveryCode() once, at setup, and store only the wrapped key. */}
           <Row
             icon="🗝"
             title="Recovery code"
