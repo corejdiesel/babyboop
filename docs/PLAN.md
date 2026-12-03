@@ -302,6 +302,10 @@ Everything in this table is a suggestion to confirm. Several of these are alread
 **Photo storage tiers.** The phone makes these before upload, and every copy is end‑to‑end encrypted:
 - **Display copy:** about 1,200px on the long edge, ~200KB, in standard R2. Used in the app, the web app and the Library.
 - **Print master:** about 3,500px on the long edge, ~1–2MB, in R2 Infrequent Access (about $0.01/GB‑month, with a small retrieval fee and a 30‑day minimum). Enough for a sharp A4 print at 300dpi, and only read when someone orders prints or a book.
+- **Print masters are kept for 13 months, then deleted (Joe, 3 December 2026)**, leaving the display copy. An R2 lifecycle rule does this automatically. Prints or books ordered after that use the 1,200px copy, which is fine for small prints and book thumbnails but soft at A4. To soften this:
+  - a **"Order {child}'s first‑year book"** reminder at month 11–12, before the masters expire;
+  - a visible "print quality: best / standard" label on older photos when ordering;
+  - optionally, **keep print masters for Pro** for as long as they subscribe (a natural Pro perk, about 1–2MB per photo).
 - **Blurred preview:** ~20×20px for emails and locked Lite tiles.
 - **Originals are not kept** (12–48MP phone files are overkill). "Keep your originals" could be a later Pro perk if parents ask for it.
 
