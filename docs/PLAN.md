@@ -131,8 +131,15 @@ Numbers are placeholders to test, not decisions. Letterloop charges about £44/y
 This is the brand. It needs to be true, not just marketing.
 
 **Invites, verification and delivery (decided by Joe, 3 December 2026)**
-- **Invite by email or phone.** The parent can invite a reader by either.
-- **Phone confirmation admits them.** A reader joins the circle only once they confirm their phone number by SMS. Device access is then automatic (see the encryption section below).
+- **Invite by email or phone, with three trust tiers** (Joe, 3 December 2026). How someone is invited decides how much checking they need:
+
+  | Tier | How they're invited | What admits them | Notes |
+  |---|---|---|---|
+  | **1. Personal text invite** | Parent enters their number; we text a unique link | Opening the link counts as phone‑verified, with no separate code | Link is single‑use, tied to that number, and expires after a few days. The text says _"This link works once. Please don't forward it."_ As a light extra check on first open, ask them to confirm the last 3–4 digits of their number. This is a deterrent rather than proof, since a forwarded link usually goes to someone who knows the number. Saves the verification text on the most common path. |
+  | **2. Personal email invite** | Parent enters their email | SMS code to their phone, as before | Email alone never admits anyone. |
+  | **3. Shareable link** (e.g. posted on Instagram or sent in a group chat) | Person taps the link and requests to join | SMS code, **then the parent approves** them | The only tier with manual approval, because we can't know who they are. The parent sees their name and number before saying yes. |
+
+- **Once admitted, device access is automatic** (see the encryption section below). The parent is notified and can revoke anyone.
 - **Email is the default delivery channel after that.** Email addresses are only added from inside an SMS‑verified session (double verification).
 - **No email yet? SMS instead.** A reader without an email gets a short SMS saying the new update has arrived, with a link to view it. We keep gently prompting them to add an email, because email is much cheaper than SMS.
 - **Engagement fallback.** For each reader we compare engagement on email (opens, taps through to photos, reactions) with what it was on SMS. If it drops after they move to email, we switch them back to SMS or try other levers: an SMS nudge alongside the email, a reminder from the parent, or a different send time. **Traffic matters more than SMS cost.**
@@ -284,7 +291,7 @@ Photos are encrypted on the parent's phone; keys only on SMS‑verified devices 
 The share‑sheet extension (a core "low effort" feature) needs a native app on iOS; Android PWAs can receive shares but iOS PWAs cannot. Recommended: native (Expo) for parents, PWA for readers.
 
 **D4. Verification method for readers. Decided (3 Dec 2026).**
-Invite by email or phone; SMS phone confirmation admits a reader and gives their device access automatically; email is the default delivery channel, with SMS for readers without email and as a fallback when email engagement drops. Full rules in section 6.
+Invite by email or phone; three trust tiers (personal text link = verified on opening; personal email invite = SMS code; shareable link = SMS code + parent approval), and admission gives device access automatically; email is the default delivery channel, with SMS for readers without email and as a fallback when email engagement drops. Full rules in section 6.
 
 **D5. Child email address: real mailbox or time capsule?**
 A full email account for a baby raises questions: running real mailboxes (spam, abuse, deliverability), UK rules on children's accounts, and what happens to the address if the company closes. Recommended: start as a **time‑capsule inbox** on our domain (receives issues and forwarded memories, can't send) with a guaranteed export and a handover process; consider a real mailbox later.
