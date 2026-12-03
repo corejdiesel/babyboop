@@ -32,14 +32,14 @@ Readers are a mix of tech‑savvy and not (grandparents). Email has to "just wor
 2. **Collect all month, send once.** The newsletter is the product; the app is the drafting desk.
 3. **Private by design, and say so plainly.** No images of children used for AI training, ever. No ads. Staff can't browse photos. (See section 6 on what we can honestly claim at each stage.)
 4. **Warmth, not a feed.** Reactions and comments flow back to the parent so they feel the love, without turning into another social network to keep up with.
-5. **Grandparent‑proof.** Every reader flow must work for someone who only uses email and SMS.
+5. **Grandparent‑proof.** Every reader flow must work for someone who only uses email (plus a one‑off text to join).
 
 ---
 
 ## 4. How it works (the core loop)
 
 1. **Set up (5 minutes):** parent creates the family, adds child(ren) with date of birth, picks a send day (default: 1st of the month), invites readers by phone number.
-2. **Readers verify once:** the parent invites each reader by email or phone. Confirming their phone number by SMS is what admits them to the circle. They're then nudged to add an email address (confirmed from that SMS‑verified session, so it's double verified).
+2. **Readers verify once:** the parent invites each reader by email or phone. Confirming their phone number by SMS is what admits them to the circle. They then add the email address their monthly updates will go to (confirmed from that SMS‑verified session, so it's double verified).
 3. **Capture during the month:** parent shares photos in from the share sheet, jots a line, or answers a prompt (_"What's made Ava laugh this month?"_). Everything lands in this month's draft.
 4. **Nudges, not nagging:** a gentle reminder a few days before send day: _"Ava's April issue goes out Friday. 6 moments so far. Want to add a note?"_
 5. **Auto‑assembled issue:** the app lays out the month's moments, prompt answers and a "this month" header (age, milestones) into a draft. Parent reviews, tweaks, approves. Or sets it to auto‑send if they don't get round to it.
@@ -63,12 +63,12 @@ Goal of the MVP: prove that parents will send at least 3 issues in a row, and th
 - Monthly draft view: everything collected this month, reorderable, with a live preview of the email.
 - **Age‑appropriate prompts**: a curated library keyed to the child's age in months (0–48 to start), 2–3 per child per month, plus a "family update" prompt. Hand‑written by us. Answered by typing or by voice. See 5.5 for the experience and sample questions.
 - Scheduling: send day per family; reminder notifications; optional auto‑send.
-- Reader management: invite by email or phone, see who's verified and how each person gets their updates (email or SMS), remove someone.
+- Reader management: invite by email or phone, see who's verified and who hasn't added an email yet, remove someone.
 - Engagement summary per issue (opens, photo views, reactions, comments).
 
 **Reader experience (email + web app)**
 - Invite by email or SMS → verify phone number by SMS (this admits them to the circle) → add an email address, confirmed from that session.
-- **Delivery channel per reader** (see section 6): email by default; an SMS "your update has arrived" link for readers with no email; automatic fallback to SMS if email engagement drops.
+- **Delivery is by email only** (see section 6). Texts are used only for one‑off joining and verification codes.
 - Monthly email: full text, photos shown as ~20×20px blurred tiles with the overlay _"Photos are encrypted on Baby Boop. Tap to view."_ The line doubles as a trust signal.
 - Web app (PWA, installable to home screen): view issues, full‑res photos, react (a small set of emoji), comment.
 - Device remembered after verification; new device requires SMS again.
@@ -175,11 +175,16 @@ This is the brand. It needs to be true, not just marketing.
   | **3. Shareable link** (e.g. posted on Instagram or sent in a group chat) | Person taps the link and requests to join | SMS code, **then the parent approves** them | The only tier with manual approval, because we can't know who they are. The parent sees their name and number before saying yes. |
 
 - **Once admitted, device access is automatic** (see the encryption section below). The parent is notified and can revoke anyone.
-- **Email is the default delivery channel after that.** Email addresses are only added from inside an SMS‑verified session (double verification).
-- **No email yet? SMS instead.** A reader without an email gets a short SMS saying the new update has arrived, with a link to view it. We keep gently prompting them to add an email, because email is much cheaper than SMS.
-- **Engagement fallback.** For each reader we compare engagement on email (opens, taps through to photos, reactions) with what it was on SMS. If it drops after they move to email, we switch them back to SMS or try other levers: an SMS nudge alongside the email, a reminder from the parent, or a different send time. **Traffic matters more than SMS cost.**
-- **Keep every reader text to one SMS segment:** 160 characters or fewer, plain GSM characters, no emoji (an emoji switches encoding and roughly doubles the cost). Twilio's UK rate is about 4p per segment.
-- Each device is remembered after verification; a new device needs a fresh SMS code.
+- **Updates go by email only (Joe, 3 December 2026).** No "your update has arrived" texts and no SMS fallback; texts are used only for one‑off joining and verification codes, which keeps SMS cost close to zero. Email addresses are only added from inside a phone‑verified session (double verification).
+- **Readers without an email** are asked for one when they join, and the parent sees who's missing so they can help (e.g. set Grandad up with an address). If they've installed the web app to their home screen, they also get a push notification when the issue lands.
+- **Re‑engagement without SMS.** For each reader we track opens, taps through to photos and reactions. If someone goes quiet, we try, in order:
+  - **Subject lines that pull:** the child's name and a hook from the issue, e.g. _"Ava's first steps (and a very messy birthday)"_, A/B tested.
+  - **Push notifications** for readers who installed the web app and for parents in the native app.
+  - **A gentle resend** a few days later to non‑openers with a different subject line.
+  - **A nudge from the parent:** a one‑tap "Grandma hasn't seen April's issue yet. Send her a reminder?" that the parent can forward over WhatsApp themselves (free to us, and more personal).
+  - **Deliverability checks:** if a reader never opens, flag a possible spam‑folder problem to the parent and show "how to add us to your contacts".
+  - **Reactions in the email:** one‑tap emoji links so even non‑clickers show up as engaged.
+- Each device is remembered after verification; a new device needs a fresh one‑off code.
 - The parent can see and revoke every reader and device, and see how each reader gets their updates.
 
 **Encryption: agreed approach (decided by Joe, 3 December 2026)**
@@ -209,7 +214,7 @@ Photos are end‑to‑end encrypted from launch. This is the headline promise: _
 
 **Device access (decided by Joe, 3 December 2026):** automatic. Passing SMS verification is what admits a reader to the circle, so their device gets its key straight away, with no manual approval. The parent is notified and can revoke any reader or device in one tap.
 
-**UK compliance to plan for:** UK GDPR (children's photos are personal data; we'll need a DPIA), the ICO Children's Code if the child‑inbox feature means children use the service directly, and PECR for marketing emails/SMS. Data hosted in the UK/EU.
+**UK compliance to plan for:** UK GDPR (children's photos are personal data; we'll need a DPIA), the ICO Children's Code if the child‑inbox feature means children use the service directly, and PECR for marketing emails. Data hosted in the UK/EU.
 
 ---
 
@@ -281,7 +286,7 @@ FamilyAlbum and Tinybeans are the closest and both are well funded, so the diffe
 | Reader app | **Web app / PWA** (Next.js) | Grandparents shouldn't have to install anything; works from the email link; can be added to the home screen |
 | Backend | **Supabase** (Postgres, auth with phone OTP, storage, edge functions) _or_ Postgres (Neon) + Cloudflare Workers | Fast to build, row‑level security for "who can see which family", UK/EU regions |
 | Photo storage | Supabase Storage or **Cloudflare R2** | R2 has no egress fees, which matters when every issue fans out photos to many readers |
-| SMS | Twilio Verify + Messaging (or similar) | Verification, plus "your update has arrived" texts for readers without email or on SMS fallback; budget for this, since traffic beats SMS cost |
+| SMS | Twilio Verify (or similar) | One‑off joining links and verification codes only; no update texts, so cost stays small |
 | Email | Postmark or Resend | Strong deliverability for transactional email; the newsletter must land in the inbox, not Promotions/spam |
 | Payments | RevenueCat (in‑app) + Stripe (web, for grandparent gifting and books) | Apple/Google require in‑app purchase for digital subscriptions in the app; gifting from the web avoids their cut |
 | Encryption | libsodium on device (parent app and reader PWA) | End‑to‑end encryption of photos (agreed, section 6); keys stored in the iOS Keychain / Android Keystore, and non‑extractable WebCrypto keys in the browser |
@@ -333,7 +338,7 @@ Photos are encrypted on the parent's phone; keys only on SMS‑verified devices 
 The share‑sheet extension (a core "low effort" feature) needs a native app on iOS; Android PWAs can receive shares but iOS PWAs cannot. Recommended: native (Expo) for parents, PWA for readers.
 
 **D4. Verification method for readers. Decided (3 Dec 2026).**
-Invite by email or phone; three trust tiers (personal text link = verified on opening; personal email invite = SMS code; shareable link = SMS code + parent approval), and admission gives device access automatically; email is the default delivery channel, with SMS for readers without email and as a fallback when email engagement drops. Full rules in section 6.
+Invite by email or phone; three trust tiers (personal text link = verified on opening; personal email invite = SMS code; shareable link = SMS code + parent approval), and admission gives device access automatically; updates go by email only (no SMS alerts or fallback), with push notifications and email nudges for re‑engagement. Full rules in section 6.
 
 **D5. Child email address: real mailbox or time capsule?**
 A full email account for a baby raises questions: running real mailboxes (spam, abuse, deliverability), UK rules on children's accounts, and what happens to the address if the company closes. Recommended: start as a **time‑capsule inbox** on our domain (receives issues and forwarded memories, can't send) with a guaranteed export and a handover process; consider a real mailbox later.
@@ -356,7 +361,7 @@ Photos and recordings never touch AI outside the parent's phone. Voice notes are
 
 - **Activation:** % of new families who invite ≥2 readers and send their first issue.
 - **Retention:** % sending 3 consecutive issues; % still sending at month 6 and 12.
-- **Reader engagement:** open rate, photo tap‑through rate, reactions/comments per issue, compared by channel (email vs SMS) per reader to drive the SMS fallback.
+- **Reader engagement:** open rate, photo tap‑through rate, reactions/comments per issue, tracked per reader to trigger the re‑engagement steps in section 6.
 - **Virality:** sign‑ups that came from a reader footer / referral.
 - **Money:** CAC by channel, trial→paid conversion, ARPU per family (including books and gifts), payback period.
 
