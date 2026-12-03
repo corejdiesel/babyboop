@@ -7,6 +7,7 @@ export const PRICING = {
   pro: { monthly: '£3.99', yearly: '£29.99' },
   childInbox: { monthly: '£1.99' },
   postEdition: { monthly: '£4.99' },
+  yearBook: { hardback: '£45', proPrice: '£36' },
   /** Every new family gets Pro free for this long, then drops to Lite unless someone pays. */
   trialMonths: 6,
 } as const;

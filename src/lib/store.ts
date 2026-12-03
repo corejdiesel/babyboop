@@ -89,6 +89,8 @@ export type GiftRecord = { id: string; giftId: string; code: string; from: strin
 
 export type PotContribution = { id: string; by: string; pence: number; note?: string; at: string };
 
+export type ChildInbox = { childId: string; handle: string; forwardTo?: string; handoverAt: string; handedOver?: boolean };
+
 export type PostSignup = { id: string; name: string; address: string; postcode: string; payer: string; at: string };
 
 export type Collection = { id: string; name: string; emoji: string; tint: string; locked?: boolean };
@@ -127,6 +129,7 @@ type State = {
   gifts: GiftRecord[];
   pot: PotContribution[];
   postSignups: PostSignup[];
+  inboxes: ChildInbox[];
 
   setParentName: (n: string) => void;
   upsertChild: (c: Child) => void;
@@ -149,6 +152,7 @@ type State = {
   redeemGift: (code: string) => void;
   chipIn: (c: Omit<PotContribution, 'id' | 'at'>) => void;
   addPostSignup: (p: Omit<PostSignup, 'id' | 'at'>) => void;
+  setInbox: (i: ChildInbox) => void;
   react: (momentId: string, emoji: string, by: string) => void;
   comment: (momentId: string, by: string, text: string) => void;
   addCollection: (c: Omit<Collection, 'id'>) => void;
@@ -178,6 +182,7 @@ const initial = {
   gifts: [] as GiftRecord[],
   pot: [] as PotContribution[],
   postSignups: [] as PostSignup[],
+  inboxes: [] as ChildInbox[],
 };
 
 export const useStore = create<State>()(
@@ -237,6 +242,7 @@ export const useStore = create<State>()(
       recordGift: (g) => set((s) => ({ gifts: [{ ...g, id: uid(), createdAt: new Date().toISOString() }, ...s.gifts] })),
       redeemGift: (code) => set((s) => ({ gifts: s.gifts.map((g) => (g.code === code ? { ...g, redeemed: true } : g)) })),
       chipIn: (c) => set((s) => ({ pot: [...s.pot, { ...c, id: uid(), at: new Date().toISOString() }] })),
+      setInbox: (i) => set((s) => ({ inboxes: [...s.inboxes.filter((x) => x.childId !== i.childId), i] })),
       addPostSignup: (p) => set((s) => ({ postSignups: [...s.postSignups, { ...p, id: uid(), at: new Date().toISOString() }] })),
       react: (momentId, emoji, by) =>
         set((s) => ({

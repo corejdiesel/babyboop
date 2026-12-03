@@ -14,6 +14,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { haptic, PressableScale, Text } from './ui';
+import { playUri, type Recording, startRecording } from '@/lib/audio';
 import type { AudioClip, VideoClip } from '@/lib/store';
 import { colors, radii, space } from '@/theme/tokens';
 
@@ -101,18 +102,27 @@ export function AudioChip({ clip, compact = false }: { clip: AudioClip; compact?
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const player = useRef<{ stop: () => void } | null>(null);
   const heights = bars(clip.id, compact ? 22 : 30);
 
-  useEffect(() => () => (timer.current ? clearInterval(timer.current) : undefined), []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearInterval(timer.current);
+      player.current?.stop();
+    },
+    [],
+  );
 
   const toggle = () => {
     haptic.tap();
     if (playing) {
       if (timer.current) clearInterval(timer.current);
+      player.current?.stop();
       setPlaying(false);
       return;
     }
     setPlaying(true);
+    if (clip.uri && pos === 0) player.current = playUri(clip.uri, () => undefined);
     const start = Date.now() - pos * 1000;
     timer.current = setInterval(() => {
       const t = (Date.now() - start) / 1000;
@@ -172,25 +182,34 @@ export function Recorder({
   const [secs, setSecs] = useState(0);
   const reduce = useReducedMotion();
   const pulse = useSharedValue(1);
+  const rec = useRef<Promise<Recording> | null>(null);
 
   useEffect(() => {
+    rec.current = startRecording({ transcribe: kind === 'voice' });
     const t = setInterval(() => setSecs((s) => s + 1), 1000);
     if (!reduce) pulse.set(withRepeat(withSequence(withTiming(1.25, { duration: 700, easing: Easing.out(Easing.quad) }), withTiming(1, { duration: 700 })), -1));
     return () => clearInterval(t);
-  }, [pulse, reduce]);
+  }, [pulse, reduce, kind]);
 
   const ring = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }], opacity: 2 - pulse.value * 1.2 }));
 
-  const stop = () => {
+  const stop = async () => {
     haptic.success();
-    const seconds = Math.max(secs, 3);
+    const r = rec.current ? await rec.current : null;
+    const out = r ? await r.stop() : { seconds: secs };
     onDone({
       id: Math.random().toString(36).slice(2),
       kind,
-      seconds,
-      transcript: kind === 'voice' ? 'So um she found her feet this week and now she just won’t stop grabbing them and then she laughs at herself' : undefined,
+      seconds: Math.max(out.seconds, 1),
+      uri: out.uri,
+      // Without a real recording (native preview, or mic blocked) use a sample so the helper flow can be seen.
+      transcript: kind === 'voice' ? (out.transcript ?? (r?.live ? undefined : 'So um she found her feet this week and now she just won’t stop grabbing them and then she laughs at herself')) : undefined,
       label: kind === 'sound' ? 'Recorded sound' : undefined,
     });
+  };
+  const cancel = async () => {
+    (rec.current ? await rec.current : null)?.cancel();
+    onCancel();
   };
 
   return (
@@ -207,7 +226,7 @@ export function Recorder({
           {fmt(secs)} · {kind === 'voice' ? 'transcribed on your phone' : 'kept as audio, private like photos'}
         </Text>
       </View>
-      <PressableScale onPress={onCancel}>
+      <PressableScale onPress={cancel}>
         <Text variant="small" color={colors.inkMuted}>
           Cancel
         </Text>

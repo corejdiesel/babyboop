@@ -24,6 +24,43 @@ export function helperRuntime(): HelperRuntime {
   return 'server';
 }
 
+export type HelperEngine = 'Apple Foundation Models' | 'Gemini Nano (AICore)' | 'Chrome built-in AI' | 'WebGPU model' | 'Baby Boop server';
+
+/**
+ * Fuller check, used when the helper is switched on. Order of preference:
+ * the OS model, then the browser's built-in model, then a small WebGPU model,
+ * then our server (words only).
+ */
+export async function detectHelper(): Promise<{ runtime: HelperRuntime; engine: HelperEngine }> {
+  if (Platform.OS === 'ios') {
+    // TODO(real): native module calling SystemLanguageModel.default.availability (iOS 26+, Apple Intelligence devices).
+    return { runtime: 'server', engine: 'Baby Boop server' };
+  }
+  if (Platform.OS === 'android') {
+    // TODO(real): native module checking Gemini Nano via ML Kit GenAI / AICore feature status.
+    return { runtime: 'server', engine: 'Baby Boop server' };
+  }
+  const g = globalThis as { LanguageModel?: { availability?: () => Promise<string> }; navigator?: { gpu?: { requestAdapter?: () => Promise<unknown> } } };
+  try {
+    if (g.LanguageModel?.availability && (await g.LanguageModel.availability()) === 'available') return { runtime: 'device', engine: 'Chrome built-in AI' };
+  } catch {}
+  try {
+    if (g.navigator?.gpu?.requestAdapter && (await g.navigator.gpu.requestAdapter())) return { runtime: 'device', engine: 'WebGPU model' };
+  } catch {}
+  return { runtime: 'server', engine: 'Baby Boop server' };
+}
+
+/**
+ * Tidy a transcript wherever the helper runs. TODO(real): device engines call
+ * their model with the prompt in docs/BACKEND.md; the server path POSTs
+ * { text } to /api/helper/tidy (words only, no training, no retention).
+ */
+export async function runHelper(raw: string): Promise<{ text: string; engine: HelperEngine }> {
+  const { engine } = await detectHelper();
+  await new Promise((r) => setTimeout(r, engine === 'Baby Boop server' ? 700 : 300));
+  return { text: tidy(raw), engine };
+}
+
 const FILLERS = /\b(um+|uh+|erm+|like,|you know,|sort of|kind of|basically)\s*/gi;
 
 /** Stand-in for the model: removes fillers, fixes casing and punctuation. */

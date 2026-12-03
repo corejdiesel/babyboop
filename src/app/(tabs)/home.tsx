@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppScreen } from '@/components/AppScreen';
+import { HomeNudges } from '@/components/HomeNudges';
 import { MomentCard } from '@/components/MomentCard';
 import { QuestionDeck } from '@/components/QuestionDeck';
 import { PressableScale, Rise, Text } from '@/components/ui';
@@ -57,6 +58,10 @@ export default function Home() {
             {children[0] ? ` · ${children.map((c) => `${c.name} is ${ageLabel(new Date(c.dob), now).toLowerCase()}`).join(', ')}` : ''}
           </Text>
         </View>
+      </Rise>
+
+      <Rise index={2}>
+        <HomeNudges />
       </Rise>
 
       <Rise index={2}>

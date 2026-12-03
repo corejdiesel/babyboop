@@ -7,7 +7,7 @@ import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition } from 'react-n
 import { AudioChip, PhotoTile, Recorder, VideoTile } from './Media';
 import { type IconName, ThreadIcon } from './Thread';
 import { haptic, PressableScale, Text } from './ui';
-import { followUps, helperRuntime, tidy } from '@/lib/helper';
+import { followUps, type HelperEngine, helperRuntime, runHelper } from '@/lib/helper';
 import { photoLimit } from '@/lib/pricing';
 import type { Prompt } from '@/lib/prompts';
 import { type AudioClip, useStore, type VideoClip } from '@/lib/store';
@@ -132,6 +132,8 @@ export function AnswerCard({
   const [audio, setAudio] = useState<AudioClip[]>([]);
   const [recording, setRecording] = useState<'voice' | 'sound' | null>(null);
   const [tidied, setTidied] = useState<string | null>(null);
+  const [thinking, setThinking] = useState(false);
+  const [engine, setEngine] = useState<HelperEngine | null>(null);
 
   const kind = prompt.choices ? 'choice' : (prompt.invite ?? 'written');
   const has = !!text.trim() || !!choice || photos.length > 0 || audio.length > 0 || videos.length > 0;
@@ -241,9 +243,18 @@ export function AnswerCard({
       </View>
 
       {transcript && aiHelper && !tidied ? (
-        <PressableScale onPress={() => setTidied(tidy(transcript))} style={styles.helperBtn}>
+        <PressableScale
+          onPress={async () => {
+            setThinking(true);
+            const out = await runHelper(transcript);
+            setEngine(out.engine);
+            setTidied(out.text);
+            setThinking(false);
+          }}
+          disabled={thinking}
+          style={styles.helperBtn}>
           <Text variant="bodyBold" style={{ fontSize: 14 }}>
-            ✨ Turn my voice note into a paragraph
+            {thinking ? '✨ Writing…' : '✨ Turn my voice note into a paragraph'}
           </Text>
         </PressableScale>
       ) : null}
@@ -259,8 +270,8 @@ export function AnswerCard({
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text variant="small" color={colors.inkMuted} style={{ flex: 1 }}>
-              {runtime === 'device'
-                ? 'Written on your phone. Nothing left it.'
+              {(engine ? engine !== 'Baby Boop server' : runtime === 'device')
+                ? `Written on this device${engine ? ` (${engine})` : ''}. Nothing left it.`
                 : 'Your phone can’t run the helper, so we used our server for the words only. Never photos or sound, never used for training.'}
             </Text>
             <PressableScale

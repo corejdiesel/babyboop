@@ -42,7 +42,7 @@ export default function Capsule() {
         <Text variant="small" color={colors.inkMuted}>
           Every issue, letter and photo lands here too. When {name} is old enough, hand them the keys to their whole childhood.
         </Text>
-        <PressableScale onPress={() => router.push('/premium')} style={styles.reserve}>
+        <PressableScale onPress={() => router.push('/inbox')} style={styles.reserve}>
           <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 14 }}>
             {`Reserve it · ${PRICING.childInbox.monthly} a month`}
           </Text>
@@ -118,7 +118,7 @@ export default function Capsule() {
             </View>
           );
         })}
-        <PressableScale onPress={() => router.push('/premium')} style={styles.book}>
+        <PressableScale onPress={() => router.push('/book')} style={styles.book}>
           <Text style={{ fontSize: 22 }}>📖</Text>
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold">Turn the year into a book</Text>
