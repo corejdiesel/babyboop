@@ -34,7 +34,7 @@ export function ReaderRow({
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="bodyBold">{reader.name}</Text>
         <Text variant="small" color={colors.inkMuted}>
-          {reader.relationship} · {prettyPhone(reader.phone)}
+          {reader.relationship} · {reader.phone ? prettyPhone(reader.phone) : reader.email}
         </Text>
         <View style={{ marginTop: 4 }}>
           <Pill label={s.label} tone={s.tone} />

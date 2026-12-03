@@ -20,8 +20,18 @@ export type Reader = {
   id: string;
   name: string;
   relationship: Relationship;
-  phone: string; // E.164-ish, verified by SMS once the backend exists
+  /**
+   * Invite rules (Joe, 3 Dec 2026): invite by email or phone; confirming the
+   * phone by SMS is what admits someone to the circle (and gives that device
+   * its key). Updates then go by email; with no email they get an SMS alert and
+   * are nudged to add one. If email engagement drops below what they did on
+   * SMS, delivery falls back to SMS.
+   */
+  phone?: string; // E.164
+  email?: string;
   status: 'not_invited' | 'invited' | 'verified';
+  /** Where the monthly alert goes. Derived server-side from engagement later. */
+  delivery: 'email' | 'sms';
   addedAt: string;
 };
 
@@ -48,7 +58,7 @@ type State = {
   setParentName: (n: string) => void;
   upsertChild: (c: Child) => void;
   setSendDay: (d: SendDay) => void;
-  addReader: (r: Omit<Reader, 'id' | 'status' | 'addedAt'>) => void;
+  addReader: (r: Omit<Reader, 'id' | 'status' | 'addedAt' | 'delivery'>) => void;
   removeReader: (id: string) => void;
   markInvited: (id: string) => void;
   addMoment: (m: Omit<Moment, 'id' | 'createdAt' | 'issue'>) => void;
@@ -87,7 +97,13 @@ export const useStore = create<State>()(
         set((s) => ({
           readers: [
             ...s.readers,
-            { ...r, id: uid(), status: 'not_invited', addedAt: new Date().toISOString() },
+            {
+              ...r,
+              id: uid(),
+              status: 'not_invited',
+              delivery: r.email ? 'email' : 'sms',
+              addedAt: new Date().toISOString(),
+            },
           ],
         })),
       removeReader: (id) => set((s) => ({ readers: s.readers.filter((r) => r.id !== id) })),
@@ -124,6 +140,10 @@ export function normaliseUkMobile(input: string): string | null {
   else if (n.startsWith('44')) n = '0' + n.slice(2);
   if (!/^07\d{9}$/.test(n)) return null;
   return '+44' + n.slice(1);
+}
+
+export function isEmail(s: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
 }
 
 export function prettyPhone(e164: string) {

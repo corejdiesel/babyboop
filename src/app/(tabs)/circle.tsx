@@ -67,9 +67,9 @@ export default function Circle() {
             <Card style={{ gap: space.sm, backgroundColor: 'rgba(255,255,255,0.8)' }}>
               <Text variant="bodyBold">How invites work</Text>
               <Text variant="small" color={colors.inkMuted}>
-                Each person gets a text with a one-time code. Once they’ve confirmed it’s them, they can see photos on
-                that device and add an email address for the monthly issue. A new phone means a new code, and you can
-                remove anyone at any time.
+                Invite people by text or email. They join the circle once they confirm their mobile with a one-time
+                code, and that device can then open your photos. Updates arrive by email, or by text if they haven’t
+                added an email yet. A new phone means a new code, and you can remove anyone at any time.
               </Text>
             </Card>
           </Rise>

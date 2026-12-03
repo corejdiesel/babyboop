@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { type TextInputInstance, View } from 'react-native';
 
 import { Button, Chip, Field, Text } from './ui';
-import { normaliseUkMobile, type Relationship, useStore } from '@/lib/store';
+import { isEmail, normaliseUkMobile, type Relationship, useStore } from '@/lib/store';
 import { colors, space } from '@/theme/tokens';
 
 export const RELATIONSHIPS: { label: Relationship; emoji: string }[] = [
@@ -23,19 +23,28 @@ export function ReaderForm({ onAdded, compact }: { onAdded?: () => void; compact
   const addReader = useStore((s) => s.addReader);
   const [name, setName] = useState('');
   const [relationship, setRelationship] = useState<Relationship>('Grandma');
+  const [via, setVia] = useState<'phone' | 'email'>('phone');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [touched, setTouched] = useState(false);
   const phoneRef = useRef<TextInputInstance>(null);
 
   const e164 = normaliseUkMobile(phone);
-  const valid = name.trim().length > 0 && !!e164;
+  const emailOk = isEmail(email);
+  const contactOk = via === 'phone' ? !!e164 : emailOk;
+  const valid = name.trim().length > 0 && contactOk;
 
   const submit = () => {
     setTouched(true);
-    if (!valid || !e164) return;
-    addReader({ name: name.trim(), relationship, phone: e164 });
+    if (!valid) return;
+    addReader({
+      name: name.trim(),
+      relationship,
+      ...(via === 'phone' && e164 ? { phone: e164 } : { email: email.trim().toLowerCase() }),
+    });
     setName('');
     setPhone('');
+    setEmail('');
     setTouched(false);
     onAdded?.();
   };
@@ -67,20 +76,48 @@ export function ReaderForm({ onAdded, compact }: { onAdded?: () => void; compact
           ))}
         </View>
       </View>
-      <Field
-        ref={phoneRef}
-        label="Their mobile"
-        placeholder="07700 900123"
-        keyboardType="phone-pad"
-        value={phone}
-        onChangeText={setPhone}
-        onSubmitEditing={submit}
-        hint={
-          touched && !e164
-            ? 'That doesn’t look like a UK mobile number.'
-            : 'They’ll get a one-time text to confirm it’s them. That’s how we keep photos private.'
-        }
-      />
+      <View style={{ gap: 6 }}>
+        <Text variant="caption" color={colors.inkMuted}>
+          Invite them by
+        </Text>
+        <View style={{ flexDirection: 'row', gap: space.sm }}>
+          <Chip label="Text" emoji="💬" selected={via === 'phone'} onPress={() => setVia('phone')} />
+          <Chip label="Email" emoji="✉️" selected={via === 'email'} onPress={() => setVia('email')} />
+        </View>
+      </View>
+      {via === 'phone' ? (
+        <Field
+          ref={phoneRef}
+          label="Their mobile"
+          placeholder="07700 900123"
+          keyboardType="phone-pad"
+          value={phone}
+          onChangeText={setPhone}
+          onSubmitEditing={submit}
+          hint={
+            touched && !e164
+              ? 'That doesn’t look like a UK mobile number.'
+              : 'They’ll get a one-time code by text. Confirming it is what welcomes them into the circle.'
+          }
+        />
+      ) : (
+        <Field
+          ref={phoneRef}
+          label="Their email"
+          placeholder="sue@example.com"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+          value={email}
+          onChangeText={setEmail}
+          onSubmitEditing={submit}
+          hint={
+            touched && !emailOk
+              ? 'That email doesn’t look quite right.'
+              : 'We’ll email an invite. They’ll still confirm their mobile once, which keeps photos private.'
+          }
+        />
+      )}
       <Button
         label={compact ? 'Add to circle' : 'Add to your circle'}
         kind="secondary"
