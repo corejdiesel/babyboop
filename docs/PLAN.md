@@ -127,9 +127,14 @@ Numbers are placeholders to test, not decisions. Letterloop charges about £44/y
 ### 5.5 Prompts: how parents pick and answer questions
 
 **The experience (recommended)**
-- **A swipeable deck as the default.** Each month the parent gets a small deck of about 8 beautiful cards per child, picked for the child's age that month. Swipe right to keep a question for this issue, left to skip, tap to answer now. It feels light and fun, like browsing rather than homework, and 2–3 kept cards make a full issue.
-- **"Browse all" as a calmer option.** A scrollable list grouped by theme (firsts, funny moments, food, sleep, personality, family, letters to the child) for parents who know what they want to say.
-- **Answer by voice.** Hold the mic and just talk while feeding or rocking. Speech is transcribed **on the phone**, using Apple's and Google's built‑in on‑device speech recognition, so the recording never leaves the device. The parent sees the text and can edit it.
+- **Answer right on the card, no tapping in** (Joe, 3 December 2026). Each card shows the question at the top and the answer area directly underneath, so the parent can start answering straight away. The answer types are:
+  - **Text:** type straight into the box.
+  - **Photo:** pick from the camera roll or take one. End‑to‑end encrypted like every photo.
+  - **Multiple choice:** some questions offer quick taps, e.g. _"Sleep this month: 😴 dream / 😐 so‑so / 😵 survival mode"_, with an optional line of text.
+  - **Voice note:** hold the mic and talk. It's transcribed **on the phone** (Apple's and Google's built‑in on‑device speech recognition) into editable text.
+  - **Recorded sounds:** capture the giggle, the babble, the first "mama" as an audio clip that plays in the issue. Audio of the child is treated like photos: **end‑to‑end encrypted**, and blurred/hidden in the email behind "tap to listen".
+- **A swipeable deck to choose what to answer.** Each month the parent gets about 8 of these cards per child, picked for the child's age that month. Swipe left to skip a question, answer inline on the ones they like, and 2–3 answered cards make a full issue.
+- **"Browse all" as a calmer option.** A scrollable list grouped by theme (firsts, funny moments, food, sleep, personality, family, letters to the child), with the same inline answer area on each question.
 - **Tidy‑up help (opt‑in).** Turn a rambling voice note into a couple of warm sentences, or suggest a follow‑up question. On‑device models first where the phone supports them. A server‑side text model can be an opt‑in extra, text only and never photos (see section 6).
 - **Readers' questions** (later phase) appear in the deck with a "from Grandma" tag.
 - **Skip is fine.** No streaks, no guilt. If nothing's answered, the issue still goes out with photos and a "this month" header.
@@ -181,11 +186,11 @@ Photos are end‑to‑end encrypted from launch. This is the headline promise: _
 - **Recovery.** Because we can't recover keys for anyone, onboarding sets up a recovery code (written down or saved to the password manager) and, optionally, a family backup key held by a second trusted adult (e.g. the other parent). Without either, losing every device means losing the photos; the app must say this plainly.
 - **Printing needs consent per issue.** Printed books and the "Post edition" can't be made from photos we can't see. The parent taps an explicit _"I consent to print this issue"_ step, which unlocks just those photos for the print partner, for that order only, then deletes the unlocked copies.
 - **Photo‑based smart features run on the phone only.** Anything like picking the best photos or photo search has to run on the device. Nothing server‑side ever sees a photo.
-- **Text is private but not end‑to‑end encrypted (Joe, 3 December 2026).** Photos are the sensitive part. The words parents write (captions, prompt answers, comments) are encrypted in transit and in storage, access is restricted and logged, and they are never used to train AI. Not being end‑to‑end encrypted means text can power the issue email (full text in the inbox), search, and an opt‑in AI helper that tidies voice notes and suggests prompts. Voice recordings themselves are transcribed on the phone and never uploaded.
+- **Text is private but not end‑to‑end encrypted (Joe, 3 December 2026).** Photos are the sensitive part. The words parents write (captions, prompt answers, comments) are encrypted in transit and in storage, access is restricted and logged, and they are never used to train AI. Not being end‑to‑end encrypted means text can power the issue email (full text in the inbox), search, and an opt‑in AI helper that tidies voice notes and suggests prompts. Voice notes are transcribed on the phone; any audio clip that is kept (e.g. a recorded giggle) is end‑to‑end encrypted like photos.
 - **Minimal data, no trackers.** Collect only what the service needs, no ad or tracking pixels anywhere, UK/EU hosting, and a public plain‑English promise that photos are never used for AI or ads.
 
 **What we can then honestly promise**
-- _"Your photos are end‑to‑end encrypted. Your words are private and never used to train AI."_
+- _"Your photos and recordings are end‑to‑end encrypted. Your words are private and never used to train AI."_
 - Photos of your children are end‑to‑end encrypted. Only devices you've let into your circle can see them. Not even Baby Boop staff can.
 - We must not say "everything is end‑to‑end encrypted": text isn't, and the promise has to be literally true.
 - They are never used to train AI, never shown to advertisers, and never sold.
