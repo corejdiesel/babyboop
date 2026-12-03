@@ -38,7 +38,7 @@ export function SiteFrame({ children, ribbons = 1 }: { children: ReactNode; ribb
 function TopNav() {
   return (
     <View style={styles.nav}>
-      <PressableScale onPress={() => router.replace('/welcome')} accessibilityRole="link" scaleTo={0.98}>
+      <PressableScale onPress={() => router.replace('/')} accessibilityRole="link" scaleTo={0.98}>
         <Logo size={28} />
       </PressableScale>
       <View style={styles.links}>

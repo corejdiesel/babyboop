@@ -107,6 +107,7 @@ export default function Premium() {
           label={gift ? 'Gift Pro to the family' : pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : pick === 'inbox' ? `Reserve ${handle}` : `Try Pro free for ${trialLabel}`}
           onPress={() => {
             haptic.success();
+            if (gift) return router.push('/sponsor');
             if (pick === 'pro' || pick === 'lite') setPlan(pick);
             router.back();
           }}

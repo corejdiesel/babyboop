@@ -13,9 +13,9 @@ export function UnlockRow({ reader }: { reader?: boolean }) {
       <Text variant="small" style={{ flex: 1 }}>
         Kept safe forever. Pro opens every photo from every month, and anyone in the circle can pay for it.
       </Text>
-      <PressableScale onPress={() => router.push(reader ? '/premium?gift=1' : '/premium')} style={styles.btn}>
+      <PressableScale onPress={() => router.push(reader ? '/sponsor' : '/premium')} style={styles.btn}>
         <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 12 }}>
-          {reader ? 'Gift Pro' : 'Unlock'}
+          {reader ? 'Sponsor' : 'Unlock'}
         </Text>
       </PressableScale>
     </View>
