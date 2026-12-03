@@ -285,7 +285,7 @@ FamilyAlbum and Tinybeans are the closest and both are well funded, so the diffe
 | Parent app | **React Native with Expo** (iOS + Android from one codebase) | A real share‑sheet extension needs a native app on iOS; Expo supports share extensions via config plugins |
 | Reader app | **Web app / PWA** (Next.js) | Grandparents shouldn't have to install anything; works from the email link; can be added to the home screen |
 | Backend | **Supabase** (Postgres, auth with phone OTP, storage, edge functions) _or_ Postgres (Neon) + Cloudflare Workers | Fast to build, row‑level security for "who can see which family", UK/EU regions |
-| Photo storage | Supabase Storage or **Cloudflare R2** | R2 has no egress fees, which matters when every issue fans out photos to many readers |
+| Photo, audio and video storage | **Cloudflare R2** behind a custom domain with Cloudflare's cache | No egress fees (storage about $0.015/GB‑month), which matters when every issue fans out to many readers. See "Video streaming" below |
 | SMS | Twilio Verify (or similar) | One‑off joining links and verification codes only; no update texts, so cost stays small |
 | Email | Postmark or Resend | Strong deliverability for transactional email; the newsletter must land in the inbox, not Promotions/spam |
 | Payments | RevenueCat (in‑app) + Stripe (web, for grandparent gifting and books) | Apple/Google require in‑app purchase for digital subscriptions in the app; gifting from the web avoids their cut |
@@ -294,6 +294,15 @@ FamilyAlbum and Tinybeans are the closest and both are well funded, so the diffe
 | Print | A print‑on‑demand photo book API | Later phase |
 
 Everything in this table is a suggestion to confirm. Several of these are already connected to Joe's accounts (Supabase, Neon, Cloudflare, Vercel, PostHog), so there's little setup cost.
+
+**Video streaming (Pro).** Video is streamed in small pieces, not downloaded whole, and stays end‑to‑end encrypted. Hosted video services such as Bunny Stream and Cloudflare Stream can't be used, because they need to see the video to transcode it. So the phone does that work:
+1. **Transcode on the phone** to about 720p (H.264 for widest playback; HEVC where supported), plus an optional 360p version for slow connections. Done in the background after the parent adds the clip, since it takes time and battery.
+2. **Cut into HLS chunks** of about 2–4 seconds (fMP4 segments plus a playlist).
+3. **Encrypt each chunk** (AES‑GCM per segment, or HLS AES‑128/SAMPLE‑AES) with a content key that's wrapped for the circle's devices, like photo keys.
+4. **Upload chunks + playlist to R2**, served through Cloudflare's cache on our own domain. Serving video from R2 this way is within Cloudflare's terms.
+5. **Playback:** the player fetches chunks one by one as the video plays and decrypts them on the fly. The key comes from the viewer's own device, never from our server: hls.js with a custom key loader on the web (works in Safari on iOS 17.1+ via Managed Media Source), an AVAssetResourceLoader delegate on iOS, and an ExoPlayer DataSource on Android.
+
+Trade‑offs: no server‑side adaptive bitrate beyond the 720p/360p versions the phone makes; transcoding needs to be resumable if the app is closed; clip length is capped (60s clips, 3 minutes per issue, per 5.4). Rough cost: a 60s 720p clip is about 15–20MB, so even 10,000 Pro families posting 3 minutes a month adds roughly 0.5–0.6TB a month, about $8–9/month of storage growth and no delivery cost.
 
 **Data model sketch:** `family` → `child` (DOB) → `moment` (photo/text, child tags, month) → `issue` (month, status: draft/scheduled/sent) → `reader` (phone, email, verified devices, collections they can access) → `reaction` / `comment`. `prompt` library keyed by age range. `collection` with visibility (open / restricted to listed readers).
 
