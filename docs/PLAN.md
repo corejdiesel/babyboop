@@ -65,6 +65,8 @@ Goal of the MVP: prove that parents will send at least 3 issues in a row, and th
 - Scheduling: send day per family; reminder notifications; optional auto‑send.
 - Reader management: invite by email or phone, see who's verified and who hasn't added an email yet, remove someone.
 - Engagement summary per issue (opens, photo views, reactions, comments).
+- **Library:** one folder per child, plus a "Together" folder when there are several children; each child's albums (collections) live inside their folder. Circle members see the same library, minus any private albums they're not in.
+- **Lifetime slider:** a ribbon in the Library (and later the child's time capsule) that you drag from the bump stage to today, month by month.
 
 **Reader experience (email + web app)**
 - Invite by email or SMS → verify phone number by SMS (this admits them to the circle) → add an email address, confirmed from that session.
