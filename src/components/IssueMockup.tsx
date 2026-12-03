@@ -42,7 +42,7 @@ export function IssueMockup({ scale = 1 }: { scale?: number }) {
         <View style={{ padding: space.lg * scale, gap: 10 * scale }}>
           <Text
             variant="body"
-            style={{ fontFamily: 'Fraunces_400Regular_Italic', fontSize: 14 * scale, lineHeight: 20 * scale }}>
+            style={{ fontFamily: 'HankenGrotesk_300Light', fontSize: 14 * scale, lineHeight: 20 * scale }}>
             Ava found her feet this month and will not stop grabbing them…
           </Text>
           <View style={{ flexDirection: 'row', gap: 6 * scale }}>

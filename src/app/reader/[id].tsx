@@ -117,7 +117,7 @@ export default function ReaderDetail() {
             const o = r.opens?.[k];
             return (
               <View key={k} style={[styles.month, o ? styles.monthOn : null]} accessibilityLabel={`${monthName(d)}: ${o ? 'opened' : 'not opened'}`}>
-                <Text variant="small" style={{ fontFamily: 'Nunito_700Bold' }}>
+                <Text variant="small" style={{ fontFamily: 'HankenGrotesk_500Medium' }}>
                   {monthName(d).slice(0, 3)}
                 </Text>
                 <Text variant="small" color={o ? colors.success : colors.inkFaint}>

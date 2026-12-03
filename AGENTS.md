@@ -42,6 +42,8 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Baby Boop conventions
 
+- Brand direction "Soft glow" (Joe, 3 Dec 2026, inspired by the feel of Teamtailor, never its assets): white backgrounds only, never dark; the thick pastel thread ribbons stay the hero (`Ribbons`), with blurred orbs of pink, butter and baby blue as a supporting glow behind them (`Orbs`); one font, Hanken Grotesk; soft radii (14/20/28/40); glass-white cards; selected answers glow butter; rose `#E0479E` is a signal only. Moodboard: https://claude.ai/artifact/XV7UUyGgmtxd73iStopkQP. App icons are rendered by `node scripts/brand-icons.js`.
+
 - Style only through `src/theme/tokens.ts` and the kit in `src/components/ui.tsx`. No raw hex values in screens.
 - Motion: use `Rise` for staggered entrances, `PressableScale` for anything tappable, springs from `motion.*`. Respect reduced motion (Reanimated does this for layout animations; check `useReducedMotion` for loops).
 - With the React Compiler on, update shared values with `.set()` rather than assigning `.value`.

@@ -1,57 +1,65 @@
 /**
  * Baby Boop design tokens.
  *
- * Direction (Joe, 3 Dec 2026): calm and collected. A white page, generous
- * whitespace, refined type, and Threads-launch style ribbons (baby blue, baby
- * pink, deeper rose) drawing themselves across the screen as the one moment
- * of colour. Deep plum ink for text and the primary button, rose as the signal.
+ * Direction "Soft glow" (Joe, 3 Dec 2026, inspired by the feel of Teamtailor):
+ * modern, slick but friendly. A white canvas (always light, no dark mode), soft blurred orbs of
+ * pink, butter and baby blue, generous rounded corners, and one light grotesk
+ * (Hanken Grotesk). Warm near-black ink for text and the primary button; pink
+ * leads, butter supports, baby blue is new; rose is a signal only.
+ * Moodboard: https://claude.ai/artifact/XV7UUyGgmtxd73iStopkQP
  */
 import { Platform } from 'react-native';
 
 export const palette = {
-  // Atmosphere (the swirl)
-  blue: '#BFE2FF',
-  blueDeep: '#8CC7FF',
-  pink: '#FFC9DE',
-  pinkDeep: '#FF9CC2',
-  yellow: '#FFF0B3',
-  yellowDeep: '#FFDD6B',
-  lilac: '#E3D4FF',
-  peach: '#FFD9C7',
+  // Atmosphere (the orbs)
+  pinkSoft: '#FBE3F2',
+  pink: '#F6B8DD',
+  pinkDeep: '#EE86C4',
+  yellowSoft: '#F8F6D2',
+  yellow: '#EDEB9A',
+  yellowDeep: '#DCDA5E',
+  blueSoft: '#E6F2FC',
+  blue: '#C9E3F8',
+  blueDeep: '#8FC2EC',
+  lilac: '#E8DDF6',
+  peach: '#F9DCCB',
 } as const;
 
-/** The three ribbon colours. */
+/** The three ribbon colours (welcome and landing animation only). */
 export const ribbon = {
-  blue: '#B9DDFB',
-  pink: '#FBD3E2',
-  rose: '#F59DBF',
+  blue: '#C9E3F8',
+  pink: '#F6B8DD',
+  rose: '#EE86C4',
 } as const;
 
 export const colors = {
-  canvas: '#FFFFFF', // page background
+  canvas: '#FFFFFF', // white page, always light (Joe: white backgrounds, never dark)
   surface: '#FFFFFF', // cards
-  surfaceSoft: '#F8F6F8', // quiet inner panels, inputs
-  surfaceTint: '#FDF3F7', // the one warm tint
-  ink: '#2C2135', // deep plum: text + primary button
-  inkMuted: '#7B6F86',
-  inkFaint: '#B3A8BC',
-  hairline: '#EEEAEF',
-  accent: '#EE6A9C', // THE rose: signal only (active, hearts, highlights)
-  accentSoft: '#FDE6EF',
+  surfaceGlass: 'rgba(255,255,255,0.85)', // cards over orbs
+  surfaceSoft: '#EFEBE5', // "mist": quiet inner panels, inputs, idle bubbles
+  surfaceTint: '#FBE3F2', // the one warm tint
+  greige: '#E6E0D6', // section bands, wall behind cards
+  ink: '#2A2125', // warm near-black: text + primary button
+  inkMuted: '#75696E',
+  inkFaint: '#B2A9AC',
+  hairline: '#E7E1DA',
+  accent: '#E0479E', // rose: signal only (active, hearts, unread)
+  accentSoft: '#FBE3F2',
+  highlight: '#EDEB9A', // butter: the selected answer / current bubble
   onInk: '#FFFFFF',
-  success: '#3FB98A',
-  successSoft: '#DDF5EA',
-  warn: '#E9A23B',
-  warnSoft: '#FFF2DB',
-  danger: '#E5566B',
+  success: '#3FA97F',
+  successSoft: '#DDF2E7',
+  warn: '#C98A1E',
+  warnSoft: '#F8F6D2',
+  danger: '#D9475E',
   ...palette,
 } as const;
 
 export const radii = {
-  sm: 12,
-  md: 16, // inner elements
-  lg: 24, // cards
-  xl: 32, // hero card
+  sm: 14,
+  md: 20, // inner elements, inputs
+  lg: 28, // cards
+  xl: 40, // hero card
   pill: 999,
 } as const;
 
@@ -65,39 +73,42 @@ export const space = {
   gutter: 20,
 } as const;
 
+/**
+ * One family: Hanken Grotesk. The old serif-italic accent ("displayItalic")
+ * now maps to the light weight, so an accent word reads lighter, not slanted.
+ */
 export const fonts = {
-  display: 'Fraunces_600SemiBold',
-  displayItalic: 'Fraunces_600SemiBold_Italic',
-  displayLight: 'Fraunces_400Regular_Italic',
-  body: 'Nunito_500Medium',
-  bodyBold: 'Nunito_700Bold',
-  bodyHeavy: 'Nunito_800ExtraBold',
+  display: 'HankenGrotesk_400Regular',
+  displayItalic: 'HankenGrotesk_300Light',
+  displayLight: 'HankenGrotesk_300Light',
+  body: 'HankenGrotesk_400Regular',
+  bodyBold: 'HankenGrotesk_500Medium',
+  bodyHeavy: 'HankenGrotesk_600SemiBold',
 } as const;
 
 /** Type scale: 40 hero / 30 display / 22 title / 17 lead / 15 body / 13 small / 11 caption. */
 export const type = {
-  hero: { fontFamily: fonts.display, fontSize: 40, lineHeight: 44, letterSpacing: -0.8 },
-  display: { fontFamily: fonts.display, fontSize: 30, lineHeight: 34, letterSpacing: -0.5 },
-  title: { fontFamily: fonts.display, fontSize: 22, lineHeight: 27, letterSpacing: -0.2 },
-  lead: { fontFamily: fonts.body, fontSize: 17, lineHeight: 24 },
+  hero: { fontFamily: fonts.displayLight, fontSize: 40, lineHeight: 43, letterSpacing: -1.4 },
+  display: { fontFamily: fonts.display, fontSize: 30, lineHeight: 33, letterSpacing: -0.9 },
+  title: { fontFamily: fonts.display, fontSize: 22, lineHeight: 26, letterSpacing: -0.45 },
+  lead: { fontFamily: fonts.body, fontSize: 17, lineHeight: 24, letterSpacing: -0.1 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
   bodyBold: { fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 21 },
   small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
   caption: {
-    fontFamily: fonts.bodyHeavy,
-    fontSize: 11,
-    lineHeight: 14,
-    letterSpacing: 1.1,
-    textTransform: 'uppercase' as const,
+    fontFamily: fonts.bodyBold,
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: 0.1,
   },
 } as const;
 
 /** One soft shadow for the whole app. */
 export const shadow = Platform.select({
-  web: { boxShadow: '0 1px 2px rgba(44, 33, 53, 0.04), 0 12px 32px rgba(44, 33, 53, 0.06)' },
+  web: { boxShadow: '0 1px 2px rgba(42, 33, 37, 0.03), 0 16px 40px rgba(42, 33, 37, 0.05)' },
   default: {
-    shadowColor: '#2C2135',
-    shadowOpacity: 0.07,
+    shadowColor: '#2A2125',
+    shadowOpacity: 0.05,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 10 },
     elevation: 6,

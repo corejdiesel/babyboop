@@ -4,6 +4,7 @@ import { StyleSheet, TextInput, type TextInputInstance, View } from 'react-nativ
 import Animated, { FadeInDown, FadeInUp, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Orbs } from '@/components/Orbs';
 import { Ribbons } from '@/components/Ribbons';
 import { Button, Card, Field, haptic, Logo, PressableScale, Text } from '@/components/ui';
 import { useStore } from '@/lib/store';
@@ -43,6 +44,7 @@ export default function Join() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.canvas }}>
+      <Orbs variant="hero" opacity={0.45} />
       <Ribbons opacity={step === 'invite' ? 1 : 0.4} />
       <View style={[styles.wrap, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl }]}>
         <Logo size={24} />

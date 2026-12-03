@@ -28,7 +28,7 @@ export default function Email() {
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + space.xxl }}>
         <View style={styles.head}>
-          <Text style={{ fontSize: 21, fontFamily: 'Nunito_800ExtraBold', color: colors.ink }}>
+          <Text style={{ fontSize: 21, fontFamily: 'HankenGrotesk_600SemiBold', color: colors.ink }}>
             {name}’s {monthName(new Date())} 💌
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.md }}>

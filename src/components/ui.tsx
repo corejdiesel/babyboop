@@ -146,11 +146,11 @@ export function Button({
     kind === 'primary'
       ? colors.ink
       : kind === 'pink'
-        ? colors.accent
+        ? colors.pink
         : kind === 'secondary'
           ? colors.surface
           : 'transparent';
-  const fg = kind === 'primary' || kind === 'pink' ? colors.onInk : colors.ink;
+  const fg = kind === 'primary' ? colors.onInk : colors.ink;
   return (
     <PressableScale
       onPress={disabled ? undefined : onPress}
@@ -200,7 +200,7 @@ export function BoopButton({ onPress, children, size = 64 }: { onPress: () => vo
             width: size,
             height: size,
             borderRadius: size / 2,
-            backgroundColor: colors.accent,
+            backgroundColor: colors.pinkDeep,
             alignItems: 'center',
             justifyContent: 'center',
           },
@@ -269,7 +269,7 @@ export function Chip({
       accessibilityRole="button"
       accessibilityState={{ selected }}
       style={[styles.chip, selected && styles.chipOn]}>
-      <Text variant="bodyBold" color={selected ? colors.onInk : colors.ink} style={{ fontSize: 14 }}>
+      <Text variant="bodyBold" color={colors.ink} style={{ fontSize: 14 }}>
         {emoji ? `${emoji}  ` : ''}
         {label}
       </Text>
@@ -280,7 +280,7 @@ export function Chip({
 export function Pill({ label, tone = 'neutral' }: { label: string; tone?: 'neutral' | 'pink' | 'success' | 'warn' }) {
   const map = {
     neutral: [colors.surfaceSoft, colors.inkMuted],
-    pink: [colors.accentSoft, colors.accent],
+    pink: [colors.accentSoft, colors.ink],
     success: [colors.successSoft, colors.success],
     warn: [colors.warnSoft, colors.warn],
   } as const;
@@ -300,7 +300,7 @@ export function Logo({ size = 34, color = colors.ink, mark = true }: { size?: nu
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.18 }} accessibilityRole="header" accessibilityLabel="Baby Boop">
       {mark ? <ThreadMark size={size * 0.95} /> : null}
-      <RNText style={{ fontFamily: fonts.display, fontSize: size, lineHeight: size * 1.1, color, letterSpacing: -size * 0.03 }}>
+      <RNText style={{ fontFamily: fonts.display, fontSize: size, lineHeight: size * 1.1, color, letterSpacing: -size * 0.04 }}>
         baby boop
       </RNText>
     </View>
@@ -340,10 +340,9 @@ const styles = StyleSheet.create({
   buttonSmall: { height: 40, paddingHorizontal: space.lg },
   buttonOutline: { borderWidth: 1.5, borderColor: colors.hairline },
   card: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.xl,
-    borderWidth: 1,
-    borderColor: colors.hairline,
+    backgroundColor: colors.surfaceGlass,
+    borderRadius: radii.lg,
+    ...(Platform.OS === 'web' ? ({ backdropFilter: 'blur(14px)' } as object) : {}),
   },
   input: {
     ...type.lead,
@@ -362,10 +361,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: radii.pill,
     backgroundColor: colors.surfaceSoft,
-    borderWidth: 1,
-    borderColor: colors.hairline,
   },
-  chipOn: { backgroundColor: colors.ink, borderColor: colors.ink },
+  chipOn: { backgroundColor: colors.highlight },
   pill: {
     alignSelf: 'flex-start',
     paddingHorizontal: 8,

@@ -4,6 +4,7 @@ import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { IssueMockup } from '@/components/IssueMockup';
+import { Orbs } from '@/components/Orbs';
 import { Ribbons } from '@/components/Ribbons';
 import { SiteFrame, useWide } from '@/components/SiteFrame';
 import { Button, Logo, Text } from '@/components/ui';
@@ -56,6 +57,7 @@ function WelcomeMobile() {
   const insets = useSafeAreaInsets();
   return (
     <View style={{ flex: 1, backgroundColor: colors.canvas }}>
+      <Orbs variant="hero" opacity={0.5} />
       <Ribbons />
       <View style={{ paddingTop: insets.top + space.xl, alignItems: 'center' }}>
         <Animated.View entering={FadeIn.delay(1300).duration(700)}>

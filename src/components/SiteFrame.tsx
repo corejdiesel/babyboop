@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { Orbs } from './Orbs';
 import { Ribbons } from './Ribbons';
 import { Logo, PressableScale, Text } from './ui';
 import { colors, radii, space } from '@/theme/tokens';
@@ -10,7 +11,7 @@ export const WIDE = 960;
 export const useWide = () => useWindowDimensions().width >= WIDE;
 
 /**
- * Desktop frame: white page, ribbons, plus a proper site header, so the web build
+ * Desktop frame: white page, thread ribbons with a soft glow, plus a proper site header, so the web build
  * reads as a real consumer website rather than a stretched phone screen.
  * On phones it renders just the ribbons and lets the screen own the layout.
  */
@@ -18,6 +19,7 @@ export function SiteFrame({ children, ribbons = 1 }: { children: ReactNode; ribb
   const wide = useWide();
   return (
     <View style={{ flex: 1, overflow: 'hidden', backgroundColor: colors.canvas }}>
+      {ribbons > 0 ? <Orbs variant="hero" opacity={0.5 * Math.min(1, ribbons)} /> : null}
       {ribbons > 0 ? <Ribbons opacity={ribbons} /> : null}
       {wide ? <TopNav /> : null}
       <View style={{ flex: 1 }}>{children}</View>

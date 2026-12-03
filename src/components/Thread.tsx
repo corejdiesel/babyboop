@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
-import { colors, ribbon } from '@/theme/tokens';
+import { colors } from '@/theme/tokens';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -51,16 +51,16 @@ export function ThreadIcon({
 }
 
 /**
- * Logo mark: a single thread that loops once (a little life, one loop at a
- * time) and finishes in a dot. Three strands in the brand colours.
+ * Logo mark: a single thick ink thread that loops once (a little life, one
+ * loop at a time). "Soft glow" direction: one simple dark mark, which sits on
+ * a glowing pink tile for the app icon.
  */
 const MARK = 'M3 31 C11 33 17 29 20 22 C23 14 31 10 35 15 C39 20 33 27 27 24 C21 21 22 11 29 7';
 
-export function ThreadMark({ size = 28, draw = true }: { size?: number; draw?: boolean }) {
+export function ThreadMark({ size = 28, draw = true, color = colors.ink }: { size?: number; draw?: boolean; color?: string }) {
   return (
     <Svg width={size * 1.2} height={size} viewBox="0 0 42 36">
-      <DrawPath d={MARK} color={ribbon.blue} width={7} length={90} translate={[0, 2]} delay={0} duration={900} draw={draw} />
-      <DrawPath d={MARK} color={ribbon.rose} width={4.2} length={90} delay={160} duration={900} draw={draw} />
+      <DrawPath d={MARK} color={color} width={5} length={90} delay={0} duration={900} draw={draw} />
     </Svg>
   );
 }

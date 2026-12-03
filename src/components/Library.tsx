@@ -13,7 +13,7 @@ import { ageLabel, monthName } from '@/lib/dates';
 import { type Moment, useStore } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
 
-const FOLDER_TINTS = ['#FDF3F7', '#EEF6FE', '#FFF9E6', '#F4EFFE'];
+const FOLDER_TINTS = ['#FBE3F2', '#E6F2FC', '#F8F6D2', '#EFEBE5'];
 
 type Item = { key: string; kind: 'photo' | 'video' | 'sound'; uri?: string; seconds?: number; label?: string; moment: Moment };
 

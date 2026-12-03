@@ -1,9 +1,9 @@
 import {
-  Fraunces_400Regular_Italic,
-  Fraunces_600SemiBold,
-  Fraunces_600SemiBold_Italic,
-} from '@expo-google-fonts/fraunces';
-import { Nunito_500Medium, Nunito_700Bold, Nunito_800ExtraBold } from '@expo-google-fonts/nunito';
+  HankenGrotesk_300Light,
+  HankenGrotesk_400Regular,
+  HankenGrotesk_500Medium,
+  HankenGrotesk_600SemiBold,
+} from '@expo-google-fonts/hanken-grotesk';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -18,12 +18,10 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
-    Fraunces_400Regular_Italic,
-    Fraunces_600SemiBold,
-    Fraunces_600SemiBold_Italic,
-    Nunito_500Medium,
-    Nunito_700Bold,
-    Nunito_800ExtraBold,
+    HankenGrotesk_300Light,
+    HankenGrotesk_400Regular,
+    HankenGrotesk_500Medium,
+    HankenGrotesk_600SemiBold,
   });
   const hydrated = useStore((s) => s.hydrated);
   const ready = fontsLoaded && hydrated;

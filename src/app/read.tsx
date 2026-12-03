@@ -17,12 +17,12 @@ export default function Read() {
       <View style={[styles.bar, { paddingTop: insets.top + space.md }]}>
         <Logo size={20} mark={false} />
         <PressableScale onPress={() => router.push('/library')} style={styles.me}>
-          <Text variant="small" style={{ fontFamily: 'Nunito_700Bold' }}>
+          <Text variant="small" style={{ fontFamily: 'HankenGrotesk_500Medium' }}>
             Library
           </Text>
         </PressableScale>
         <View style={styles.me}>
-          <Text variant="small" style={{ fontFamily: 'Nunito_700Bold' }}>
+          <Text variant="small" style={{ fontFamily: 'HankenGrotesk_500Medium' }}>
             Grandma Sue
           </Text>
           <Text variant="small" color={colors.success}>
