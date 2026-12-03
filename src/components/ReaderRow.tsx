@@ -9,6 +9,7 @@ import { colors, motion, radii, space } from '@/theme/tokens';
 const STATUS = {
   not_invited: { label: 'Not invited yet', tone: 'neutral' },
   invited: { label: 'Invite sent', tone: 'warn' },
+  pending_approval: { label: 'Waiting for you', tone: 'pink' },
   verified: { label: 'Verified', tone: 'success' },
 } as const;
 

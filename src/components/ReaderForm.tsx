@@ -97,7 +97,7 @@ export function ReaderForm({ onAdded, compact }: { onAdded?: () => void; compact
           hint={
             touched && !e164
               ? 'That doesn’t look like a UK mobile number.'
-              : 'They’ll get a one-time code by text. Confirming it is what welcomes them into the circle.'
+              : 'They’ll get a personal link by text that only works once. Opening it welcomes them straight into the circle.'
           }
         />
       ) : (
@@ -114,7 +114,7 @@ export function ReaderForm({ onAdded, compact }: { onAdded?: () => void; compact
           hint={
             touched && !emailOk
               ? 'That email doesn’t look quite right.'
-              : 'We’ll email an invite. They’ll still confirm their mobile once, which keeps photos private.'
+              : 'We’ll email an invite. They’ll confirm their mobile with a one-time code before they can see photos.'
           }
         />
       )}

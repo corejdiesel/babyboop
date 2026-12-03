@@ -29,7 +29,16 @@ export type Reader = {
    */
   phone?: string; // E.164
   email?: string;
-  status: 'not_invited' | 'invited' | 'verified';
+  /**
+   * Trust tiers (Joe, 3 Dec 2026):
+   *  1. Personal SMS invite: single-use, expiring link bound to their number;
+   *     opening it counts as phone-verified (optional light check on first open).
+   *  2. Email invite: must confirm a mobile by SMS code.
+   *  3. Public share link: requests to join, verifies by SMS code, then the
+   *     parent approves ('pending_approval').
+   */
+  status: 'not_invited' | 'invited' | 'pending_approval' | 'verified';
+  invitedVia?: 'sms_link' | 'email' | 'share_link';
   /** Where the monthly alert goes. Derived server-side from engagement later. */
   delivery: 'email' | 'sms';
   addedAt: string;
