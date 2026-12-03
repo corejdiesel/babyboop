@@ -3,14 +3,15 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Orbs } from './Orbs';
 import { Ribbons } from './Ribbons';
 import { PressableScale, Rise, Text } from './ui';
 import { useStore } from '@/lib/store';
 import { colors, fonts, space } from '@/theme/tokens';
 
 /**
- * Calm white page used by every in-app screen: a faint ribbon at the very top,
- * a large serif title, and one centred column with plenty of air.
+ * Calm white page used by every in-app screen: the thread ribbons across the top with a soft glow behind them,
+ * a large light grotesk title, and one centred column with plenty of air.
  */
 export function AppScreen({
   kicker,
@@ -33,7 +34,8 @@ export function AppScreen({
   const parentName = useStore((s) => s.parentName);
   return (
     <View style={{ flex: 1, backgroundColor: colors.canvas }}>
-      <Ribbons compact opacity={0.32} />
+      <Orbs variant="calm" opacity={0.7} />
+      <Ribbons compact opacity={0.5} />
       <ScrollView
         contentContainerStyle={{ paddingTop: insets.top + space.lg, paddingBottom: tabs ? 140 : insets.bottom + space.xxl }}
         showsVerticalScrollIndicator={false}
@@ -57,7 +59,7 @@ export function AppScreen({
           </View>
           <Rise index={0} style={{ gap: 6 }}>
             {kicker ? (
-              <Text variant="caption" color={colors.accent}>
+              <Text variant="caption" color={colors.inkMuted}>
                 {kicker}
               </Text>
             ) : null}
@@ -80,11 +82,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.9)',
-    borderWidth: 1,
-    borderColor: colors.hairline,
+    backgroundColor: colors.surfaceGlass,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontFamily: fonts.display, fontSize: 34, lineHeight: 39, letterSpacing: -0.8, color: colors.ink },
+  title: { fontFamily: fonts.displayLight, fontSize: 36, lineHeight: 39, letterSpacing: -1.2, color: colors.ink },
 });

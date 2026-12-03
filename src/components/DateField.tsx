@@ -100,12 +100,12 @@ export function DateField({
         <Wheel items={years.map(String)} index={y - minYear} onIndex={(i) => set(years[i], m, d)} flex={1.1} />
         <LinearGradient
           pointerEvents="none"
-          colors={[colors.surfaceSoft, 'rgba(255,244,248,0)']}
+          colors={[colors.surfaceSoft, 'rgba(239,235,229,0)']}
           style={[styles.fade, { top: 0 }]}
         />
         <LinearGradient
           pointerEvents="none"
-          colors={['rgba(255,244,248,0)', colors.surfaceSoft]}
+          colors={['rgba(239,235,229,0)', colors.surfaceSoft]}
           style={[styles.fade, { bottom: 0 }]}
         />
       </View>
@@ -191,7 +191,7 @@ function Wheel({
         <View key={label + i} style={{ height: ITEM, alignItems: 'center', justifyContent: 'center' }}>
           <Text
             variant="lead"
-            style={{ fontFamily: i === index ? 'Nunito_800ExtraBold' : 'Nunito_500Medium' }}
+            style={{ fontFamily: i === index ? 'HankenGrotesk_600SemiBold' : 'HankenGrotesk_400Regular' }}
             color={i === index ? colors.ink : colors.inkMuted}>
             {label}
           </Text>

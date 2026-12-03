@@ -12,14 +12,15 @@
 // TODO(real): EMAIL — send through the email provider (Resend/Postmark) from the scheduled send job; see runbook §Email.
 export type Email = { subject: string; preheader: string; html: string; text: string };
 
-const C = { ink: '#2C2135', muted: '#7B6F86', faint: '#B3A8BC', rose: '#EE6A9C', tint: '#FDF3F7', soft: '#F8F6F8', blue: '#B9DDFB', pink: '#FBD3E2', line: '#EEEAEF' };
-const SERIF = "Georgia, 'Times New Roman', serif";
+const C = { ink: '#2A2125', muted: '#75696E', faint: '#B2A9AC', rose: '#E0479E', tint: '#FBE3F2', soft: '#EFEBE5', blue: '#C9E3F8', pink: '#F6B8DD', yellow: '#EDEB9A', line: '#E7E1DA' };
+// "Soft glow": one grotesk everywhere. Hanken Grotesk where the client has it, system sans otherwise.
+const SERIF = "'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** The ribbon header, drawn as inline SVG for Apple Mail and as a soft gradient bar everywhere else. */
-const ribbon = `<div style="height:10px;line-height:10px;font-size:0;background:${C.pink};background-image:linear-gradient(90deg,${C.blue},${C.pink} 55%,${C.rose});border-radius:10px 10px 0 0">&nbsp;</div>`;
+const ribbon = `<div style="height:10px;line-height:10px;font-size:0;background:${C.pink};background-image:linear-gradient(90deg,${C.blue},${C.pink} 55%,${C.yellow});border-radius:10px 10px 0 0">&nbsp;</div>`;
 
 function button(label: string, href: string, kind: 'ink' | 'rose' = 'ink') {
   const bg = kind === 'ink' ? C.ink : C.rose;
@@ -93,7 +94,7 @@ export function monthlyIssue(d: IssueData): Email {
         e.blurredPhotos.length ? blurredGrid(e.blurredPhotos, d.openUrl) : '',
         e.sounds || e.videos
           ? p(
-              `<a href="${esc(d.openUrl)}" style="display:block;padding:12px 14px;border-radius:12px;background:#EEF6FE;color:${C.ink};text-decoration:none;font-weight:700;font-size:14px">${e.sounds ? `🎵 ${e.sounds === 1 ? 'A sound' : `${e.sounds} sounds`} to listen to` : ''}${e.sounds && e.videos ? ' · ' : ''}${e.videos ? `🎬 ${e.videos === 1 ? 'A video' : `${e.videos} videos`}` : ''}<br><span style="font-weight:500;color:${C.muted}">Encrypted, tap to open</span></a>`,
+              `<a href="${esc(d.openUrl)}" style="display:block;padding:12px 14px;border-radius:12px;background:#E6F2FC;color:${C.ink};text-decoration:none;font-weight:700;font-size:14px">${e.sounds ? `🎵 ${e.sounds === 1 ? 'A sound' : `${e.sounds} sounds`} to listen to` : ''}${e.sounds && e.videos ? ' · ' : ''}${e.videos ? `🎬 ${e.videos === 1 ? 'A video' : `${e.videos} videos`}` : ''}<br><span style="font-weight:500;color:${C.muted}">Encrypted, tap to open</span></a>`,
             )
           : '',
       ];

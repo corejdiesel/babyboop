@@ -23,7 +23,7 @@ export function Checkout({ amount, label, onPaid }: { amount: string; label: str
   return (
     <View style={styles.box}>
       <View style={styles.test}>
-        <Text variant="small" color={colors.warn} style={{ fontFamily: 'Nunito_700Bold' }}>
+        <Text variant="small" color={colors.warn} style={{ fontFamily: 'HankenGrotesk_500Medium' }}>
           Test mode · no money is taken
         </Text>
       </View>

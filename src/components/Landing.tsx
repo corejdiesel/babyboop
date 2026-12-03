@@ -4,6 +4,7 @@ import { type ScrollViewInstance, ScrollView, StyleSheet, useWindowDimensions, V
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { IssueMockup } from './IssueMockup';
+import { Orbs } from './Orbs';
 import { Ribbons } from './Ribbons';
 import { type IconName, ThreadIcon } from './Thread';
 import { Button, Logo, PressableScale, Text } from './ui';
@@ -52,6 +53,7 @@ export function Landing() {
     <ScrollView ref={scroll} style={{ flex: 1, backgroundColor: colors.canvas }} contentContainerStyle={{ alignItems: 'stretch' }}>
       {/* hero */}
       <View style={{ minHeight: wide ? Math.min(900, Math.max(680, height)) : Math.min(height, 900), overflow: 'hidden' }}>
+        <Orbs variant="hero" opacity={0.55} />
         <Ribbons />
         <View style={[styles.nav, { paddingHorizontal: pad }]}>
           <Logo size={wide ? 28 : 24} />
@@ -151,7 +153,7 @@ export function Landing() {
         </Row>
       </Block>
 
-      <Block onLayout={mark('Gifts')} pad={pad} tint="#EEF6FE" kicker="For grandparents, aunties and godparents" title="The gift they’ll" italic="open every month.">
+      <Block onLayout={mark('Gifts')} pad={pad} tint="#E6F2FC" kicker="For grandparents, aunties and godparents" title="The gift they’ll" italic="open every month.">
         <Row wide={wide}>
           {GIFTS.map((g) => (
             <PressableScale key={g.id} onPress={() => router.push({ pathname: '/gift', params: { pick: g.id } })} style={[styles.card, { flex: wide ? 1 : undefined }]} scaleTo={0.99}>

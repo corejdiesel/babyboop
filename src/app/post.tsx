@@ -76,5 +76,5 @@ export default function Post() {
 }
 
 const styles = StyleSheet.create({
-  paper: { backgroundColor: '#FFF9E6', borderRadius: radii.xl, padding: space.xl, gap: space.sm },
+  paper: { backgroundColor: '#F8F6D2', borderRadius: radii.xl, padding: space.xl, gap: space.sm },
 });

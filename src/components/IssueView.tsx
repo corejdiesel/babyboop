@@ -3,6 +3,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { AudioChip, PhotoTile, VideoTile } from './Media';
+import { Orbs } from './Orbs';
 import { Ribbons } from './Ribbons';
 import { haptic, Logo, PressableScale, Text } from './ui';
 import { ageLabel, issueKey, monthName } from '@/lib/dates';
@@ -28,7 +29,8 @@ export function IssueView({ mode, as = 'Grandma Sue' }: { mode: 'email' | 'reade
   return (
     <View style={styles.paper}>
       <View style={styles.masthead}>
-        <Ribbons compact opacity={0.55} />
+        <Orbs variant="calm" opacity={0.7} />
+        <Ribbons compact opacity={0.6} />
         <Logo size={18} />
         <Text variant="caption" color={colors.inkMuted} style={{ marginTop: space.xl }}>
           The {monthName(now)} issue

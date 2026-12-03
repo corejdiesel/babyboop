@@ -71,7 +71,7 @@ export function VideoTile({
         </View>
       </View>
       <View style={styles.vLen}>
-        <Text variant="small" style={{ fontFamily: 'Nunito_700Bold', fontSize: 12 }} color="#fff">
+        <Text variant="small" style={{ fontFamily: 'HankenGrotesk_500Medium', fontSize: 12 }} color="#fff">
           {fmt(clip.seconds)}
         </Text>
       </View>
@@ -148,11 +148,11 @@ export function AudioChip({ clip, compact = false }: { clip: AudioClip; compact?
           {heights.map((h, i) => (
             <View
               key={i}
-              style={[styles.bar, { height: `${h * 100}%`, backgroundColor: i / heights.length <= done ? ink : 'rgba(44,33,53,0.18)' }]}
+              style={[styles.bar, { height: `${h * 100}%`, backgroundColor: i / heights.length <= done ? ink : 'rgba(42,33,37,0.18)' }]}
             />
           ))}
         </View>
-        <Text variant="small" color={colors.ink} style={{ fontFamily: 'Nunito_700Bold', minWidth: 32 }}>
+        <Text variant="small" color={colors.ink} style={{ fontFamily: 'HankenGrotesk_500Medium', minWidth: 32 }}>
           {fmt(playing ? clip.seconds - pos : clip.seconds)}
         </Text>
       </View>
@@ -237,8 +237,8 @@ export function Recorder({
 
 const styles = StyleSheet.create({
   audio: { borderRadius: radii.md, padding: space.md },
-  vPlay: { width: 52, height: 52, borderRadius: 26, backgroundColor: 'rgba(44,33,53,0.55)', alignItems: 'center', justifyContent: 'center' },
-  vLen: { position: 'absolute', right: 10, bottom: 10, backgroundColor: 'rgba(44,33,53,0.6)', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
+  vPlay: { width: 52, height: 52, borderRadius: 26, backgroundColor: 'rgba(42,33,37,0.55)', alignItems: 'center', justifyContent: 'center' },
+  vLen: { position: 'absolute', right: 10, bottom: 10, backgroundColor: 'rgba(42,33,37,0.6)', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   play: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   wave: { flex: 1, height: 28, flexDirection: 'row', alignItems: 'center', gap: 2 },
   bar: { flex: 1, borderRadius: 2 },

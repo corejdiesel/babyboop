@@ -70,11 +70,11 @@ export default function Engagement() {
 
 const styles = StyleSheet.create({
   hero: { backgroundColor: colors.surfaceTint, borderRadius: radii.xl, padding: space.xl, gap: 4 },
-  big: { fontFamily: 'Fraunces_600SemiBold', fontSize: 44, color: colors.ink },
+  big: { fontFamily: 'HankenGrotesk_300Light', fontSize: 44, color: colors.ink },
   row: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   name: { width: 120 },
   cell: { width: 44, textAlign: 'center' },
   dot: { height: 36, borderRadius: radii.sm, backgroundColor: colors.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
   on: { backgroundColor: colors.successSoft },
-  post: { backgroundColor: '#FFF9E6' },
+  post: { backgroundColor: '#F8F6D2' },
 });

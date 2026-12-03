@@ -13,7 +13,7 @@ import type { Prompt } from '@/lib/prompts';
 import { type AudioClip, useStore, type VideoClip } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
 
-const TINTS = ['#FDF3F7', '#EEF6FE', '#FFF9E6', '#F4EFFE'];
+const TINTS = ['#FBE3F2', '#E6F2FC', '#F8F6D2', '#EFEBE5'];
 
 const TAG: Record<string, string> = {
   choice: 'Quick tap',

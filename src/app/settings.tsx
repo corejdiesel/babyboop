@@ -26,7 +26,7 @@ export default function Settings() {
     <AppScreen back tabs={false} kicker="Settings" title="Private by" italic="design." right={<View />}>
       <Rise index={1} style={styles.preview}>
         <Text variant="small" color={colors.ink}>
-          <Text variant="small" style={{ fontFamily: 'Nunito_700Bold' }}>
+          <Text variant="small" style={{ fontFamily: 'HankenGrotesk_500Medium' }}>
             Preview build.{' '}
           </Text>
           Encryption below is how Baby Boop will work at launch. Right now everything stays on this device.
