@@ -11,7 +11,7 @@ _Working name. Drafted 2 December 2026 from Joe and Alison's notes. Companion to
 3. **Meta will be the main paid channel, but it can't target "pregnant women" directly.** Meta has removed many sensitive targeting options, and pregnancy targeting is a live privacy and ethics issue in the UK (women targeted with baby ads after miscarriage, the ICO siding against Meta). We use broad targeting with creative that only resonates with expectant and new mums, plus partnerships and our own referral loop.
 4. **Paid ads alone won't pay back on a freemium app.** In our base case, £1 of Meta spend earns back about **£0.57 of gross profit over three years** (after the cost of texting readers). It only works if three things are true together: at least ~10% of active families pay for something, each paid family brings in at least one more through the newsletter footer and referrals, and the cost of a family who actually sends their first issue stays around £10–15. The plan is built to **measure those three numbers cheaply before scaling spend**.
 5. **Make Baby Boop a baby-shower gift.** Alison's idea is the strongest in the plan. A friend, a group of guests or a grandparent buys a "First Year" pass (proposed £39, £69 with the printed book, £119 with the Post edition for Grandma). The parent arrives free to us and already paying. **If 1 in 10 new families arrives as a gift, the base case pays back** (section 4.1). Grandparents are the other payers we're underrating: gifting, the first-year book and a **printed monthly "Post edition" mailed to Grandma** are the strongest revenue lines, and none of them touch advertising or data.
-6. **Free sign-ups, Letterloop-style, but upfront.** Letterloop gives two free issues with no card, and only the group's owner ever pays, which is why Alison didn't notice for two months. We recommend everything free with no card until the baby's 3-month issue. Then a family member can "sponsor her newsletter", or the family drops to a smaller free tier (section 4.2).
+6. **"Free forever, with a 6-month Pro trial."** Letterloop gives two free issues with no card, and only the group's owner ever pays, which is why Alison didn't notice for two months. We go further: every family starts on Pro free for 6 months (never ending before the baby's 3-month issue), then stays free on Lite or pays. Lite keeps sending but caps photos at 5 an issue, drops video, and locks full photos older than 3 months (never deleting anything). Seven days before the trial ends, the parent and the whole circle are emailed, so a grandparent can sponsor it (sections 4.2 and 4.3).
 7. **Can it pay a full-time salary? Yes, but only if gifting works.** Competitors show this is a small-team business, not a unicorn. Tinybeans has 93,000 paying subscribers and is only just breaking even; Storyworth is gift-led and profitable with a small team. A £40k salary needs about 7,300 new families a year (about 1.1% of UK births) if 1 in 5 arrive as gifts, realistically by about 2029 (section 5.3).
 8. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
 
@@ -252,7 +252,7 @@ That explains Alison's experience. On a monthly loop, two free issues last about
 
 #### Options for Baby Boop
 
-| | A. Free forever core | B. Letterloop-style | C. Free to the 3-month issue, then Lite or Premium (recommended) |
+| | A. Free forever core | B. Letterloop-style | C. Free Pro trial, then Lite or Pro (recommended; refined in section 4.3) |
 |---|---|---|---|
 | What's free | The core newsletter forever, with limits (product plan section 5.4) | Everything, through pregnancy and the first 3 issues after birth | Everything, through pregnancy and the first 3 issues after birth |
 | After that | Upsells at high-value moments | Pay to keep sending | Drop to a smaller free "Lite" tier, or pay for Premium |
@@ -279,15 +279,59 @@ All "est." figures are our own assumptions, to be tested in the beta. Other base
 - **Be upfront, unlike Alison's experience.** Say at sign-up "Free until Ava's 3-month issue". Show a gentle countdown from the 2-month issue, and give a clear choice before anything changes.
 - **Let the family sponsor it, Letterloop-style.** At the 3-month point, readers see "Keep Ava's updates coming: sponsor her newsletter" in the issue footer. A grandparent can pay for Premium for a year, or buy a First Year pass, on the web. This joins the paywall up with gifting (section 4.1), and it's likely the single best place to sell a gift pass.
 - **The 7-day "sponsor or subscribe" moment (Joe's flow, 3 December 2026).** Seven days before the free period ends, two emails go out at the same time:
-  - **To the parent:** "Ava's Baby Boop Premium is due in 7 days." It offers three clear choices: **pay myself**, **let the family sponsor it**, or **switch to Lite**. Nothing is charged automatically, because there's no card on file.
+  - **To the parent:** "Ava's Pro trial ends in 7 days." It offers three clear choices: **pay myself**, **let the family sponsor it**, or **switch to Lite**. Nothing is charged automatically, because there's no card on file.
   - **To everyone in the circle:** "Ava's monthly updates are free until [date]. Would you like to keep them coming? Sponsor a year of Baby Boop for £29.99", with a link to the web checkout. The same email offers the gift tiers (First Year pass, book, Post edition).
   - **The circle ask is on by default, and the parent can turn it off.** Asking family for money without the parent knowing could feel awkward, so the parent is told about it at sign-up ("When your free period ends, we'll ask your circle if anyone would like to sponsor it. You can switch this off") and again in the 2-month countdown, with a one-tap switch each time. If they switch it off, only the parent's email goes.
   - **The first person to pay covers it.** Everyone else's link then changes to "Ava's newsletter is sponsored by Grandma Sue 💛. Want to add something?" and offers add-ons: a Post edition for themselves, the first-year book, or the child's time-capsule inbox. Nobody can pay twice for the same thing. If two people check out at the same moment, the second is refunded automatically or offered the payment as credit.
   - **The parent is told who sponsored it**, so they can say thank you. A thank-you note from the app is a nice touch and another reason for the circle to open the next issue.
   - **If nobody pays by the end date**, the family moves to Lite with no interruption. The sponsor link stays in the footer of every issue, so anyone can still sponsor later.
-- **After the free period, families who don't pay drop to Lite.** Lite keeps the monthly issue going with tighter limits than the product plan's free tier (for example 1 child, up to 6 readers, 10 photos an issue). Nothing already sent is ever locked away. The exact limits belong in the product plan.
+- **After the free period, families who don't pay drop to Lite.** Lite keeps the monthly issue going with tighter limits (section 4.3). Nothing is ever deleted, and export always stays free.
 
 **What this changes in gifting (M6):** a gift pass is now worth most when it starts **as the free period ends**, so a First Year pass bought at a shower covers the baby's first 15 months in practice. The gift maths in section 4.1 doesn't change per pass. Gift share should rise, though, because the 3-month "sponsor her newsletter" moment gives every grandparent a reason to buy.
+
+### 4.3 "Free forever, with a 6-month Pro trial": designing Lite so people miss Pro
+
+_Joe's refinement, 3 December 2026._ The headline is **"Baby Boop is free forever. Start with 6 months of Pro, on us."** Every family starts on Pro (Premium) with no card. When the trial ends, they stay free on **Lite**, or pay (or get sponsored) to keep Pro. Lite must still work, so nobody feels tricked, but it should feel noticeably smaller.
+
+#### When the trial clock starts: 3 months vs 6
+
+| | 3-month trial | 6-month trial |
+|---|---|---|
+| Headline | "3 months of Pro free" | **"6 months of Pro free"**, which is stronger in ads and at showers |
+| For a mum who signs up at ~28 weeks | Ends around the birth, which is the worst moment to ask | Ends around 3–4 months after birth: after the announcement, at the "I'd miss this" point |
+| Families paying for Pro (est.) | ~13% | ~15% (longer trials convert better: RevenueCat found trials of 17+ days convert at 42.5% vs 25.5%) |
+| Extra cost of 3 more months of Pro (video, storage, SMS) | — | ~£0.60 per family (est.) |
+| 3-year gross profit per £1 of ads, 0% / 10% / 20% gifted | £0.72 / £1.28 / £1.93 | £0.75 / £1.31 / £1.96 |
+
+The money is roughly a wash, so choose on timing and messaging. **Recommended: a 6-month Pro trial from sign-up, which never ends before the baby's 3-month issue.** A mum who signs up after the birth still gets 6 months, and one who signs up early in pregnancy has the trial extended so it never ends near the birth.
+
+#### What Pro keeps and what Lite drops
+
+| | Pro (trial, then £3.99/mo or £29.99/yr) | Lite (free forever) | Verdict |
+|---|---|---|---|
+| **Monthly issue** | ✅ | ✅ | Lite must always send. It's the product, and every issue carries the footer and the sponsor link. |
+| **Readers** | Unlimited | Everyone already invited stays. **New invites capped at 6 readers in total** | Don't remove anyone. Each reader is a potential sponsor and a referral. Capping new invites is enough. |
+| **Photos per issue** | Unlimited | **5** | The main "I miss Pro" lever: month 4 has 40 photos and Lite takes 5. |
+| **Video and audio clips** | ✅ | ❌ | Strong lever: first laugh and first words are video moments. |
+| **Photo quality for readers** | Full resolution, can save | Standard resolution in the reader app | Readers notice, which is good for sponsorship. Prints aren't affected: anyone in the circle can still order them. |
+| **Archive** | Everything, full quality | **Last 3 months in full.** Older issues keep their text and small thumbnails; full photos show "Unlock with Pro" | Nothing is ever deleted. Pro unlocks it again instantly. **Export everything stays free** (product plan promise, and the UK GDPR right to data portability). |
+| **Prompts** | Full age-based prompts for every child, plus themed packs | **1 prompt per issue** | Don't remove prompts entirely. They drive content, and content drives everything else. |
+| **AI writing helper** | ✅ | ❌ | Fair to keep as Pro. |
+| **Templates** | All designs, seasonal covers | One plain template | Low effort, and visible to readers. |
+| **Children** | Unlimited | 1 | A second baby is a natural upgrade moment. |
+| **Reader note** | None | "This issue was sent with Baby Boop Lite. Sponsor Ava's newsletter to see every photo in full." | The main sponsorship trigger. Keep the wording warm, never shaming the parent, and show the parent exactly what readers see. |
+| **Data** | Never deleted | Never deleted | Non-negotiable. |
+
+#### How it fits together with the 7-day emails
+
+1. **Sign-up:** "Free forever, with 6 months of Pro on us. No card needed." The circle-sponsorship option is explained, with an on/off switch (on by default).
+2. **One month before:** gentle countdown in the app and in the parent's issue preview: "Your Pro trial ends on 14 May. Here's what changes."
+3. **7 days before, two emails at once** (section 4.2): the parent gets a choice of pay myself, let the family sponsor it, or move to Lite; the circle gets "Would you like to keep Ava's updates in full? Sponsor a year of Pro for £29.99", plus the gift tiers.
+4. **First person to pay covers it.** Everyone else is offered add-ons (Post edition, book, time-capsule inbox).
+5. **No one pays:** the family moves to Lite with no interruption. From then on, every Lite issue carries the reader note and sponsor link, so a grandparent can sponsor at any point. The first Lite issue, with 5 photos instead of 40, is when most of these sponsorships will happen (est.).
+6. **Win-back moments:** a second child, the first birthday, Christmas and the first-year book offer each come with a "Pro unlocks everything again" prompt.
+
+**Watch out for:** if Lite feels like a punishment, it'll cost goodwill and reviews. Test the limits in the beta, especially 5 photos vs 8, and the reader note wording, and track whether Lite families keep sending.
 
 ---
 
@@ -471,7 +515,7 @@ If the gates aren't met by month 6, the options are Joe's three paths: improve t
 ## 10. Open decisions for Joe and Alison
 
 **M1. What does the free sign-up period look like?**
-Recommended: option C in section 4.2. Everything is free with no card through pregnancy and until the baby's 3-month issue. Seven days before it ends, the parent gets a "Premium is due in 7 days" email (pay myself, let the family sponsor it, or switch to Lite). At the same time the circle gets a "would you like to sponsor it?" email. That second email is on by default, and the parent can switch it off at sign-up or in the countdown. The first person to pay covers it, and everyone else is offered add-ons. Run the Letterloop-style "pay to keep sending" option for a slice of the beta to compare.
+Recommended: "Free forever, with a 6-month Pro trial" (sections 4.2 and 4.3). Every family starts on Pro with no card; the trial never ends before the baby's 3-month issue, and afterwards families stay free on Lite (5 photos an issue, no video, full photos locked after 3 months, nothing deleted) or pay. Seven days before the trial ends, the parent gets a "Pro trial ends in 7 days" email (pay myself, let the family sponsor it, or switch to Lite). At the same time the circle gets a "would you like to sponsor it?" email. That second email is on by default, and the parent can switch it off at sign-up or in the countdown. The first person to pay covers it, and everyone else is offered add-ons. Run the Letterloop-style "pay to keep sending" option for a slice of the beta to compare.
 
 **M2. Do we build the Post edition?**
 Recommended: yes, as a Phase 2 priority. It's the most grandparent-friendly revenue line and it doesn't depend on Apple's in-app purchase rules.
