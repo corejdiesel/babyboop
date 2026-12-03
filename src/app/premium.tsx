@@ -5,7 +5,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { AppScreen } from '@/components/AppScreen';
 import { Button, haptic, PressableScale, Rise, Text } from '@/components/ui';
-import { LIMITS, PRICING } from '@/lib/pricing';
+import { LIMITS, PRICING, trialLabel } from '@/lib/pricing';
 import { useStore } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
 
@@ -104,7 +104,7 @@ export default function Premium() {
       </Rise>
       <Rise index={2} style={{ gap: space.sm }}>
         <Button
-          label={gift ? 'Gift Pro to the family' : pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : pick === 'inbox' ? `Reserve ${handle}` : `Try Pro free for ${PRICING.trialDays} days`}
+          label={gift ? 'Gift Pro to the family' : pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : pick === 'inbox' ? `Reserve ${handle}` : `Try Pro free for ${trialLabel}`}
           onPress={() => {
             haptic.success();
             if (pick === 'pro' || pick === 'lite') setPlan(pick);

@@ -74,6 +74,15 @@ export type Moment = {
 
 export type Letter = { id: string; text: string; from: string; openAt: string; createdAt: string };
 
+/** Who is paying for Pro, so the parent can thank them and readers see it. */
+export type ProSource = { kind: 'trial' | 'self' | 'gift' | 'sponsor' | 'pot'; by?: string };
+
+export type GiftRecord = { id: string; giftId: string; code: string; from: string; to: string; message?: string; createdAt: string; redeemed?: boolean };
+
+export type PotContribution = { id: string; by: string; pence: number; note?: string; at: string };
+
+export type PostSignup = { id: string; name: string; address: string; postcode: string; payer: string; at: string };
+
 export type Collection = { id: string; name: string; emoji: string; tint: string; locked?: boolean };
 
 const DEFAULT_COLLECTIONS: Collection[] = [
@@ -102,6 +111,12 @@ type State = {
    */
   allowPrinting: boolean;
   plan: 'lite' | 'pro';
+  /** ISO date Pro runs until (trial, gift or sponsorship). null means paid monthly by the family, or Lite. */
+  proUntil: string | null;
+  proSource: ProSource | null;
+  gifts: GiftRecord[];
+  pot: PotContribution[];
+  postSignups: PostSignup[];
 
   setParentName: (n: string) => void;
   upsertChild: (c: Child) => void;
@@ -116,6 +131,12 @@ type State = {
   setAllowPrinting: (on: boolean) => void;
   addLetter: (l: Omit<Letter, 'id' | 'createdAt'>) => void;
   setPlan: (p: 'lite' | 'pro') => void;
+  /** Turn Pro on for a number of months from today (or from the current end date). */
+  grantPro: (months: number, source: ProSource) => void;
+  recordGift: (g: Omit<GiftRecord, 'id' | 'createdAt'>) => void;
+  redeemGift: (code: string) => void;
+  chipIn: (c: Omit<PotContribution, 'id' | 'at'>) => void;
+  addPostSignup: (p: Omit<PostSignup, 'id' | 'at'>) => void;
   react: (momentId: string, emoji: string, by: string) => void;
   comment: (momentId: string, by: string, text: string) => void;
   addCollection: (c: Omit<Collection, 'id'>) => void;
@@ -139,6 +160,11 @@ const initial = {
   aiHelper: false,
   allowPrinting: true,
   plan: 'lite' as 'lite' | 'pro',
+  proUntil: null as string | null,
+  proSource: null as ProSource | null,
+  gifts: [] as GiftRecord[],
+  pot: [] as PotContribution[],
+  postSignups: [] as PostSignup[],
 };
 
 export const useStore = create<State>()(
@@ -186,7 +212,17 @@ export const useStore = create<State>()(
       setAiHelper: (aiHelper) => set({ aiHelper }),
       setAllowPrinting: (allowPrinting) => set({ allowPrinting }),
       addLetter: (l) => set((s) => ({ letters: [{ ...l, id: uid(), createdAt: new Date().toISOString() }, ...s.letters] })),
-      setPlan: (plan) => set({ plan }),
+      setPlan: (plan) => set(plan === 'lite' ? { plan, proUntil: null, proSource: null } : { plan, proSource: { kind: 'self' } }),
+      grantPro: (months, proSource) =>
+        set((s) => {
+          const base = s.proUntil && new Date(s.proUntil) > new Date() ? new Date(s.proUntil) : new Date();
+          const until = new Date(base.getFullYear(), base.getMonth() + months, base.getDate());
+          return { plan: 'pro', proUntil: until.toISOString(), proSource };
+        }),
+      recordGift: (g) => set((s) => ({ gifts: [{ ...g, id: uid(), createdAt: new Date().toISOString() }, ...s.gifts] })),
+      redeemGift: (code) => set((s) => ({ gifts: s.gifts.map((g) => (g.code === code ? { ...g, redeemed: true } : g)) })),
+      chipIn: (c) => set((s) => ({ pot: [...s.pot, { ...c, id: uid(), at: new Date().toISOString() }] })),
+      addPostSignup: (p) => set((s) => ({ postSignups: [...s.postSignups, { ...p, id: uid(), at: new Date().toISOString() }] })),
       react: (momentId, emoji, by) =>
         set((s) => ({
           moments: s.moments.map((m) => {
@@ -209,7 +245,7 @@ export const useStore = create<State>()(
     }),
     {
       name: 'babyboop-v1',
-      version: 3,
+      version: 4,
       migrate: (old) => {
         const o = { ...initial, ...(old as object) } as State;
         const p = o.plan as string;
