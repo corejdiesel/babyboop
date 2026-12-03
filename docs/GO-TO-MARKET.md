@@ -12,7 +12,8 @@ _Working name. Drafted 2 December 2026 from Joe and Alison's notes. Companion to
 4. **Paid ads alone won't pay back on a freemium app.** In our base case, £1 of Meta spend earns back about **£0.57 of gross profit over three years** (after the cost of texting readers). It only works if three things are true together: at least ~10% of active families pay for something, each paid family brings in at least one more through the newsletter footer and referrals, and the cost of a family who actually sends their first issue stays around £10–15. The plan is built to **measure those three numbers cheaply before scaling spend**.
 5. **Make Baby Boop a baby-shower gift.** Alison's idea is the strongest in the plan. A friend, a group of guests or a grandparent buys a "First Year" pass (proposed £39, £69 with the printed book, £119 with the Post edition for Grandma). The parent arrives free to us and already paying. **If 1 in 10 new families arrives as a gift, the base case pays back** (section 4.1). Grandparents are the other payers we're underrating: gifting, the first-year book and a **printed monthly "Post edition" mailed to Grandma** are the strongest revenue lines, and none of them touch advertising or data.
 6. **Free sign-ups, Letterloop-style, but upfront.** Letterloop gives two free issues with no card, and only the group's owner ever pays, which is why Alison didn't notice for two months. We recommend everything free with no card until the baby's 3-month issue. Then a family member can "sponsor her newsletter", or the family drops to a smaller free tier (section 4.2).
-7. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
+7. **Can it pay a full-time salary? Yes, but only if gifting works.** Competitors show this is a small-team business, not a unicorn. Tinybeans has 93,000 paying subscribers and is only just breaking even; Storyworth is gift-led and profitable with a small team. A £40k salary needs about 7,300 new families a year (about 1.1% of UK births) if 1 in 5 arrive as gifts, realistically by about 2029 (section 5.3).
+8. **We never sell data, never put ads in the newsletter, and never let partners target our users.** That's the brand. The money comes from subscriptions, physical products and gifting.
 
 **Recommended budget:** about **£5k** for a 4–6 week validation test, then about **£25–40k** for the first six months after launch, and only move to the **£65k–£200k a year** scenarios once the three numbers above hit their targets (section 7).
 
@@ -277,6 +278,13 @@ All "est." figures are our own assumptions, to be tested in the beta. Other base
 - **The 3-month issue is the moment to ask.** By then she has sent the announcement and two or three issues, the grandparents are hooked, and reactions are flowing back. That's the "I'd miss this" point.
 - **Be upfront, unlike Alison's experience.** Say at sign-up "Free until Ava's 3-month issue". Show a gentle countdown from the 2-month issue, and give a clear choice before anything changes.
 - **Let the family sponsor it, Letterloop-style.** At the 3-month point, readers see "Keep Ava's updates coming: sponsor her newsletter" in the issue footer. A grandparent can pay for Premium for a year, or buy a First Year pass, on the web. This joins the paywall up with gifting (section 4.1), and it's likely the single best place to sell a gift pass.
+- **The 7-day "sponsor or subscribe" moment (Joe's flow, 3 December 2026).** Seven days before the free period ends, two emails go out at the same time:
+  - **To the parent:** "Ava's Baby Boop Premium is due in 7 days." It offers three clear choices: **pay myself**, **let the family sponsor it**, or **switch to Lite**. Nothing is charged automatically, because there's no card on file.
+  - **To everyone in the circle:** "Ava's monthly updates are free until [date]. Would you like to keep them coming? Sponsor a year of Baby Boop for £29.99", with a link to the web checkout. The same email offers the gift tiers (First Year pass, book, Post edition).
+  - **The circle ask is on by default, and the parent can turn it off.** Asking family for money without the parent knowing could feel awkward, so the parent is told about it at sign-up ("When your free period ends, we'll ask your circle if anyone would like to sponsor it. You can switch this off") and again in the 2-month countdown, with a one-tap switch each time. If they switch it off, only the parent's email goes.
+  - **The first person to pay covers it.** Everyone else's link then changes to "Ava's newsletter is sponsored by Grandma Sue 💛. Want to add something?" and offers add-ons: a Post edition for themselves, the first-year book, or the child's time-capsule inbox. Nobody can pay twice for the same thing. If two people check out at the same moment, the second is refunded automatically or offered the payment as credit.
+  - **The parent is told who sponsored it**, so they can say thank you. A thank-you note from the app is a nice touch and another reason for the circle to open the next issue.
+  - **If nobody pays by the end date**, the family moves to Lite with no interruption. The sponsor link stays in the footer of every issue, so anyone can still sponsor later.
 - **After the free period, families who don't pay drop to Lite.** Lite keeps the monthly issue going with tighter limits than the product plan's free tier (for example 1 child, up to 6 readers, 10 photos an issue). Nothing already sent is ever locked away. The exact limits belong in the product plan.
 
 **What this changes in gifting (M6):** a gift pass is now worth most when it starts **as the free period ends**, so a First Year pass bought at a shower covers the baby's first 15 months in practice. The gift maths in section 4.1 doesn't change per pass. Gift share should rise, though, because the 3-month "sponsor her newsletter" moment gives every grandparent a reason to buy.
@@ -327,6 +335,60 @@ In the cautious case, free families who keep half their readers on SMS cost more
 - So the job of the first six months is to **move the three inputs**, not to spend. The biggest levers, in order: (1) viral coefficient, which is free; (2) the share of families paying anything, especially grandparents; (3) paid CAC.
 
 **Break-even rule of thumb:** with blended CAC of £10, we need roughly **£10 of gross profit per active family within 12–18 months**. For example: 12% paying for premium (£3.06), 15% buying a book (£2.25), 6% on the Post edition (£1.44) and 5% on the child inbox (£0.76) gives about £7.50 in year 1, or about £5 after cost to serve (including SMS). The rest has to come from second-year renewals and books, which is why retention and the yearbook matter so much.
+
+### 5.3 Can this pay Joe a full-time salary?
+
+_Added 3 December 2026._
+
+#### What competitors' numbers tell us
+
+| Company | What it is | Public numbers | Source |
+|---|---|---|---|
+| **Tinybeans** (US, listed on the ASX) | Private family photo album + Qeepsake prompt journal | Year to June 2026: revenue **US$6.49M** (subscriptions $4.82M, advertising $0.86M, photobooks and e-commerce $0.77M), net loss **US$0.10M**, **93,300 paid subscribers** (49,600 Tinybeans and 43,700 Qeepsake). Year to June 2025: revenue $4.82M, loss $2.27M. Subscription revenue works out at about **US$52 per paid subscriber per year** (our division). The accounts reportedly flag a material uncertainty over going concern. | ASX annual reports, Aug 2025 and Aug 2026 |
+| **Qeepsake** (US) | Text-prompt baby journal with printed books | Raised **US$10.8M over 11 rounds**, then was acquired by Tinybeans in November 2025 | CB Insights; Tinybeans FY26 report |
+| **Letterloop** | Group newsletters | No public financials. Third-party estimates: iOS app ~56,000 installs, ~4,800 monthly active users, **under US$10k a month** of in-app revenue; Android ~11,000 installs. Adapty estimated ~US$5k a month in early 2025. Web sales (a large share for Letterloop) aren't counted in these. It claims 74,000+ users. | AppGoblin (Dec 2026), Adapty |
+| **FamilyAlbum** (Japan, owned by MIXI) | Free unlimited family photo sharing | **30M+ registered users** (May 2026); used by ~65% of parents in Japan. Makes money from Premium, prints and photobooks. No revenue disclosed. | MIXI press release |
+| **Storyworth** (US) | Weekly prompts to a parent, printed as a book; sold mainly as a **gift** at US$99 | Family-owned, no investors, says it's **profitable with a small team**. Third-party estimate: ~US$1.5–2M revenue, ~10 staff (low reliability). | Storyworth About page; GetLatka (est.) |
+| **Lifecake** (London) | Baby photo timeline | Acquired by Canon Europe in 2015 with **350,000 registered users** (about a third active), a 6-person team, having raised ~US$1.4M. Price undisclosed. | TechCrunch, 2015 |
+
+We couldn't find reliable public numbers for Chatbooks or Notabli.
+
+**What this means:**
+- **This is a lifestyle-business category, not a unicorn one.** Tinybeans, with over 90,000 paying subscribers and a full team, has only just reached break-even. Nobody in the space has published big profits.
+- **A small team can earn a good living.** Storyworth, which is gift-led, print-led and run by a small team, says it's profitable. It's the closest model to our gifting strategy. Letterloop also looks like a small-team business: our rough guess (est.) is a few hundred thousand dollars a year in total, counting web sales.
+- **What one person needs is modest by comparison.** A £40–60k salary needs a few thousand paying families, not a hundred thousand.
+
+#### What it takes (est.)
+
+Costs to cover each year:
+- **Salary:** £40k costs about **£46k** with employer National Insurance (15% above £5,000) and a 3% workplace pension; £60k costs about **£70k**.
+- **Overheads:** about **£12k a year** (est.) for accounting, insurance, design, tools, Apple and Google developer accounts, and customer support software.
+
+So the business needs **£58–82k a year of profit after ad spend**.
+
+Using option C (section 4.2) and the base-case paid CAC of £15, each new active family brings 3-year gross profit of £7.15 if it signs up itself, or £54.34 if it arrives as a gift. That gives:
+
+| Share of new families arriving as a gift | New active families needed per year, £40k salary | …£60k salary | Share of UK births | Ad budget per year |
+|---|---|---|---|---|
+| 10% | ~22,700 | ~31,800 | 3.5–4.9% | £210–295k |
+| **20%** | **~7,300** | **~10,200** | **1.1–1.6%** | **£63–88k** |
+| 30% | ~4,300 | ~6,100 | 0.7–0.9% | £34–48k |
+| Organic only (no ads), 20% gifted | ~3,600 | ~5,100 | 0.6–0.8% | £0 |
+
+**In plain numbers**, the 20%-gift case at a £40k salary looks like this once it's running, after about three years of cohorts: around 7,300 new families a year, about **1,500 gift passes** sold a year, roughly **2,000 families paying for Premium** at any time, **500–550 Post editions** going out each month, and about **1,400 books** a year (all est.).
+
+**The gift share is what decides it.** At 10% gifted, a salary needs 3–5% of all UK births and a £200k+ ad budget, which isn't realistic for a first business. At 20–30%, it needs about 1% of births, which is plausible within three years. Gift share is now the number to watch most closely in the beta.
+
+#### A realistic timeline (est.)
+
+| When | What to expect |
+|---|---|
+| Dec 2026 – Summer 2027 | Phase 0 test, build, beta. No income. Joe keeps his current income. |
+| Summer 2027 – Summer 2028 | Launch year: around 0.5% of births (~3,000 families). Gift revenue arrives up front, so cash comes in from the first showers, but not salary-level. Enough to cover running costs and some ads if the gates in section 7 are met. |
+| 2028 – 2029 | If gift share is 20% or more and paid CAC is around £15, grow to 7,000–10,000 new families a year. **A part-time salary is plausible in 2028; a full £40k salary is plausible by about 2029.** |
+| 2029 – 2030 | £60k is plausible if the business reaches ~10,000 new families a year, or widens beyond babies (Joe's path 2). |
+
+If gift share stalls around 10%, a full salary from Baby Boop alone isn't realistic without outside investment (Joe's path 3).
 
 ---
 
@@ -409,7 +471,7 @@ If the gates aren't met by month 6, the options are Joe's three paths: improve t
 ## 10. Open decisions for Joe and Alison
 
 **M1. What does the free sign-up period look like?**
-Recommended: option C in section 4.2. Everything is free with no card through pregnancy and until the baby's 3-month issue. Then families choose Premium (or a grandparent sponsors it), or drop to a smaller free Lite tier. Run the Letterloop-style "pay to keep sending" option for a slice of the beta to compare.
+Recommended: option C in section 4.2. Everything is free with no card through pregnancy and until the baby's 3-month issue. Seven days before it ends, the parent gets a "Premium is due in 7 days" email (pay myself, let the family sponsor it, or switch to Lite). At the same time the circle gets a "would you like to sponsor it?" email. That second email is on by default, and the parent can switch it off at sign-up or in the countdown. The first person to pay covers it, and everyone else is offered add-ons. Run the Letterloop-style "pay to keep sending" option for a slice of the beta to compare.
 
 **M2. Do we build the Post edition?**
 Recommended: yes, as a Phase 2 priority. It's the most grandparent-friendly revenue line and it doesn't depend on Apple's in-app purchase rules.
@@ -457,4 +519,13 @@ Recommended: Option B, gift-priced tiers at £39, £69 and £119, sold on the we
 - Mamas & Papas, My Baby List: https://www.mamasandpapas.com/pages/my-baby-list
 - Amazon UK, What is a baby wishlist (updated 19 Mar 2025): https://www.aboutamazon.co.uk/news/retail/what-is-a-baby-wishlist
 - Stripe UK pricing (standard UK cards 1.5% + 20p): https://stripe.com/gb/pricing
+- ASX announcements, Tinybeans Group annual report, year to 30 June 2026 (27 Aug 2026): https://announcements.asx.com.au/asxpdf/20260827/pdf/07393v7cwv0g2d.pdf
+- ASX announcements, Tinybeans Group annual report, year to 30 June 2025 (21 Aug 2025): https://announcements.asx.com.au/asxpdf/20250821/pdf/06n4h84f2x4yl9.pdf
+- MIXI, FamilyAlbum exceeds 30 million users (7 May 2026): https://mixi.co.jp/en/news/2026/0507/52325/
+- CB Insights, Qeepsake financials: https://www.cbinsights.com/company/qeepsake/financials
+- AppGoblin, Letterloop iOS: https://appgoblin.info/apps/6468623700 and Android: https://appgoblin.info/apps/co.letterloop.letterloopexpo
+- Adapty paywall library, Letterloop: https://adapty.io/paywall-library/letterloop/
+- Storyworth, About: https://welcome.storyworth.com/about/
+- GetLatka, Storyworth (estimates): https://getlatka.com/companies/storyworth.com/team
+- TechCrunch, Canon acquires Lifecake (23 Apr 2015): https://techcrunch.com/2015/04/23/lifecake/
 - TechCrunch, 23snaps monetises with printed photo books (2013): https://techcrunch.com/2013/05/01/23snaps/
