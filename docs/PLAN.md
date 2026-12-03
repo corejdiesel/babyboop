@@ -299,6 +299,14 @@ FamilyAlbum and Tinybeans are the closest and both are well funded, so the diffe
 
 Everything in this table is a suggestion to confirm. Several of these are already connected to Joe's accounts (Supabase, Neon, Cloudflare, Vercel, PostHog), so there's little setup cost.
 
+**Photo storage tiers.** The phone makes these before upload, and every copy is end‑to‑end encrypted:
+- **Display copy:** about 1,200px on the long edge, ~200KB, in standard R2. Used in the app, the web app and the Library.
+- **Print master:** about 3,500px on the long edge, ~1–2MB, in R2 Infrequent Access (about $0.01/GB‑month, with a small retrieval fee and a 30‑day minimum). Enough for a sharp A4 print at 300dpi, and only read when someone orders prints or a book.
+- **Blurred preview:** ~20×20px for emails and locked Lite tiles.
+- **Originals are not kept** (12–48MP phone files are overkill). "Keep your originals" could be a later Pro perk if parents ask for it.
+
+Rough cost: 1,000 families adding 50 photos a month is about 75GB a month of new storage, well under $1 a month.
+
 **Video streaming (Pro).** Video is streamed in small pieces, not downloaded whole, and stays end‑to‑end encrypted. Hosted video services such as Bunny Stream and Cloudflare Stream can't be used, because they need to see the video to transcode it. So the phone does that work:
 1. **Transcode on the phone** to about 720p (H.264 for widest playback; HEVC where supported), plus an optional 360p version for slow connections. Done in the background after the parent adds the clip, since it takes time and battery.
 2. **Cut into HLS chunks** of about 2–4 seconds (fMP4 segments plus a playlist).
