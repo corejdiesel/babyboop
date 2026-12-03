@@ -1,0 +1,17 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
+  "build": {
+    "development": { "developmentClient": true, "distribution": "internal", "ios": { "simulator": false } },
+    "preview": { "distribution": "internal", "channel": "preview" },
+    "production": { "autoIncrement": true, "channel": "production" }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "TODO(real): your Apple ID email",
+        "ascAppId": "TODO(real): App Store Connect app ID (numbers)",
+        "appleTeamId": "TODO(real): 10-character team ID"
+      }
+    }
+  }
+}
