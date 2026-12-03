@@ -5,7 +5,7 @@ import { issueKey } from '@/lib/dates';
 import { type Moment, type Reader, useStore } from '@/lib/store';
 
 /** Seeds a believable family (no real people or photos) and opens the app. */
-export function demoData() {
+export function demoData(plan: 'lite' | 'pro' = 'pro') {
   const now = new Date();
   const ago = (months: number, day = 3) => {
     const d = new Date(now.getFullYear(), now.getMonth() - months, Math.min(day, now.getDate() || 1), 10);
@@ -33,6 +33,12 @@ export function demoData() {
         { id: 'c1', by: 'Grandad Pete', text: 'She gets the broccoli opinion from me.', at: now.toISOString() },
         { id: 'c2', by: 'Auntie Mel', text: 'That face!! 😭', at: now.toISOString() },
       ],
+    }),
+    m(0, 3, {
+      text: 'First proper bath in the big tub. Splashed Dad, then looked shocked that water is wet.',
+      videos: [{ id: 'v1', uri: 'demo:#CDE7FC:🛁', seconds: 18 }],
+      collectionId: 'funny',
+      reactions: { '😂': ['Grandad Pete'] },
     }),
     m(0, 2, {
       prompt: 'Record Ava’s babble',
@@ -77,7 +83,7 @@ export function demoData() {
     moments,
     dismissedPrompts: [],
     aiHelper: true,
-    plan: 'free' as const,
+    plan,
     letters: [
       { id: 'l1', from: 'Alison', text: 'The night you were born…', openAt: new Date(dob.getFullYear() + 18, dob.getMonth(), dob.getDate()).toISOString(), createdAt: at },
     ],
@@ -85,12 +91,12 @@ export function demoData() {
 }
 
 export default function Demo() {
-  const { to } = useLocalSearchParams<{ to?: string }>();
+  const { to, plan } = useLocalSearchParams<{ to?: string; plan?: string }>();
   const seedDemo = useStore((s) => s.seedDemo);
   const seeded = useStore((s) => s.children[0]?.id === 'ava' && s.moments.some((m) => m.id.startsWith('demo-')));
   useEffect(() => {
-    seedDemo(demoData());
-  }, [seedDemo]);
+    seedDemo(demoData(plan === 'lite' ? 'lite' : 'pro'));
+  }, [seedDemo, plan]);
   if (!seeded) return null;
   return <Redirect href={(to && to.startsWith('/') ? to : '/home') as '/home'} />;
 }

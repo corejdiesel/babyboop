@@ -14,7 +14,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { haptic, PressableScale, Text } from './ui';
-import type { AudioClip } from '@/lib/store';
+import type { AudioClip, VideoClip } from '@/lib/store';
 import { colors, radii, space } from '@/theme/tokens';
 
 /**
@@ -51,6 +51,33 @@ export function PhotoTile({
   );
 }
 
+/** A video clip (Pro). Shows its poster frame, a play button and its length. */
+export function VideoTile({
+  clip,
+  style,
+  blurred = false,
+}: {
+  clip: VideoClip;
+  style?: StyleProp<ViewStyle>;
+  blurred?: boolean;
+}) {
+  return (
+    <View style={style}>
+      <PhotoTile uri={clip.uri} blurred={blurred} radius={radii.md} style={StyleSheet.absoluteFill} />
+      <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
+        <View style={styles.vPlay}>
+          <Text style={{ color: '#fff', fontSize: 18, marginLeft: 3 }}>▶</Text>
+        </View>
+      </View>
+      <View style={styles.vLen}>
+        <Text variant="small" style={{ fontFamily: 'Nunito_700Bold', fontSize: 12 }} color="#fff">
+          {fmt(clip.seconds)}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
 /** Deterministic bar heights so a clip always draws the same waveform. */
 function bars(seed: string, n: number) {
   let h = 0;
@@ -62,7 +89,9 @@ function bars(seed: string, n: number) {
   });
 }
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+function fmt(s: number) {
+  return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+}
 
 /**
  * An audio clip: play button, waveform and length. Voice notes can show their
@@ -189,6 +218,8 @@ export function Recorder({
 
 const styles = StyleSheet.create({
   audio: { borderRadius: radii.md, padding: space.md },
+  vPlay: { width: 52, height: 52, borderRadius: 26, backgroundColor: 'rgba(44,33,53,0.55)', alignItems: 'center', justifyContent: 'center' },
+  vLen: { position: 'absolute', right: 10, bottom: 10, backgroundColor: 'rgba(44,33,53,0.6)', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   play: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   wave: { flex: 1, height: 28, flexDirection: 'row', alignItems: 'center', gap: 2 },
   bar: { flex: 1, borderRadius: 2 },

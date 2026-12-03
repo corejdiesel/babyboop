@@ -91,10 +91,10 @@ export default function Settings() {
           <Row icon="📮" title="Send day" sub={SEND_DAY_LABEL[sendDay]} />
           <Row
             icon="🌸"
-            title={plan === 'plus' ? 'Baby Boop Plus' : 'Free plan'}
-            sub={plan === 'plus' ? 'Private albums, child’s inbox, unlimited photos' : '15 photos an issue, open albums'}
+            title={plan === 'pro' ? 'Baby Boop Pro' : 'Lite plan'}
+            sub={plan === 'pro' ? 'Photos and video, private albums, child’s inbox' : 'Photos only, 15 an issue, open albums'}
             right={
-              plan === 'plus' ? null : (
+              plan === 'pro' ? null : (
                 <PressableScale onPress={() => router.push('/premium')} style={styles.upgrade}>
                   <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 13 }}>
                     Upgrade

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
 
-import { AudioChip, PhotoTile } from './Media';
+import { AudioChip, PhotoTile, VideoTile } from './Media';
 import { PressableScale, Text } from './ui';
 import { prettyDate } from '@/lib/dates';
 import { type Moment, useStore } from '@/lib/store';
@@ -21,6 +21,7 @@ export function MomentCard({ moment, reader = false }: { moment: Moment; reader?
           ))}
         </View>
       ) : null}
+      {moment.videos?.map((v) => <VideoTile key={v.id} clip={v} style={{ height: 220 }} />)}
       <View style={{ gap: 6 }}>
         {moment.prompt ? (
           <Text variant="small" color={colors.accent} style={{ fontFamily: fonts.displayLight, fontSize: 14 }}>

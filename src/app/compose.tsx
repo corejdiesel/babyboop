@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
 
-import { AudioChip, PhotoTile, Recorder } from '@/components/Media';
+import { AudioChip, PhotoTile, Recorder, VideoTile } from '@/components/Media';
 import { ModalShell } from '@/components/ModalShell';
 import { Button, Chip, Field, haptic, PressableScale, Text } from '@/components/ui';
 import { monthName } from '@/lib/dates';
-import { type AudioClip, useStore } from '@/lib/store';
+import { type AudioClip, useStore, type VideoClip } from '@/lib/store';
 import { colors, motion, radii, shadow, space } from '@/theme/tokens';
 
 const MAX_PHOTOS = 15; // free tier limit per issue, from the plan
@@ -20,6 +20,7 @@ const MAX_PHOTOS = 15; // free tier limit per issue, from the plan
 export default function Compose() {
   const params = useLocalSearchParams<{ prompt?: string; child?: string; demo?: string }>();
   const collections = useStore((s) => s.collections);
+  const plan = useStore((s) => s.plan);
   const children = useStore((s) => s.children);
   const addMoment = useStore((s) => s.addMoment);
 
@@ -28,6 +29,7 @@ export default function Compose() {
     params.demo ? ['demo:#FFC9DE:🛁', 'demo:#BFE2FF:🐳', 'demo:#FFF0B3:🦆'] : [],
   );
   const [audio, setAudio] = useState<AudioClip[]>([]);
+  const [videos, setVideos] = useState<VideoClip[]>([]);
   const [recording, setRecording] = useState<'voice' | 'sound' | null>(null);
   const [collectionId, setCollectionId] = useState<string | undefined>(params.demo ? 'funny' : undefined);
   const [childIds, setChildIds] = useState<string[]>(
@@ -46,11 +48,24 @@ export default function Compose() {
     if (!res.canceled) setPhotos((p) => [...p, ...res.assets.map((a) => a.uri)].slice(0, MAX_PHOTOS));
   };
 
-  const canSave = text.trim().length > 0 || photos.length > 0 || audio.length > 0;
+  const pickVideo = async () => {
+    if (plan !== 'pro') {
+      router.push('/premium');
+      return;
+    }
+    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['videos'], videoMaxDuration: 60, quality: 0.8 });
+    if (!res.canceled)
+      setVideos((v) => [
+        ...v,
+        ...res.assets.map((a) => ({ id: Math.random().toString(36).slice(2), uri: a.uri, seconds: Math.round((a.duration ?? 0) / 1000) || 10 })),
+      ]);
+  };
+
+  const canSave = text.trim().length > 0 || photos.length > 0 || audio.length > 0 || videos.length > 0;
 
   const save = () => {
     if (!canSave) return;
-    addMoment({ text: text.trim(), photos, childIds, prompt, audio, collectionId });
+    addMoment({ text: text.trim(), photos, childIds, prompt, audio, videos, collectionId });
     haptic.success();
     setSaved(true);
     setTimeout(() => router.back(), 1100);
@@ -121,6 +136,9 @@ export default function Compose() {
         />
 
         <View style={{ gap: space.sm }}>
+          {videos.map((v) => (
+            <VideoTile key={v.id} clip={v} style={{ height: 200 }} />
+          ))}
           {audio.map((a) => (
             <AudioChip key={a.id} clip={a} />
           ))}
@@ -134,9 +152,10 @@ export default function Compose() {
               }}
             />
           ) : (
-            <View style={{ flexDirection: 'row', gap: space.sm }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
               <Chip label="Voice note" emoji="🎙" onPress={() => setRecording('voice')} />
-              <Chip label="Record a sound" emoji="🎵" onPress={() => setRecording('sound')} />
+              <Chip label="Sound" emoji="🎵" onPress={() => setRecording('sound')} />
+              <Chip label={plan === 'pro' ? 'Video' : 'Video · Pro'} emoji="🎬" onPress={pickVideo} />
             </View>
           )}
         </View>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 
-import { AudioChip, PhotoTile } from './Media';
+import { AudioChip, PhotoTile, VideoTile } from './Media';
 import { Ribbons } from './Ribbons';
 import { haptic, Logo, PressableScale, Text } from './ui';
 import { ageLabel, issueKey, monthName } from '@/lib/dates';
@@ -109,6 +109,7 @@ function Entry({ m, locked, interactive, as }: { m: Moment; locked: boolean; int
           ))}
         </View>
       ) : null}
+      {m.videos?.map((v) => <VideoTile key={v.id} clip={v} blurred={locked} style={{ height: 240 }} />)}
       {sounds.length
         ? locked
           ? (

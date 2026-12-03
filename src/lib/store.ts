@@ -51,6 +51,9 @@ export type Reader = {
  */
 export type AudioClip = { id: string; kind: 'voice' | 'sound'; seconds: number; uri?: string; transcript?: string; label?: string };
 
+/** Pro only (Joe, 3 Dec 2026): Lite is photos only. Encrypted like photos. */
+export type VideoClip = { id: string; uri: string; seconds: number };
+
 export type Comment = { id: string; by: string; text: string; at: string };
 
 export type Moment = {
@@ -62,6 +65,7 @@ export type Moment = {
   choice?: string; // answer to a multiple-choice prompt
   photos: string[]; // local URIs, or demo:tint:emoji placeholders
   audio?: AudioClip[];
+  videos?: VideoClip[];
   collectionId?: string;
   reactions?: Record<string, string[]>; // emoji -> reader names
   comments?: Comment[];
@@ -97,7 +101,7 @@ type State = {
    * members can view, save and order prints or posted issues. No per-issue tap.
    */
   allowPrinting: boolean;
-  plan: 'free' | 'plus';
+  plan: 'lite' | 'pro';
 
   setParentName: (n: string) => void;
   upsertChild: (c: Child) => void;
@@ -111,7 +115,7 @@ type State = {
   setAiHelper: (on: boolean) => void;
   setAllowPrinting: (on: boolean) => void;
   addLetter: (l: Omit<Letter, 'id' | 'createdAt'>) => void;
-  setPlan: (p: 'free' | 'plus') => void;
+  setPlan: (p: 'lite' | 'pro') => void;
   react: (momentId: string, emoji: string, by: string) => void;
   comment: (momentId: string, by: string, text: string) => void;
   addCollection: (c: Omit<Collection, 'id'>) => void;
@@ -134,7 +138,7 @@ const initial = {
   letters: [] as Letter[],
   aiHelper: false,
   allowPrinting: true,
-  plan: 'free' as 'free' | 'plus',
+  plan: 'lite' as 'lite' | 'pro',
 };
 
 export const useStore = create<State>()(
@@ -205,8 +209,12 @@ export const useStore = create<State>()(
     }),
     {
       name: 'babyboop-v1',
-      version: 2,
-      migrate: (old) => ({ ...initial, ...(old as object) }) as State,
+      version: 3,
+      migrate: (old) => {
+        const o = { ...initial, ...(old as object) } as State;
+        const p = o.plan as string;
+        return { ...o, plan: p === 'plus' || p === 'pro' ? 'pro' : 'lite' } as State;
+      },
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ hydrated: _h, ...rest }) => rest,
       onRehydrateStorage: () => () => useStore.setState({ hydrated: true }),

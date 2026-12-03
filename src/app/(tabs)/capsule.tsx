@@ -11,7 +11,7 @@ import { colors, fonts, radii, space } from '@/theme/tokens';
 
 /**
  * Time capsule: every issue kept forever, sealed letters for their 18th, and
- * (Plus) the child's own email address that receives every issue so they can
+ * (Pro) the child's own email address that receives every issue so they can
  * take the account over one day.
  */
 export default function Capsule() {
@@ -33,7 +33,7 @@ export default function Capsule() {
         <Text variant="small" color={colors.inkMuted}>
           Every issue, letter and photo lands here too. When {name} is old enough, hand them the keys to their whole childhood.
         </Text>
-        {plan === 'plus' ? (
+        {plan === 'pro' ? (
           <View style={styles.badge}>
             <Text variant="bodyBold" style={{ fontSize: 12 }} color={colors.success}>
               Reserved for {name}
@@ -42,7 +42,7 @@ export default function Capsule() {
         ) : (
           <PressableScale onPress={() => router.push('/premium')} style={styles.reserve}>
             <Text variant="bodyBold" color={colors.onInk} style={{ fontSize: 14 }}>
-              Reserve it · £1.99 a month
+              Included with Pro
             </Text>
           </PressableScale>
         )}

@@ -10,20 +10,22 @@ import { colors, fonts, radii, space } from '@/theme/tokens';
 
 const PLANS = [
   {
-    id: 'plus',
-    name: 'Plus',
+    id: 'lite',
+    name: 'Lite',
+    price: 'Free',
+    per: 'always',
+    tint: colors.surfaceSoft,
+    perks: ['Photos only, up to 15 an issue', 'Voice notes and sounds', 'Open albums', 'Unlimited family readers'],
+    missing: ['No video'],
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
     price: '£2.99',
     per: 'a month',
     tint: colors.surfaceTint,
-    perks: ['Unlimited photos and sounds', 'Private albums just for you two', '{name}’s own inbox included', '20% off printed books'],
-  },
-  {
-    id: 'inbox',
-    name: '{name}’s inbox',
-    price: '£1.99',
-    per: 'a month',
-    tint: '#EEF6FE',
-    perks: ['{handle} reserved', 'Every issue and letter delivered there', 'Hand it over when they’re ready'],
+    perks: ['Video clips as well as photos', 'Unlimited photos', 'Private albums just for you two', '{name}’s own inbox included', '20% off printed books'],
+    missing: [],
   },
   {
     id: 'post',
@@ -32,6 +34,7 @@ const PLANS = [
     per: 'a month, gifted',
     tint: '#FFF9E6',
     perks: ['A printed issue through Grandma’s door', 'Grandparents can pay for it', 'Turn printing off any time in Settings'],
+    missing: [],
   },
 ];
 
@@ -40,11 +43,12 @@ export default function Premium() {
   const { children, setPlan } = useStore();
   const name = children[0]?.name ?? 'Ava';
   const handle = `${name.toLowerCase()}@babyboop.me`;
-  const [pick, setPick] = useState('plus');
+  const plan = useStore((st) => st.plan);
+  const [pick, setPick] = useState('pro');
   const fill = (s: string) => s.replaceAll('{name}', name).replaceAll('{handle}', handle);
 
   return (
-    <AppScreen back tabs={false} kicker="Baby Boop Plus" title="A little more," italic="for a lifetime." right={<View />}>
+    <AppScreen back tabs={false} kicker="Lite or Pro" title="A little more," italic="for a lifetime." right={<View />}>
       <Rise index={1} style={{ gap: space.md }}>
         {PLANS.map((p) => {
           const on = pick === p.id;
@@ -64,14 +68,24 @@ export default function Premium() {
               <Text variant="bodyBold">
                 {p.price} <Text variant="small" color={colors.inkMuted}>{p.per}</Text>
               </Text>
-              {on ? (
+              {on || p.id !== 'post' ? (
                 <Animated.View entering={FadeIn.duration(200)} style={{ gap: 6, marginTop: 4 }}>
                   {p.perks.map((perk) => (
                     <Text key={perk} variant="small">
                       ✓ {fill(perk)}
                     </Text>
                   ))}
+                  {p.missing.map((m) => (
+                    <Text key={m} variant="small" color={colors.inkMuted}>
+                      ✕ {m}
+                    </Text>
+                  ))}
                 </Animated.View>
+              ) : null}
+              {plan === p.id ? (
+                <Text variant="caption" color={colors.success} style={{ marginTop: 6 }}>
+                  Your plan
+                </Text>
               ) : null}
             </PressableScale>
           );
@@ -79,10 +93,10 @@ export default function Premium() {
       </Rise>
       <Rise index={2} style={{ gap: space.sm }}>
         <Button
-          label={pick === 'post' ? 'Ask the grandparents' : 'Try free for 30 days'}
+          label={pick === 'post' ? 'Ask the grandparents' : pick === 'lite' ? 'Stay on Lite' : 'Try Pro free for 30 days'}
           onPress={() => {
             haptic.success();
-            if (pick !== 'post') setPlan('plus');
+            if (pick === 'pro' || pick === 'lite') setPlan(pick);
             router.back();
           }}
         />

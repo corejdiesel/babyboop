@@ -4,12 +4,12 @@ import { useRef, useState } from 'react';
 import { type ScrollViewInstance, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 
-import { AudioChip, PhotoTile, Recorder } from './Media';
+import { AudioChip, PhotoTile, Recorder, VideoTile } from './Media';
 import { type IconName, ThreadIcon } from './Thread';
 import { haptic, PressableScale, Text } from './ui';
 import { followUps, helperRuntime, tidy } from '@/lib/helper';
 import type { Prompt } from '@/lib/prompts';
-import { type AudioClip, useStore } from '@/lib/store';
+import { type AudioClip, useStore, type VideoClip } from '@/lib/store';
 import { colors, fonts, radii, space } from '@/theme/tokens';
 
 const TINTS = ['#FDF3F7', '#EEF6FE', '#FFF9E6', '#F4EFFE'];
@@ -123,6 +123,8 @@ export function AnswerCard({
   const addMoment = useStore((s) => s.addMoment);
   const children = useStore((s) => s.children);
   const aiHelper = useStore((s) => s.aiHelper);
+  const plan = useStore((s) => s.plan);
+  const [videos, setVideos] = useState<VideoClip[]>([]);
   const [text, setText] = useState('');
   const [choice, setChoice] = useState<string | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
@@ -131,7 +133,7 @@ export function AnswerCard({
   const [tidied, setTidied] = useState<string | null>(null);
 
   const kind = prompt.choices ? 'choice' : (prompt.invite ?? 'written');
-  const has = !!text.trim() || !!choice || photos.length > 0 || audio.length > 0;
+  const has = !!text.trim() || !!choice || photos.length > 0 || audio.length > 0 || videos.length > 0;
   const transcript = audio.find((a) => a.kind === 'voice' && a.transcript)?.transcript;
   const runtime = helperRuntime();
 
@@ -144,6 +146,7 @@ export function AnswerCard({
       choice: overrideChoice ?? choice ?? undefined,
       photos,
       audio,
+      videos,
     });
     onSaved?.();
   };
@@ -151,6 +154,16 @@ export function AnswerCard({
   const pick = async () => {
     const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsMultipleSelection: true, quality: 0.85 });
     if (!res.canceled) setPhotos((p) => [...p, ...res.assets.map((a) => a.uri)].slice(0, 15));
+  };
+
+  const pickVideo = async () => {
+    if (plan !== 'pro') {
+      router.push('/premium');
+      return;
+    }
+    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['videos'], videoMaxDuration: 60, quality: 0.8 });
+    if (!res.canceled)
+      setVideos((v) => [...v, ...res.assets.map((a) => ({ id: Math.random().toString(36).slice(2), uri: a.uri, seconds: Math.round((a.duration ?? 0) / 1000) || 10 }))]);
   };
 
   return (
@@ -199,6 +212,9 @@ export function AnswerCard({
             ))}
           </ScrollView>
         ) : null}
+        {videos.map((v) => (
+          <VideoTile key={v.id} clip={v} style={{ height: 160 }} />
+        ))}
         {audio.map((a) => (
           <Animated.View key={a.id} entering={FadeIn}>
             <AudioChip clip={a} />
@@ -218,6 +234,7 @@ export function AnswerCard({
             <Tool label="Photo" icon="camera" hot={prompt.invite === 'photo'} onPress={pick} />
             <Tool label="Voice note" icon="mic" hot={prompt.invite === 'voice'} onPress={() => setRecording('voice')} />
             <Tool label="Sound" icon="sound" hot={prompt.invite === 'sound'} onPress={() => setRecording('sound')} />
+            <Tool label="Video" icon="video" pro={plan !== 'pro'} onPress={pickVideo} />
           </View>
         )}
       </View>
@@ -278,13 +295,20 @@ export function AnswerCard({
   );
 }
 
-function Tool({ label, icon, hot, onPress }: { label: string; icon: IconName; hot?: boolean; onPress: () => void }) {
+function Tool({ label, icon, hot, pro, onPress }: { label: string; icon: IconName; hot?: boolean; pro?: boolean; onPress: () => void }) {
   return (
     <PressableScale onPress={onPress} style={[styles.tool, hot && styles.toolHot]}>
       <ThreadIcon name={icon} size={17} color={hot ? colors.accent : colors.ink} draw={false} />
       <Text variant="bodyBold" style={{ fontSize: 13 }} color={hot ? colors.accent : colors.ink}>
         {label}
       </Text>
+      {pro ? (
+        <View style={styles.proTag}>
+          <Text variant="bodyBold" style={{ fontSize: 10 }} color={colors.onInk}>
+            PRO
+          </Text>
+        </View>
+      ) : null}
     </PressableScale>
   );
 }
@@ -315,7 +339,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
     outlineStyle: 'none',
   } as object,
-  tools: { flexDirection: 'row', gap: space.sm, borderTopWidth: 1, borderTopColor: colors.hairline, paddingTop: space.md },
+  tools: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, borderTopWidth: 1, borderTopColor: colors.hairline, paddingTop: space.md },
   tool: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -326,6 +350,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceSoft,
   },
   toolHot: { backgroundColor: colors.accentSoft },
+  proTag: { backgroundColor: colors.accent, borderRadius: 999, paddingHorizontal: 5, paddingVertical: 1 },
   helperBtn: {
     alignSelf: 'flex-start',
     paddingHorizontal: 14,

@@ -9,7 +9,7 @@ import { colors, radii, space } from '@/theme/tokens';
 
 /**
  * Collections: themed albums that build across months (Firsts, Funny faces…).
- * Open by default; private (locked) collections are part of Plus.
+ * Open by default; private (locked) collections are part of Pro.
  */
 export default function Collections() {
   const { collections, moments, plan } = useStore();
@@ -22,7 +22,7 @@ export default function Collections() {
           const items = moments.filter((m) => m.collectionId === c.id);
           const cover = items.flatMap((m) => m.photos).slice(0, 3);
           const sounds = items.reduce((n, m) => n + (m.audio?.length ?? 0), 0);
-          const locked = c.locked && plan !== 'plus';
+          const locked = c.locked && plan !== 'pro';
           return (
             <PressableScale
               key={c.id}
@@ -47,7 +47,7 @@ export default function Collections() {
                 {locked ? (
                   <View style={styles.lock}>
                     <Text variant="bodyBold" style={{ fontSize: 11 }}>
-                      🔒 Plus
+                      🔒 Pro
                     </Text>
                   </View>
                 ) : null}
