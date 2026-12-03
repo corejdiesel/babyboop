@@ -3,11 +3,12 @@
  * draws itself in, like a ribbon through time (or a cord). The logo mark and
  * every icon are drawn with it, so the brand reads as one hand.
  */
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
+import { View } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { colors } from '@/theme/tokens';
+import { colors, palette } from '@/theme/tokens';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -55,13 +56,47 @@ export function ThreadIcon({
  * loop at a time). "Soft glow" direction: one simple dark mark, which sits on
  * a glowing pink tile for the app icon.
  */
-const MARK = 'M3 31 C11 33 17 29 20 22 C23 14 31 10 35 15 C39 20 33 27 27 24 C21 21 22 11 29 7';
+const MARK = 'M6 46 C18 46 28 42 33 32 C38 22 31 12 24 17 C17 22 24 36 38 40 C47 43 54 39 58 32';
 
-export function ThreadMark({ size = 28, draw = true, color = colors.ink }: { size?: number; draw?: boolean; color?: string }) {
+export function ThreadMark({ size = 28, draw = true, color = colors.ink, weight = 6.5 }: { size?: number; draw?: boolean; color?: string; weight?: number }) {
   return (
-    <Svg width={size * 1.2} height={size} viewBox="0 0 42 36">
-      <DrawPath d={MARK} color={color} width={5} length={90} delay={0} duration={900} draw={draw} />
+    <Svg width={size * 1.36} height={size} viewBox="2 8 60 44">
+      <DrawPath d={MARK} color={color} width={weight} length={150} delay={0} duration={900} draw={draw} />
     </Svg>
+  );
+}
+
+/**
+ * The logo itself: the ink thread loop sitting on a soft glowing tile, the same
+ * as the app icon. Pink by default; butter and baby blue for variety.
+ */
+const TILE_GLOW = {
+  pink: [palette.pinkSoft, palette.pink, palette.pinkDeep],
+  butter: [palette.yellowSoft, palette.yellow, palette.yellowDeep],
+  blue: [palette.blueSoft, palette.blue, palette.blueDeep],
+} as const;
+
+export function LogoTile({ size = 40, tone = 'pink', draw = true }: { size?: number; tone?: keyof typeof TILE_GLOW; draw?: boolean }) {
+  const id = `tile${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const [soft, mid, deep] = TILE_GLOW[tone];
+  return (
+    <View style={{ width: size, height: size, borderRadius: size * 0.3, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+      <Svg width={size} height={size} viewBox="0 0 100 100" style={{ position: 'absolute' }}>
+        <Defs>
+          <RadialGradient id={id} cx="50%" cy="34%" r="78%" fx="50%" fy="34%">
+            <Stop offset="0%" stopColor="#FFFFFF" />
+            <Stop offset="25%" stopColor={soft} />
+            <Stop offset="62%" stopColor={mid} />
+            <Stop offset="100%" stopColor={deep} />
+          </RadialGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100" height="100" fill={`url(#${id})`} />
+      </Svg>
+      {/* Wrapped so it paints above the absolutely placed glow on web. */}
+      <View>
+        <ThreadMark size={size * 0.42} draw={draw} weight={size < 36 ? 7.5 : 6.5} />
+      </View>
+    </View>
   );
 }
 

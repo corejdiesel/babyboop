@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Orbs } from './Orbs';
 import { Ribbons } from './Ribbons';
+import { LogoTile } from './Thread';
 import { PressableScale, Rise, Text } from './ui';
 import { useStore } from '@/lib/store';
 import { colors, fonts, space } from '@/theme/tokens';
@@ -50,7 +51,9 @@ export function AppScreen({
                 </Text>
               </PressableScale>
             ) : (
-              <View />
+              <PressableScale onPress={() => router.replace('/home')} accessibilityLabel="Baby Boop home">
+                <LogoTile size={44} />
+              </PressableScale>
             )}
             {right ?? (
               <PressableScale onPress={() => router.push('/settings')} style={styles.round} accessibilityLabel="Settings and privacy">

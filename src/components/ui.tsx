@@ -4,7 +4,7 @@
  * styling per screen) so the app stays consistent as it grows.
  */
 import * as Haptics from 'expo-haptics';
-import { type IconName, ThreadIcon, ThreadMark } from './Thread';
+import { type IconName, LogoTile, ThreadIcon } from './Thread';
 import { forwardRef, type ReactNode, useEffect } from 'react';
 import {
   Platform,
@@ -302,8 +302,8 @@ export function Pill({ label, tone = 'neutral' }: { label: string; tone?: 'neutr
 
 export function Logo({ size = 34, color = colors.ink, mark = true }: { size?: number; color?: string; mark?: boolean }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.18 }} accessibilityRole="header" accessibilityLabel="Baby Boop">
-      {mark ? <ThreadMark size={size * 0.95} /> : null}
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.36 }} accessibilityRole="header" accessibilityLabel="Baby Boop">
+      {mark ? <LogoTile size={size * 1.45} /> : null}
       {/* Two words with a real gap: tight tracking would otherwise swallow the space. */}
       <View style={{ flexDirection: 'row', gap: size * 0.26 }} accessible={false}>
         <RNText style={{ fontFamily: fonts.display, fontSize: size, lineHeight: size * 1.1, color, letterSpacing: -size * 0.03 }}>baby</RNText>
