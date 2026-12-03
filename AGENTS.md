@@ -45,5 +45,6 @@ Docs: https://docs.expo.dev/eas/index.md
 - Style only through `src/theme/tokens.ts` and the kit in `src/components/ui.tsx`. No raw hex values in screens.
 - Motion: use `Rise` for staggered entrances, `PressableScale` for anything tappable, springs from `motion.*`. Respect reduced motion (Reanimated does this for layout animations; check `useReducedMotion` for loops).
 - With the React Compiler on, update shared values with `.set()` rather than assigning `.value`.
-- Privacy wording: never claim "end-to-end encrypted" until it is built (see the plan, decision D1).
+- Privacy model (decided 3 Dec 2026): photos are end-to-end encrypted on the parent's device. Keys go only to verified circle devices (SMS-verified), with a recovery code for the parent. The server stores only ciphertext plus tiny on-device-generated blur previews. Printing needs an explicit per-issue consent unlock. Design sending/verification and the data layer around this; no server-side processing of photos.
+- Until encryption ships, user-facing copy must not claim it in live (non-preview) flows.
 - Run `npm run typecheck && npm run lint` before committing.

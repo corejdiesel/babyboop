@@ -14,8 +14,10 @@ import { colors, palette, radii, space } from '@/theme/tokens';
  * Preview of the monthly issue as a reader sees it. "In their inbox" shows the
  * email version, where photos are soft blurred tiles (the plan's D2
  * recommendation); "After they verify" shows the full issue in the web app.
- * In the real pipeline the blur is generated on the parent's phone before
- * upload, so the email never contains a recognisable image.
+ * Photos are end-to-end encrypted on the parent's phone (decided 3 Dec 2026),
+ * so the server can't open them: the email only ever carries a tiny blurred
+ * preview generated on the phone, and the real photo is decrypted on a
+ * verified circle device after the tap.
  */
 export default function Preview() {
   const { children, moments, parentName } = useStore();
@@ -84,7 +86,7 @@ export default function Preview() {
                         {blurred && i === 0 ? (
                           <View style={styles.tileOverlay}>
                             <Text variant="bodyBold" style={{ fontSize: 12 }}>
-                              🔒 Tap to see {children[0]?.name ?? 'the'}’s photos
+                              🔒 Photos are encrypted on Baby Boop. Tap to view
                             </Text>
                           </View>
                         ) : null}
